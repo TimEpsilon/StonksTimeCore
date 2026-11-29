@@ -3,6 +3,7 @@ package com.github.timepsilon.stonksevent.hotpotato;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
+import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
@@ -61,7 +62,7 @@ public class SREHotPotato extends AbstractRandomStonksEvent {
                 player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(HOT_POTATO_DAMAGE)
         );
         // kills the player if time runs out
-        player.hurt(source, Float.MAX_VALUE);
+        player.hurt(source, HealthUtils.LETHAL_DAMAGE);
     }
 
     public static void playerTagsPlayer(Player prevPlayer, Player newPlayer) {

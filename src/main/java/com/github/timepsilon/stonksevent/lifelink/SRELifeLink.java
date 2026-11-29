@@ -3,6 +3,7 @@ package com.github.timepsilon.stonksevent.lifelink;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
+import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
 import com.github.timepsilon.stonksevent.StonksEventManager;
 import com.github.timepsilon.stonksevent.StonksEventType;
@@ -70,7 +71,7 @@ public class SRELifeLink extends AbstractRandomStonksEvent {
         for (Player p : player.getServer().getPlayerList().getPlayers()) {
             p.sendSystemMessage(Component.translatable("sre.stonkstimecore.lifelink.everyone_dies", player.getName().getString()).withStyle(ChatFormatting.DARK_RED));
             if (!p.isDeadOrDying()) {
-                p.hurt(source, Float.MAX_VALUE);
+                p.hurt(source, HealthUtils.LETHAL_DAMAGE);
             }
         }
     }
