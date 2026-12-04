@@ -1,0 +1,139 @@
+package com.github.timepsilon.client.gui.overlay;
+
+import com.github.timepsilon.database.MoneyGraphSeries;
+import com.github.timepsilon.packets.server.MoneyGraphPacket;
+import com.github.timepsilon.utils.TimeUtils;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.network.chat.Component;
+
+import java.util.List;
+
+/**
+ * Graph of the balance of the connected players over the last hours, shown while the player list key (tab) is held.
+ */
+public class MoneyGraphOverlay implements LayeredDraw.Layer {
+    public static final MoneyGraphOverlay instance = new MoneyGraphOverlay();
+
+    private static final int[] COLORS = {
+            0xFFFFD24A, 0xFF5EFFF2, 0xFFFF6B6B, 0xFF7CFF6B, 0xFFC38CFF,
+            0xFFFF9F43, 0xFF4AA8FF, 0xFFFF7AD9, 0xFFB8E986, 0xFFFFFFFF
+    };
+    private static final int PLOT_WIDTH = 220;
+    private static final int PLOT_HEIGHT = 90;
+    private static final int LEGEND_WIDTH = 110;
+    private static final int PADDING = 6;
+    private static final int AXIS_LABEL_WIDTH = 44;
+    /** A player missing for more buckets than this is drawn with a gap */
+    private static final int MAX_BUCKET_GAP = 2;
+
+    private MoneyGraphPacket graph;
+
+    public void setGraph(MoneyGraphPacket graph) {
+        this.graph = graph;
+    }
+
+    @Override
+    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.level == null) return;
+        if (minecraft.options.hideGui || minecraft.screen != null) return;
+        if (!minecraft.options.keyPlayerList.isDown()) return;
+        if (graph == null || graph.series().isEmpty()) return;
+
+        Font font = minecraft.font;
+        List<MoneyGraphSeries> series = graph.series().size() > COLORS.length
+                ? graph.series().subList(0, COLORS.length)
+                : graph.series();
+
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        for (MoneyGraphSeries s : series) {
+            for (int money : s.money()) {
+                min = Math.min(min, money);
+                max = Math.max(max, money);
+            }
+        }
+        if (max == min) max = min + 1;
+
+        int panelWidth = PADDING + AXIS_LABEL_WIDTH + PLOT_WIDTH + PADDING + LEGEND_WIDTH + PADDING;
+        int panelHeight = PADDING + font.lineHeight + 4 + PLOT_HEIGHT + 4 + font.lineHeight + PADDING;
+        int panelX = (guiGraphics.guiWidth() - panelWidth) / 2;
+        int panelY = guiGraphics.guiHeight() - 60 - panelHeight;
+
+        guiGraphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xB0000000);
+
+        int plotX = panelX + PADDING + AXIS_LABEL_WIDTH;
+        int plotY = panelY + PADDING + font.lineHeight + 4;
+        int hours = graph.bucketCount() * graph.bucketSeconds() / 3600;
+
+        guiGraphics.drawString(font, Component.translatable("gui.stonkstimecore.money_graph.title", hours), plotX, panelY + PADDING, 0xFFFFFFFF);
+
+        // Axes and horizontal grid
+        guiGraphics.fill(plotX, plotY + PLOT_HEIGHT, plotX + PLOT_WIDTH, plotY + PLOT_HEIGHT + 1, 0xFF808080);
+        guiGraphics.fill(plotX - 1, plotY, plotX, plotY + PLOT_HEIGHT + 1, 0xFF808080);
+        for (int i = 0; i <= 2; i++) {
+            int y = plotY + i * PLOT_HEIGHT / 2;
+            if (i < 2) guiGraphics.fill(plotX, y, plotX + PLOT_WIDTH, y + 1, 0x40FFFFFF);
+            String label = TimeUtils.formatMoney(max - i * (max - min) / 2);
+            guiGraphics.drawString(font, label, plotX - 4 - font.width(label), y - font.lineHeight / 2, 0xFFAAAAAA);
+        }
+
+        // Time axis
+        int labelY = plotY + PLOT_HEIGHT + 4;
+        for (int i = 0; i <= hours; i++) {
+            int x = plotX + i * PLOT_WIDTH / Math.max(1, hours);
+            String label = i == hours ? Component.translatable("gui.stonkstimecore.money_graph.now").getString() : "-" + (hours - i) + "h";
+            int labelX = Math.min(x - font.width(label) / 2, plotX + PLOT_WIDTH - font.width(label));
+            guiGraphics.drawString(font, label, labelX, labelY, 0xFFAAAAAA);
+            if (i > 0 && i < hours) guiGraphics.fill(x, plotY, x + 1, plotY + PLOT_HEIGHT, 0x20FFFFFF);
+        }
+
+        // Lines and legend
+        int legendX = plotX + PLOT_WIDTH + PADDING;
+        for (int i = 0; i < series.size(); i++) {
+            MoneyGraphSeries s = series.get(i);
+            int color = COLORS[i];
+            drawSeries(guiGraphics, s, color, plotX, plotY, min, max);
+
+            int rowY = plotY + i * (font.lineHeight + 2);
+            if (rowY + font.lineHeight > plotY + PLOT_HEIGHT + 4 + font.lineHeight) continue;
+            guiGraphics.fill(legendX, rowY + 2, legendX + 5, rowY + 7, color);
+            String name = font.plainSubstrByWidth(s.name(), LEGEND_WIDTH - 50);
+            guiGraphics.drawString(font, name, legendX + 8, rowY, 0xFFFFFFFF);
+            String last = TimeUtils.formatMoney(s.money().getLast());
+            guiGraphics.drawString(font, last, legendX + LEGEND_WIDTH - font.width(last), rowY, color);
+        }
+    }
+
+    private void drawSeries(GuiGraphics guiGraphics, MoneyGraphSeries s, int color, int plotX, int plotY, int min, int max) {
+        int lastBucket = Math.max(1, graph.bucketCount() - 1);
+        int previousX = -1;
+        int previousY = -1;
+        int previousBucket = -1;
+
+        for (int i = 0; i < s.buckets().size(); i++) {
+            int bucket = s.buckets().get(i);
+            int x = plotX + bucket * (PLOT_WIDTH - 1) / lastBucket;
+            int y = plotY + PLOT_HEIGHT - 1 - (int) ((long) (s.money().get(i) - min) * (PLOT_HEIGHT - 1) / (max - min));
+
+            if (previousBucket >= 0 && bucket - previousBucket <= MAX_BUCKET_GAP) {
+                // One column per pixel, joined vertically to the previous column
+                int lastY = previousY;
+                for (int px = previousX + 1; px <= x; px++) {
+                    int py = previousY + (y - previousY) * (px - previousX) / Math.max(1, x - previousX);
+                    guiGraphics.fill(px, Math.min(lastY, py), px + 1, Math.max(lastY, py) + 1, color);
+                    lastY = py;
+                }
+            } else {
+                guiGraphics.fill(x, y, x + 1, y + 1, color);
+            }
+            previousX = x;
+            previousY = y;
+            previousBucket = bucket;
+        }
+    }
+}

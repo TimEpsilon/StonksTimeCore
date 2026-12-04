@@ -168,6 +168,8 @@
   "ui.stonkstimecore.lose_money" : "Stolen",
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
-  "ui.stonkstimecore.size" : "%d Blocks Tall"
+  "ui.stonkstimecore.size" : "%d Blocks Tall",
 
+  "gui.stonkstimecore.money_graph.title" : "Money of connected players (last %s h)",
+  "gui.stonkstimecore.money_graph.now" : "now"
 }
