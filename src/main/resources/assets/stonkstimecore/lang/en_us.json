@@ -170,6 +170,7 @@
   "ui.stonkstimecore.power" : "%d Power",
   "ui.stonkstimecore.size" : "%d Blocks Tall",
 
-  "gui.stonkstimecore.money_graph.title" : "Money of connected players (last %s h)",
-  "gui.stonkstimecore.money_graph.now" : "now"
+  "gui.stonkstimecore.money_graph.title" : "Money of connected players (last %s)",
+  "gui.stonkstimecore.money_graph.now" : "now",
+  "config.stonkstimecore.database.moneyGraphWindowMinutes" : "moneyGraphWindowMinutes"
 }

@@ -23,8 +23,12 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
             0xFFFFD24A, 0xFF5EFFF2, 0xFFFF6B6B, 0xFF7CFF6B, 0xFFC38CFF,
             0xFFFF9F43, 0xFF4AA8FF, 0xFFFF7AD9, 0xFFB8E986, 0xFFFFFFFF
     };
-    private static final int PLOT_WIDTH = 220;
-    private static final int PLOT_HEIGHT = 90;
+    /** The panel takes this share of the screen width, up to MAX_PANEL_WIDTH */
+    private static final float PANEL_SCREEN_SHARE = 0.8f;
+    private static final int MAX_PANEL_WIDTH = 640;
+    private static final int MAX_plotHeight = 130;
+    /** Number of labels on the time axis, "now" included */
+    private static final int TIME_LABELS = 5;
     private static final int LEGEND_WIDTH = 110;
     private static final int PADDING = 6;
     private static final int AXIS_LABEL_WIDTH = 44;
@@ -60,8 +64,10 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
         }
         if (max == min) max = min + 1;
 
-        int panelWidth = PADDING + AXIS_LABEL_WIDTH + PLOT_WIDTH + PADDING + LEGEND_WIDTH + PADDING;
-        int panelHeight = PADDING + font.lineHeight + 4 + PLOT_HEIGHT + 4 + font.lineHeight + PADDING;
+        int panelWidth = Math.min(MAX_PANEL_WIDTH, (int) (guiGraphics.guiWidth() * PANEL_SCREEN_SHARE));
+        int plotWidth = panelWidth - PADDING - AXIS_LABEL_WIDTH - PADDING - LEGEND_WIDTH - PADDING;
+        int plotHeight = Math.min(MAX_plotHeight, guiGraphics.guiHeight() / 3);
+        int panelHeight = PADDING + font.lineHeight + 4 + plotHeight + 4 + font.lineHeight + PADDING;
         int panelX = (guiGraphics.guiWidth() - panelWidth) / 2;
         int panelY = guiGraphics.guiHeight() - 60 - panelHeight;
 
@@ -69,39 +75,42 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
 
         int plotX = panelX + PADDING + AXIS_LABEL_WIDTH;
         int plotY = panelY + PADDING + font.lineHeight + 4;
-        int hours = graph.bucketCount() * graph.bucketSeconds() / 3600;
+        int windowSeconds = graph.bucketCount() * graph.bucketSeconds();
 
-        guiGraphics.drawString(font, Component.translatable("gui.stonkstimecore.money_graph.title", hours), plotX, panelY + PADDING, 0xFFFFFFFF);
+        guiGraphics.drawString(font, Component.translatable("gui.stonkstimecore.money_graph.title", formatDuration(windowSeconds)), plotX, panelY + PADDING, 0xFFFFFFFF);
 
         // Axes and horizontal grid
-        guiGraphics.fill(plotX, plotY + PLOT_HEIGHT, plotX + PLOT_WIDTH, plotY + PLOT_HEIGHT + 1, 0xFF808080);
-        guiGraphics.fill(plotX - 1, plotY, plotX, plotY + PLOT_HEIGHT + 1, 0xFF808080);
+        guiGraphics.fill(plotX, plotY + plotHeight, plotX + plotWidth, plotY + plotHeight + 1, 0xFF808080);
+        guiGraphics.fill(plotX - 1, plotY, plotX, plotY + plotHeight + 1, 0xFF808080);
         for (int i = 0; i <= 2; i++) {
-            int y = plotY + i * PLOT_HEIGHT / 2;
-            if (i < 2) guiGraphics.fill(plotX, y, plotX + PLOT_WIDTH, y + 1, 0x40FFFFFF);
+            int y = plotY + i * plotHeight / 2;
+            if (i < 2) guiGraphics.fill(plotX, y, plotX + plotWidth, y + 1, 0x40FFFFFF);
             String label = TimeUtils.formatMoney(max - i * (max - min) / 2);
             guiGraphics.drawString(font, label, plotX - 4 - font.width(label), y - font.lineHeight / 2, 0xFFAAAAAA);
         }
 
         // Time axis
-        int labelY = plotY + PLOT_HEIGHT + 4;
-        for (int i = 0; i <= hours; i++) {
-            int x = plotX + i * PLOT_WIDTH / Math.max(1, hours);
-            String label = i == hours ? Component.translatable("gui.stonkstimecore.money_graph.now").getString() : "-" + (hours - i) + "h";
-            int labelX = Math.min(x - font.width(label) / 2, plotX + PLOT_WIDTH - font.width(label));
+        int labelY = plotY + plotHeight + 4;
+        int steps = TIME_LABELS - 1;
+        for (int i = 0; i <= steps; i++) {
+            int x = plotX + i * plotWidth / steps;
+            String label = i == steps
+                    ? Component.translatable("gui.stonkstimecore.money_graph.now").getString()
+                    : "-" + formatDuration(windowSeconds * (steps - i) / steps);
+            int labelX = Math.min(x - font.width(label) / 2, plotX + plotWidth - font.width(label));
             guiGraphics.drawString(font, label, labelX, labelY, 0xFFAAAAAA);
-            if (i > 0 && i < hours) guiGraphics.fill(x, plotY, x + 1, plotY + PLOT_HEIGHT, 0x20FFFFFF);
+            if (i > 0 && i < steps) guiGraphics.fill(x, plotY, x + 1, plotY + plotHeight, 0x20FFFFFF);
         }
 
         // Lines and legend
-        int legendX = plotX + PLOT_WIDTH + PADDING;
+        int legendX = plotX + plotWidth + PADDING;
         for (int i = 0; i < series.size(); i++) {
             MoneyGraphSeries s = series.get(i);
             int color = COLORS[i];
-            drawSeries(guiGraphics, s, color, plotX, plotY, min, max);
+            drawSeries(guiGraphics, s, color, plotX, plotY, plotWidth, plotHeight, min, max);
 
             int rowY = plotY + i * (font.lineHeight + 2);
-            if (rowY + font.lineHeight > plotY + PLOT_HEIGHT + 4 + font.lineHeight) continue;
+            if (rowY + font.lineHeight > plotY + plotHeight + 4 + font.lineHeight) continue;
             guiGraphics.fill(legendX, rowY + 2, legendX + 5, rowY + 7, color);
             String name = font.plainSubstrByWidth(s.name(), LEGEND_WIDTH - 50);
             guiGraphics.drawString(font, name, legendX + 8, rowY, 0xFFFFFFFF);
@@ -139,7 +148,16 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
         return result;
     }
 
-    private void drawSeries(GuiGraphics guiGraphics, MoneyGraphSeries s, int color, int plotX, int plotY, int min, int max) {
+    /** @return e.g. "45m", "2h" or "1h30" */
+    static String formatDuration(int seconds) {
+        int minutes = Math.round(seconds / 60f);
+        if (minutes < 60) return minutes + "m";
+        int hours = minutes / 60;
+        int rest = minutes % 60;
+        return rest == 0 ? hours + "h" : hours + "h" + String.format("%02d", rest);
+    }
+
+    private void drawSeries(GuiGraphics guiGraphics, MoneyGraphSeries s, int color, int plotX, int plotY, int plotWidth, int plotHeight, int min, int max) {
         int lastBucket = Math.max(1, graph.bucketCount() - 1);
         int previousX = -1;
         int previousY = -1;
@@ -147,8 +165,8 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
 
         for (int i = 0; i < s.buckets().size(); i++) {
             int bucket = s.buckets().get(i);
-            int x = plotX + bucket * (PLOT_WIDTH - 1) / lastBucket;
-            int y = plotY + PLOT_HEIGHT - 1 - (int) ((long) (s.money().get(i) - min) * (PLOT_HEIGHT - 1) / (max - min));
+            int x = plotX + bucket * (plotWidth - 1) / lastBucket;
+            int y = plotY + plotHeight - 1 - (int) ((long) (s.money().get(i) - min) * (plotHeight - 1) / (max - min));
 
             if (previousBucket >= 0 && bucket - previousBucket <= MAX_BUCKET_GAP) {
                 // One column per pixel, joined vertically to the previous column

@@ -119,6 +119,7 @@
   "ui.stonkstimecore.power" : "%d de Puissance",
   "ui.stonkstimecore.size" : "% Blocs de Haut",
 
-  "gui.stonkstimecore.money_graph.title" : "Argent des joueurs connectés (%s dernières h)",
-  "gui.stonkstimecore.money_graph.now" : "maint."
+  "gui.stonkstimecore.money_graph.title" : "Argent des joueurs connectés (dernières %s)",
+  "gui.stonkstimecore.money_graph.now" : "maint.",
+  "config.stonkstimecore.database.moneyGraphWindowMinutes" : "moneyGraphWindowMinutes"
 }
