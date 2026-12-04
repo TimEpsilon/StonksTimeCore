@@ -168,6 +168,8 @@
   "ui.stonkstimecore.lose_money" : "Stolen",
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
-  "ui.stonkstimecore.size" : "%d Blocks Tall"
+  "ui.stonkstimecore.size" : "%d Blocks Tall",
 
+  "options.stonkstimecore.bankrupt_shader" : "Bankrupt Black & White",
+  "options.stonkstimecore.bankrupt_shader.tooltip" : "Shows the screen in black and white while you are bankrupt."
 }

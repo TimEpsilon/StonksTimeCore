@@ -111,22 +111,22 @@ public class PlayerOutHandler {
      * When a player is out, this tries to apply the desaturate shader every tick
      * <p> However, in order to not block other post shaders effect,
      * when a player isn't out, the shader is only removed once </p>
+     * <p> The shader is also removed as soon as the player disables it in the options </p>
      */
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         if (Minecraft.getInstance().player == null) return;
         if (Minecraft.getInstance().level == null) return;
-        if (!STCConfigClient.CONFIG.APPLY_SHADER.getAsBoolean()) return;
 
         GameRenderer renderer = Minecraft.getInstance().gameRenderer;
 
-        if (ClientOutState.IS_OUT) {
+        if (ClientOutState.IS_OUT && STCConfigClient.CONFIG.APPLY_SHADER.getAsBoolean()) {
             if (renderer.currentEffect() == null) {
                 renderer.loadEffect(DESATURATE_SHADER);
             }
         } else {
             if  (renderer.currentEffect() == null) return;
-            // If the player is not out but has the desaturate effect (right after being set to not out)
+            // If the player is not out (or disabled the shader) but has the desaturate effect
             // Remove the effect
             if (renderer.currentEffect().getName().equals(DESATURATE_SHADER.toString())) {
                 renderer.shutdownEffect();

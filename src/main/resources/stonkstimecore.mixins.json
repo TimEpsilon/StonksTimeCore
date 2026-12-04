@@ -5,6 +5,9 @@
   "mixins" : [
     "LivingEntityRendererMixin"
   ],
+  "client" : [
+    "AccessibilityOptionsScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
