@@ -168,6 +168,8 @@
   "ui.stonkstimecore.lose_money" : "Stolen",
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
-  "ui.stonkstimecore.size" : "%d Blocks Tall"
+  "ui.stonkstimecore.size" : "%d Blocks Tall",
 
+  "book.stonkstimecore.guide.name" : "StonksLand Guide",
+  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore changes the other mods."
 }

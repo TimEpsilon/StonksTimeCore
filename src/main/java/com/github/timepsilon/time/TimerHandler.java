@@ -7,6 +7,7 @@ import com.github.timepsilon.config.SqlStatsGate;
 import com.github.timepsilon.database.MoneyDatabase;
 import com.github.timepsilon.packets.server.TimerInfoPacket;
 import com.github.timepsilon.packets.server.TimerSyncPacket;
+import com.github.timepsilon.utils.GuideBook;
 import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
@@ -123,6 +124,7 @@ public class TimerHandler {
             Core.LOGGER.info("{} joined for the first time. {}s have been added to their timer", player.getName(), STCConfigServer.CONFIG.BASE_TIME.getAsInt());
             account.setBalance(STCConfigServer.CONFIG.BASE_TIME.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt());
             PlayerOutHandler.setOut(player, false);
+            GuideBook.give(player);
         }
     }
 
