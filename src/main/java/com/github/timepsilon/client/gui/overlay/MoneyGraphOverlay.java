@@ -10,6 +10,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -45,9 +46,9 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
         if (graph == null || graph.series().isEmpty()) return;
 
         Font font = minecraft.font;
-        List<MoneyGraphSeries> series = graph.series().size() > COLORS.length
+        List<MoneyGraphSeries> series = withLiveBalance(graph.series().size() > COLORS.length
                 ? graph.series().subList(0, COLORS.length)
-                : graph.series();
+                : graph.series(), minecraft.player.getGameProfile().getName());
 
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
@@ -107,6 +108,35 @@ public class MoneyGraphOverlay implements LayeredDraw.Layer {
             String last = TimeUtils.formatMoney(s.money().getLast());
             guiGraphics.drawString(font, last, legendX + LEGEND_WIDTH - font.width(last), rowY, color);
         }
+    }
+
+    /**
+     * Replaces the last point of the local player with the balance of the timer, updated every second,
+     * so that the own line moves between two graphs sent by the server.
+     */
+    private List<MoneyGraphSeries> withLiveBalance(List<MoneyGraphSeries> series, String localName) {
+        if (TimerOverlay.instance.isOut()) return series;
+        long nowBucket = System.currentTimeMillis() / 1000 / graph.bucketSeconds();
+        int offset = (int) Math.min(graph.bucketCount() - 1, Math.max(0, nowBucket - graph.firstBucket()));
+        int balance = TimerOverlay.instance.getMoney();
+
+        List<MoneyGraphSeries> result = new ArrayList<>(series.size());
+        for (MoneyGraphSeries s : series) {
+            if (!s.name().equals(localName) || s.buckets().isEmpty()) {
+                result.add(s);
+                continue;
+            }
+            List<Integer> buckets = new ArrayList<>(s.buckets());
+            List<Integer> money = new ArrayList<>(s.money());
+            if (buckets.getLast() >= offset) {
+                money.set(money.size() - 1, balance);
+            } else {
+                buckets.add(offset);
+                money.add(balance);
+            }
+            result.add(new MoneyGraphSeries(s.name(), buckets, money));
+        }
+        return result;
     }
 
     private void drawSeries(GuiGraphics guiGraphics, MoneyGraphSeries s, int color, int plotX, int plotY, int min, int max) {

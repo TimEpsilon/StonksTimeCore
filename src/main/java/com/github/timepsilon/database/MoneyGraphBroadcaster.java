@@ -29,7 +29,7 @@ public final class MoneyGraphBroadcaster {
     public static final Duration WINDOW = Duration.ofHours(4);
     public static final int BUCKET_SECONDS = 120;
     private static final int BUCKET_COUNT = (int) (WINDOW.toSeconds() / BUCKET_SECONDS);
-    private static final int BROADCAST_INTERVAL_TICKS = 60 * 20;
+    private static final int BROADCAST_INTERVAL_TICKS = 10 * 20;
 
     private MoneyGraphBroadcaster() {}
 

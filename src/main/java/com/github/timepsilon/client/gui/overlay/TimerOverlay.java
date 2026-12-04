@@ -71,6 +71,10 @@ public class TimerOverlay implements LayeredDraw.Layer {
         this.seconds = seconds;
     }
 
+    public int getMoney() {
+        return money;
+    }
+
     public void setMoney(int money) {
         this.money = money;
     }
