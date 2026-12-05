@@ -17,6 +17,8 @@ You know what they say, **Time is Money**. This has now never been more true.
 
 ## Main Functionalities
 
+> 📖 Full player guide (French) : [docs/guide.md](docs/guide.md)
+
 - **Time Economy** : Every second, each player's bank account gets deducted. A high balance leads to positive effects, such as a health boost, whereas a low balance reduces your max health. Once a player dies while at 0, they go bankrupt.
 - **SCT (Stonks Currency Translator)** : Each item holds a price which allows a player to sell it for money. Values are mathematically propagated so that every item is equivalent to the sum of its constituants.
 - **Stonks Temporal Chronoscope** : A Create block (requiring a high amount of Stress Units) which allows to convert a set of items into their equivalent price.
