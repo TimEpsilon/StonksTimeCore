@@ -117,6 +117,10 @@
   "ui.stonkstimecore.lose_money" : "Volés",
   "ui.stonkstimecore.timeless" : "Perdu Par Dégâts",
   "ui.stonkstimecore.power" : "%d de Puissance",
-  "ui.stonkstimecore.size" : "% Blocs de Haut"
-
+  "ui.stonkstimecore.size" : "% Blocs de Haut",
+  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
+  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "Une petite poupée de papier qui appelle le beau temps. _Clic droit_ pour chasser la pluie ou la neige. Se repose _5 minutes_ après usage.",
+  "item.stonkstimecore.teru_teru_bozu.already_clear" : "Le ciel est déjà dégagé.",
+  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s a suspendu un Teru Teru Bozu : le ciel s'éclaircit !",
+  "sounds.stonkstimecore.teru_teru_bozu.use" : "Le ciel s'éclaircit"
 }

@@ -1,6 +1,7 @@
 package com.github.timepsilon.items;
 
 import com.github.timepsilon.Core;
+import com.github.timepsilon.items.custom.TeruTeruBozuItem;
 import com.github.timepsilon.items.custom.TimeGearItem;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -27,6 +28,12 @@ public class ModItems {
     public static final ItemEntry<Item> GOLDEN_TICKET = Core.REGISTRATE.item("golden_ticket", Item::new)
             .properties(p -> p.stacksTo(64))
             .properties(p -> p.rarity(Rarity.EPIC))
+            .tab(NumismaticsCreativeModeTabs.getBaseTabKey())
+            .register();
+
+    public static final ItemEntry<TeruTeruBozuItem> TERU_TERU_BOZU = Core.REGISTRATE.item("teru_teru_bozu", TeruTeruBozuItem::new)
+            .properties(p -> p.stacksTo(1))
+            .properties(p -> p.rarity(Rarity.RARE))
             .tab(NumismaticsCreativeModeTabs.getBaseTabKey())
             .register();
 
