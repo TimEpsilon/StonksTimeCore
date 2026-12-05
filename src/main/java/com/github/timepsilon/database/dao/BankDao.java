@@ -17,6 +17,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 public class BankDao {
 
@@ -48,6 +49,22 @@ public class BankDao {
             LIMIT ?
             """;
 
+    private static final String CREATE_TIME_INDEX = "CREATE INDEX IF NOT EXISTS banks_time ON banks (time)";
+
+    /**
+     * Last balance of each player in each time bucket. SQLite returns the other columns from the row
+     * holding MAX(time), so each bucket keeps the most recent snapshot.
+     */
+    private static final String FETCH_BUCKETED_HISTORY = """
+            SELECT player, username, money,
+                   CAST(strftime('%s', time) AS INTEGER) / ? AS bucket,
+                   MAX(time)
+            FROM banks
+            WHERE time >= ?
+            GROUP BY player, bucket
+            ORDER BY bucket ASC
+            """;
+
     private final PendingWriteQueue<BankEntry> pending = PendingWritesStore.get().banks();
 
     private @Nullable Connection connection;
@@ -76,6 +93,7 @@ public class BankDao {
         if (connection == null) return;
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(CREATE_TABLE);
+            stmt.execute(CREATE_TIME_INDEX);
             upsertStatement = connection.prepareStatement(UPSERT);
         } catch (Exception e) {
             Core.LOGGER.error("Error creating bank accounts table", e);
@@ -134,6 +152,42 @@ public class BankDao {
             return List.of();
         }
     }
+
+    /**
+     * @param bucketSeconds width of a bucket, in seconds
+     * @return the last balance of each player in each bucket since {@code since}, oldest first
+     */
+    public List<BucketedBalance> fetchBucketedBalanceHistory(Instant since, int bucketSeconds) {
+        ensureConnected();
+        if (connection == null) {
+            return List.of();
+        }
+        try (PreparedStatement statement = connection.prepareStatement(FETCH_BUCKETED_HISTORY)) {
+            statement.setInt(1, bucketSeconds);
+            statement.setString(2, SqliteHelper.toIso(since));
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<BucketedBalance> points = new ArrayList<>();
+                while (resultSet.next()) {
+                    points.add(new BucketedBalance(
+                            UUID.fromString(resultSet.getString("player")),
+                            resultSet.getString("username"),
+                            resultSet.getLong("bucket"),
+                            resultSet.getInt("money")
+                    ));
+                }
+                return List.copyOf(points);
+            }
+        } catch (SQLException | IllegalArgumentException e) {
+            Core.LOGGER.error("Failed to fetch bucketed bank balance history", e);
+            if (e instanceof SQLException sql && SqliteHelper.isConnectionError(sql)) {
+                disconnect();
+            }
+            return List.of();
+        }
+    }
+
+    /** @param bucket index of the bucket, counted in buckets since the epoch */
+    public record BucketedBalance(UUID player, String username, long bucket, int money) {}
 
     public boolean tryFlushPending() {
         if (pending.isEmpty()) return true;

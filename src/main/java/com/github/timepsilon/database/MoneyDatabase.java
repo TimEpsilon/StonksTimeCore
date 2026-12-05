@@ -50,6 +50,11 @@ public class MoneyDatabase {
         return dao.fetchPlayerBalanceHistory(since, limit);
     }
 
+    public List<BankDao.BucketedBalance> fetchBucketedBalanceHistory(Instant since, int bucketSeconds) {
+        if (!SqlStatsGate.isEnabled()) return List.of();
+        return dao.fetchBucketedBalanceHistory(since, bucketSeconds);
+    }
+
     public void saveBanks() {
         if (!SqlStatsGate.isEnabled() || server == null) return;
 

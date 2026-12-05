@@ -47,6 +47,7 @@ public class STCConfigServer {
     public final ModConfigSpec.BooleanValue ENABLE_SQL_STATS;
     public final ModConfigSpec.IntValue BANK_SAVE_INTERVAL_SECONDS;
     public final ModConfigSpec.IntValue GRAFANA_SNAPSHOT_INTERVAL_SECONDS;
+    public final ModConfigSpec.IntValue MONEY_GRAPH_WINDOW_MINUTES;
 
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
@@ -218,6 +219,11 @@ public class STCConfigServer {
                         "Set to 0 to disable the snapshot (e.g. if Grafana reads the live file natively).")
                 .translation("config.stonkstimecore.database.grafanaSnapshotIntervalSeconds")
                 .defineInRange("grafanaSnapshotIntervalSeconds", 15, 0, Integer.MAX_VALUE);
+        MONEY_GRAPH_WINDOW_MINUTES = builder
+                .comment("Time span (minutes) of the money graph shown in the player list (tab), e.g. 30, 60 or 240.",
+                        "Needs enableSqlStats.")
+                .translation("config.stonkstimecore.database.moneyGraphWindowMinutes")
+                .defineInRange("moneyGraphWindowMinutes", 240, 5, 24 * 60);
 
         builder.pop();
     }
