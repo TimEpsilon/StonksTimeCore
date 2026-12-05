@@ -1,0 +1,18 @@
+{
+  "name": "Le temps, c'est de l'argent",
+  "icon": "minecraft:clock",
+  "category": "stonkstimecore:time",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Time is Money",
+      "text": "Votre $(l)compte bancaire$() est votre temps de vie. Chaque seconde, l'équivalent d'une seconde en est retiré.$(br2)Un nouveau joueur commence avec $(l)4 heures$(). Le temps restant est affiché en haut de l'écran."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gagner du temps",
+      "text": "$(li)Vendez des objets dans le $(l)Stonks Temporal Chronoscope$().$(li)Gagnez à la $(l)Slot Machine$().$(li)Recevez de l'argent d'autres joueurs : pièces, virements et terminaux bancaires de Create Numismatics utilisent le même compte."
+    }
+  ]
+}
