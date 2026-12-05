@@ -56,7 +56,7 @@ Quand votre solde tombe à **0**, vous subissez des dégâts chaque seconde (« 
 
 Le **SCT** (*Stonks Currency Translator*) donne un prix à chaque objet.
 
-- Les prix sont **propagés par les recettes** : un objet fabriqué vaut la somme de ses ingrédients (un bloc de fer vaut 9 lingots de fer).
+- Les prix sont **propagés par les recettes** : un objet fabriqué vaut la somme de ses ingrédients (un bloc de fer vaut 9 lingots de fer). Chaque valeur SCT est configurable via datapack. Pour regénérer une table SCT voir (StonksGraph)[https://github.com/TimEpsilon/GraphStonksLand]
 - Le prix de chaque objet est visible dans son infobulle.
 - **Le prix baisse quand un objet est beaucoup vendu.** Chaque type d'objet a son propre prix, commun à tout le serveur :
   - les ventes des **72 dernières heures** (`SCTReductionTime`) sont prises en compte ;
@@ -68,7 +68,7 @@ Le **SCT** (*Stonks Currency Translator*) donne un prix à chaque objet.
 
 Le bloc qui transforme vos objets en temps.
 
-- **Fabrication** : *Mechanical Crafting* de Create, avec plaques et lingots de laiton, Precision Mechanism, Electron Tube, Mechanical Crafter, matériaux de mithril, Divine Soulshard et Energized Core d'Iron's Spellbooks, une pièce **Sun** de Numismatics et un **Time Gear**.
+- **Fabrication** : *Mechanical Crafting* de Create, avec plaques et brass ingots, Precision Mechanism, Electron Tube, Mechanical Crafter, mithril, Divine Soulshard et Energized Core d'Iron's Spellbooks, un M-Coin et un **Time Gear**.
 - **Fonctionnement** :
   1. Alimentez-le en rotation Create à **30 RPM minimum**, sans surcharge de stress.
   2. Ouvrez-le, placez vos objets dans la grille, puis validez.
@@ -80,8 +80,8 @@ Le bloc qui transforme vos objets en temps.
 
 ## 6. Golden Ticket et Slot Machine
 
-- **Golden Ticket** : obtenu en vendant au Chronoscope. Il ne peut pas être revendu.
-- **Slot Machine** : fabriquée avec des plaques de laiton, un Electron Tube, un Precision Mechanism, un Flywheel et un **Time Gear**.
+- **Golden Ticket** : obtenu en vendant au Chronoscope. Il ne peut pas être revendu. Utilisable comme focus de l'école de magie **Time**.
+- **Slot Machine** : fabriquée avec des brass plates, un Electron Tube, un Precision Mechanism, un Flywheel et un **Time Gear**.
 - Faites un clic droit sur la Slot Machine avec un Golden Ticket : les rouleaux tournent, puis lancent un [Stonks Random Event](#7-les-stonks-random-events) tiré au sort. Chaque combinaison de symboles (pièce, 0, 7, cerise) correspond à un événement.
 
 ## 7. Les Stonks Random Events
@@ -91,7 +91,7 @@ Le bloc qui transforme vos objets en temps.
 | Événement | Combinaison | Poids | Effet |
 |---|---|---|---|
 | **Win Item** | 7 7 7 | 20 | Donne un objet aléatoire (table de butin `stonkstimecore:sre/give_item`). |
-| **Jackpot** | 🍒 🍒 🍒 | 12 | Gagne ~**1 h** (±10 min). Un joueur bankrupt reçoit des pièces à la place. |
+| **Jackpot** | 🍒 🍒 🍒 | 12 | Gagne ~**1 h** (±10 min). Un joueur bankrupt récupère son ticket. |
 | **Lucky SCT** | 🪙 🪙 🪙 | 5 | **+50 %** d'argent au Chronoscope pendant **15 min**. |
 | **Slow Down** | 0 🪙 🍒 | 4 | Le temps du **serveur** ralentit (×0,25) pendant 1 min. |
 | **Speed Up** | 0 🪙 7 | 4 | Le temps du **serveur** accélère (×4) pendant 1 min. |
@@ -110,8 +110,8 @@ Le bloc qui transforme vos objets en temps.
 ## 8. Le Time Gear
 
 - Un fragment de temps concentré, ingrédient des machines temporelles.
-- **Obtention** : environ **1 coffre de butin sur 2500** (coffres de structures, archéologie, coffres ominous, spawners de trial chambers…). Le serveur annonce chaque découverte.
-- **Utilisé dans** : le Chronoscope, la Slot Machine, le **Time in a Bottle** (mod *Time in a Bottle*) et le **Traveler's Compass** (mod *Traveler's Compass*), dont les recettes sont modifiées par StonksTimeCore.
+- **Obtention** : environ **1 coffre de butin sur 2500** (coffres de structures, archéologie, coffres ominous, spawners de trial chambers…). Le serveur annonce chaque découverte. Apparait au dessus du coffre une fois ouvert.
+- **Utilisé dans** : le Chronoscope, la Slot Machine, la **Time in a Bottle** (mod *Time in a Bottle*) et le **Traveler's Compass** (mod *Traveler's Compass*), dont les recettes sont modifiées par StonksTimeCore.
 
 ## 9. L'école de magie « Time » (Iron's Spells 'n Spellbooks)
 
@@ -120,14 +120,14 @@ StonksTimeCore ajoute une école de magie **Time** (couleur cyan), avec ses attr
 | Sort | Rareté min. | Niveau max | Recharge | Effet |
 |---|---|---|---|---|
 | **Boost** | Commun | 5 | 5 min | Repousse violemment les créatures autour du lanceur. |
-| **Mirror** | Peu commun | 1 | 3 min | Orbe : retourne l'écran des joueurs touchés. |
-| **Growth Spurt** | Rare | 3 | 5 min | Orbe : fait grandir les créatures touchées. |
-| **Shrinkflation** | Rare | 3 | 5 min | Orbe : fait rapetisser les créatures touchées. |
+| **Mirror** | Peu commun | 1 | 3 min | Orbe : retourne l'écran des joueurs touchés. Annulable avec un seau de lait.|
+| **Growth Spurt** | Rare | 3 | 5 min | Orbe : fait grandir les créatures touchées. Annulable avec un seau de lait.|
+| **Shrinkflation** | Rare | 3 | 5 min | Orbe : fait rapetisser les créatures touchées. Annulable avec un seau de lait.|
 | **Time Stealing** | Rare | 4 | 10 min | Vole du temps au joueur ciblé et le donne au lanceur. |
 | **Slow Down** | Épique | 1 | 15 min | Lance l'événement *Slow Down*. |
 | **Speed Up** | Épique | 1 | 15 min | Lance l'événement *Speed Up*. |
-| **Timeless** | Épique | 3 | 1 h | Orbe : les joueurs touchés perdent de l'argent à chaque coup reçu. |
-| **Hot Potato** | Épique | 1 | 1 h | Vous donne la *Hot Potato* (voir l'événement). |
+| **Timeless** | Épique | 3 | 1 h | Orbe : les joueurs touchés perdent de l'argent à chaque coup reçu. Annulable avec un seau de lait.|
+| **Hot Potato** | Épique | 1 | 1 h | Vous donne la *Hot Potato* (voir l'événement). Annulable avec un seau de lait.|
 | **LifeLink** | Épique | 1 | 1 h 30 | Lance un *Life Link* sur le serveur. |
 
 - Les orbes (Mirror, Growth Spurt, Shrinkflation, Timeless) explosent dans un rayon de 3,5 blocs et touchent les créatures en vue.
@@ -141,7 +141,7 @@ StonksTimeCore ajoute une école de magie **Time** (couleur cyan), avec ses attr
 | **Create Numismatics** | Le solde du compte bancaire **est** le temps du joueur. Bank Terminal bloqué en faillite. La pièce *Sun* entre dans la recette du Chronoscope. |
 | **Iron's Spells 'n Spellbooks** | École **Time** et ses 10 sorts. Matériaux d'Iron's dans la recette du Chronoscope. |
 | **Iron's Restrictions** (modpack) | Les sorts Time **ne peuvent pas** être appris via l'*Unfinished Manuscript*. Un *Time Manuscript* existe. |
-| **Dark Doppelganger** (modpack) | Le boss utilise des sorts Time : **Boost** dès la phase 2, *Slow Down* / *Speed Up* en phase 3, puis **Mirror**, **Shrinkflation** et **Timeless** en phase finale. Attention aux orbes *Timeless* : chaque coup reçu ensuite coûte du temps. |
+| **Dark Doppelganger** (modpack) | Le boss utilise des sorts Time : **Boost** dès la phase 2, *Slow Down* / *Speed Up* en phase 3, puis **Mirror**, **Shrinkflation** et **Timeless** en phase finale. |
 | **Pehkui** | Gère la taille des joueurs pour *Growth Spurt* et *Shrinkflation*. |
 | **Jackpot** (modpack) | Les effets de StonksTimeCore sont exclus des potions aléatoires de Jackpot. |
 | **Born in Chaos**, **Artifacts** | Leurs monstres (Krampus, Mother Spider, Mimic…) font partie de l'événement *Spawn Mob*. |
@@ -152,7 +152,7 @@ StonksTimeCore ajoute une école de magie **Time** (couleur cyan), avec ses attr
 
 ## 11. Options côté joueur
 
-Dans **Options → Accessibilité**, ou dans **Mods → StonksTimeCore → Config** :
+Dans **Config -> StonksTimeCore** :
 
 | Option | Défaut | Effet |
 |---|---|---|
