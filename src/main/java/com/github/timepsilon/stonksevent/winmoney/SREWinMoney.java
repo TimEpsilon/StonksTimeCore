@@ -1,6 +1,7 @@
 package com.github.timepsilon.stonksevent.winmoney;
 
 import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.items.ModItems;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.time.TimerHandler;
@@ -36,22 +37,21 @@ public class SREWinMoney extends AbstractRandomStonksEvent {
 
         int money = amount  * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
         if (isOut) {
-            List<ItemStack> coins = TimeUtils.minimumNumberOfCoins(money);
-
-            // Identical to a /give animation
-            for (ItemStack item : coins) {
-                givePlayer(player, item);
-            }
+            givePlayer(player, new ItemStack(ModItems.GOLDEN_TICKET.get(),1));
+            player.sendSystemMessage(
+                    Component.translatable("sre.stonkstimecore.win_money.amount", TimeUtils.secondsToTime(amount), money,
+                                    Component.literal("\u9000").withStyle(ChatFormatting.WHITE))
+                            .withStyle(ChatFormatting.GREEN)
+            );
         } else {
             account.deposit(money);
             TimerHandler.sendInfoPacket((ServerPlayer) player, "+"+money+"\u9000");
+            player.sendSystemMessage(
+                    Component.translatable("sre.stonkstimecore.win_money.amount", TimeUtils.secondsToTime(amount), money,
+                                    Component.literal("\u9000").withStyle(ChatFormatting.WHITE))
+                            .withStyle(ChatFormatting.GREEN)
+            );
         }
-
-        player.sendSystemMessage(
-                Component.translatable("sre.stonkstimecore.win_money.amount", TimeUtils.secondsToTime(amount), money,
-                                Component.literal("\u9000").withStyle(ChatFormatting.WHITE))
-                        .withStyle(ChatFormatting.GREEN)
-        );
     }
 
     @Override

@@ -51,6 +51,7 @@
   "sre.stonkstimecore.win_money.description" : "Gain d'argent! Tu devrais parier plus souvent!",
   "sre.stonkstimecore.win_money.name" : "Jackpot",
   "sre.stonkstimecore.win_money.amount" : "Tu as gagné %ss / %s%s!",
+  "sre.stonkstimecore.win_money.isout" : "Tu es banqueroute! Reprends ton ticket et casses toi!",
   "sre.stonkstimecore.lose_money.name" : "Liquidation Judiciaire",
   "sre.stonkstimecore.lose_money.amount" : "Tu as perdu %ss / %s%s!",
   "sre.stonkstimecore.lose_money.description" : "Perte d'argent! Retentes ta chance!",
