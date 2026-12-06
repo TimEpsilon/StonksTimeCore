@@ -170,6 +170,39 @@
         },
         {
           "type": "minecraft:item",
+          "name": "irons_spellbooks:mithril_ingot",
+          "weight": 90,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/rare_mob_loot",
+          "expand" : true,
+          "weight": 100,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "irons_spellbooks:divine_soulshard",
           "weight": 60,
           "quality": 2
@@ -178,8 +211,25 @@
           "type": "minecraft:tag",
           "name": "stonkstimecore:sre/give_item/relics",
           "expand": true,
-          "weight": 5,
+          "weight": 10,
           "quality": 0
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/relic_experience",
+          "expand": true,
+          "weight": 25,
+          "quality": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 12,
+                "max": 56
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
@@ -200,6 +250,20 @@
           "expand" : true,
           "weight": 100,
           "quality": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/irons_restriction_upgrade",
+          "expand" : true,
+          "weight": 50,
+          "quality": -1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/sophisticated_backpack",
+          "expand" : true,
+          "weight": 30,
+          "quality": 0
         }
       ]
     }
