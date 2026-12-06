@@ -233,6 +233,37 @@
           "expand" : true,
           "weight": 100,
           "quality": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/relic_experience",
+          "expand": true,
+          "weight": 25,
+          "quality": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 12,
+                "max": 56
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/irons_restriction_upgrade",
+          "expand" : true,
+          "weight": 50,
+          "quality": -1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "stonkstimecore:sre/give_item/sophisticated_backpack",
+          "expand" : true,
+          "weight": 30,
+          "quality": 0
         }
       ]
     }
