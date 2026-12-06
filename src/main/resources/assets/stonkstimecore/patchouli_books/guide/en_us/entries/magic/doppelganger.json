@@ -1,0 +1,13 @@
+{
+  "name": "Dark Doppelganger",
+  "icon": "darkdoppelganger:shadow_orb",
+  "category": "stonkstimecore:magic",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Dark Doppelganger",
+      "text": "This boss uses Time spells: $(l)Boost$() from phase 2, then $(l)Mirror$(), $(l)Shrinkflation$() and $(l)Timeless$() in its final phase.$(br2)These effects can be cancelled with milk."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace" : false,
+  "values" : [
+    {"id" :  "sophisticatedbackpacks:stack_upgrade_tier_3", "required" :  false},
+    {"id" :  "sophisticatedbackpacks:everlasting_upgrade", "required" :  false},
+    {"id" :  "sophisticatedbackpacks:inception_upgrade", "required" :  false}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Time Gear",
+  "icon": "stonkstimecore:time_gear",
+  "category": "stonkstimecore:world",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stonkstimecore:time_gear",
+      "title": "Time Gear",
+      "text": "Un fragment de temps concentré, trouvé dans environ $(l)1 coffre sur 5000$(). Le serveur annonce chaque découverte."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Utilisations",
+      "text": "Le Time Gear sert à fabriquer :$(li)le Stonks Temporal Chronoscope ;$(li)la Slot Machine ;$(li)le Time in a Bottle ;$(li)le Traveler's Compass.$(br2)Si un joueur place un Time Gear, son pseudo et son temps restant apparaissent au dessus."
+    }
+  ]
+}

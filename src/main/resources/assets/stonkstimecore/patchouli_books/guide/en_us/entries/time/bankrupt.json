@@ -1,0 +1,23 @@
+{
+  "name": "Death and Bankruptcy",
+  "icon": "minecraft:skeleton_skull",
+  "category": "stonkstimecore:time",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Death",
+      "text": "Each death costs $(l)10%%$() of your money, which drops as coins around you. For a normal death, only $(l)25%%$() of your lost coins are dropped, but you can gain an additional $(l)+25%%$() with each level of looting."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bankrupt",
+      "text": "Dying with $(4)0s$() makes you $(4)bankrupt$():$(li)your timer stops and your max health drops;$(li)the Bank Terminal and the Chronoscope are locked;$(li)your screen turns black and white.$(br2)Only an admin can lift this status."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Black and White",
+      "text": "The black and white effect can be turned off in $(l)Options > Config > StonksTimeCore > Client$()."
+    }
+  ]
+}

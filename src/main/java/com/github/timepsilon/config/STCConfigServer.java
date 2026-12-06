@@ -19,6 +19,8 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue SCT_REDUCTION_CHARACTERISTIC_AMOUNT;
     public final ModConfigSpec.DoubleValue SCT_REDUCTION_LIMIT_PROPORTION;
     public final ModConfigSpec.IntValue SCT_REDUCTION_TIME;
+    public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_MEAN;
+    public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_ERROR;
 
     public final ModConfigSpec.DoubleValue DEATH_LOSS;
     public final ModConfigSpec.DoubleValue SRE_GAIN_AMOUNT;
@@ -105,6 +107,14 @@ public class STCConfigServer {
                 .comment("How many hours should a transaction count towards decreasing an item's price?")
                 .translation("config.stonkstimecore.SCTReductionTime")
                 .defineInRange("SCTReductionTime", 72, 1, 720);
+        RANDOMIUM_LOG_MEAN = builder
+                .comment("When converting randomium, what is the average of the conversion value, in log scale. A value of 2 means that 50% of values lie under 10^2 = 100.")
+                .translation("config.stonkstimecore.RandomiumLogMean")
+                .defineInRange("RandomiumLogMean",2f, -3,5);
+        RANDOMIUM_LOG_ERROR = builder
+                .comment("When converting randomium, what is the standard deviation of the conversion value, in log scale.")
+                .translation("config.stonkstimecore.RandomiumLogStd")
+                .defineInRange("RandomiumLogStd",0.8f, 0.00001f,3.5f);
 
         builder.pop();
         builder.translation("config.stonkstimecore.sre").push("SRE");
@@ -176,7 +186,7 @@ public class STCConfigServer {
         SRE_TIMELESS_LOSS = builder
                 .comment("Amount of money to lose on incoming damage.")
                 .translation("config.stonkstimecore.sre.timelessLoss")
-                .defineInRange("timelessLoss", 60, 0, Integer.MAX_VALUE);
+                .defineInRange("timelessLoss", 30, 0, Integer.MAX_VALUE);
         SRE_GROWTH_SPURT_DURATION = builder
                 .comment("Duration (in seconds) during which the entity will be taller.")
                 .translation("config.stonkstimecore.sre.growthSpurtDuration")

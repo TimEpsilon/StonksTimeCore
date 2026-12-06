@@ -1,15 +1,24 @@
 package com.github.timepsilon.loot;
 
 import com.github.timepsilon.Core;
+import com.github.timepsilon.entity.ModEntities;
+import com.github.timepsilon.entity.custom.TimeGearEntity;
 import com.github.timepsilon.items.ModItems;
+import com.github.timepsilon.particle.ModParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -64,10 +73,23 @@ public class TimeGearGlobalLootModifier extends LootModifier {
 
         // Luck influences the result
         if (lootContext.getRandom().nextFloat() < probability * (1+lootContext.getLuck())) {
-            generatedLoot.add(new ItemStack(ModItems.TIME_GEAR.get()));
 
-            Vec3 vec = lootContext.getParamOrNull(LootContextParams.ORIGIN);
-            Core.LOGGER.info("{} Has discovered a Time Gear at {} ({})", entity, vec, id);
+            Vec3 spawn = lootContext.getParamOrNull(LootContextParams.ORIGIN);
+            ServerLevel level = lootContext.getLevel();
+            Direction direction = entity.getDirection();
+
+            TimeGearEntity timeGearEntity = ModEntities.TIME_GEAR.get().create(level);
+            timeGearEntity.moveTo(spawn.x, spawn.y+1, spawn.z);
+            timeGearEntity.setYRot(direction.toYRot());
+            timeGearEntity.setYHeadRot(direction.toYRot());
+            timeGearEntity.setYBodyRot(direction.toYRot());
+            timeGearEntity.setPlayerUUID(entity.getUUID());
+            level.addFreshEntity(timeGearEntity);
+
+            level.playSound(null, spawn.x, spawn.y, spawn.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 5.0f, 0.5F);
+            level.sendParticles(ModParticles.TIME_PARTICLES.get(), spawn.x, spawn.y+1, spawn.z, 50, 0.3,0.3,0.3,3);
+
+            Core.LOGGER.info("{} Has discovered a Time Gear at {} ({})", entity, spawn, id);
 
             for (ServerPlayer p : lootContext.getLevel().getServer().getPlayerList().getPlayers()) {
                 // Global chat message

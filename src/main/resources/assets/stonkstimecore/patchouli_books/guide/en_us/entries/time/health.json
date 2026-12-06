@@ -1,0 +1,13 @@
+{
+  "name": "Health and Time",
+  "icon": "minecraft:golden_apple",
+  "category": "stonkstimecore:time",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Health and Time",
+      "text": "Your max health depends on your time:$(li)Under $(l)30 mins$(): you lose 1 max HP every 3 mins, down to -10 HP.$(li)Over $(l)6 h$(): you gain 1 max HP every 2 h, up to +20 HP.$(br2)At $(4)0s$() you take damage every second."
+    }
+  ]
+}

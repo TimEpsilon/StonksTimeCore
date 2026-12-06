@@ -1,0 +1,23 @@
+{
+  "name": "Stonks Random Events",
+  "icon": "minecraft:firework_rocket",
+  "category": "stonkstimecore:gambling",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Good events",
+      "text": "$(2)Win Item$(): Win a random item. You get better items with a higher luck stat.$(br)$(2)Jackpot$(): Win around 1 h of time.$(br)$(2)Lucky SCT$(): Gain an additional +50%% money at the Chronoscope for 15 mins."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bad events (1)",
+      "text": "$(4)Slow Down / Speed Up$(): Change the server tick speed by x0.25 or x4 for 1 min, stackable.$(br)$(4)Life Link$(): For 1 h, if someone dies, everyone dies.$(br)$(4)Spawn Mob$(): Spawn a random dangerous mob.$(br)$(4)Bankrupt$(): Lose around 30 mins.$(4)Teleportation$(): Teleport in front of a moving train or 1000 blocks away.$(br)$(4)Hot Potato$(): Hit a player to give them the hot potato. After 10 mins, the player dies."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bad events (2)",
+      "text": "$(br)$(4)Timeless$(): Each hit drops your money on the ground, active for 10 mins. Each level of looting drops more money.$(br)$(4)Boost$(): Get thrown in the air.$(4)Growth Spurt / Shrinkflation$(): Become bigger or smaller for 2 mins.$(br)$(4)Mirror$(): Flips your screen for 3 mins.$(br)$(4)Oops All 1s!$(): Health, hunger and durability of your gear drop to 1."
+    }
+  ]
+}

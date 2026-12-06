@@ -1,0 +1,19 @@
+{
+  "name": "Stonks Temporal Chronoscope",
+  "icon": "stonkstimecore:stonks_temporal_chronoscope",
+  "category": "stonkstimecore:economy",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stonkstimecore:stonks_temporal_chronoscope",
+      "title": "Chronoscope",
+      "text": "Turns items into time. Made in a $(l)Mechanical Crafter$() with brass, Iron's Spellbooks materials, a $(l)M-Coin() and a $(l)Time Gear$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to use",
+      "text": "Power it with Create rotation at $(l)30 RPM$() or more, without overstress. Open it, put items in, then confirm: their SCT value goes to your account.$(br2)Renamed items, coins, Golden Tickets and backpacks are refused. Warning, if you are bankrupt, you can no longer convert items."
+    }
+  ]
+}

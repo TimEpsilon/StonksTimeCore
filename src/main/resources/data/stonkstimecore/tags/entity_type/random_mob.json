@@ -7,6 +7,7 @@
     "minecraft:warden",
     "minecraft:witch",
     "minecraft:creeper",
+    "irons_spellbooks:ice_spider",
     {"id":  "born_in_chaos_v1:skeleton_thrasher", "required" :  false},
     {"id":  "born_in_chaos_v1:bonescaller", "required" :  false},
     {"id":  "born_in_chaos_v1:fallen_chaos_knight", "required" :  false},

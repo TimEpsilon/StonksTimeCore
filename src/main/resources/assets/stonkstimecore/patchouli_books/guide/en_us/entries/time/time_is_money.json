@@ -1,0 +1,18 @@
+{
+  "name": "Time is Money",
+  "icon": "minecraft:clock",
+  "category": "stonkstimecore:time",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Time is Money",
+      "text": "Your $(l)bank account$() is your lifetime. Every second, you lose 1 M-Cent.$(br2)New players start with $(l)4 hours$(). The time you have left is shown at the bottom of the screen."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Earning time",
+      "text": "$(li)Sell items in the $(l)Stonks Temporal Chronoscope$().$(li)Win at the $(l)Slot Machine$().$(li)Get money from other players: coins, transfers and bank terminals of Create Numismatics all use the same account."
+    }
+  ]
+}

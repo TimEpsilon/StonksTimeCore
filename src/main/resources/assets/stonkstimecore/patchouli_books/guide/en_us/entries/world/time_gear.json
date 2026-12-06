@@ -1,0 +1,19 @@
+{
+  "name": "Time Gear",
+  "icon": "stonkstimecore:time_gear",
+  "category": "stonkstimecore:world",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stonkstimecore:time_gear",
+      "title": "Time Gear",
+      "text": "A fragment of concentrated time, found in about $(l)1 loot chest out of 5000$(). The server announces every discovery."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Uses",
+      "text": "The Time Gear is needed to craft:$(li)the Stonks Temporal Chronoscope;$(li)the Slot Machine;$(li)the Time in a Bottle;$(li)the Traveler's Compass.$(br2)If a player places a Time Gear, their name and remaining time is shown while the gear ticks."
+    }
+  ]
+}

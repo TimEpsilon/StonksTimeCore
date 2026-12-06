@@ -1,0 +1,19 @@
+{
+  "name": "Slot Machine",
+  "icon": "stonkstimecore:slot_machine",
+  "category": "stonkstimecore:gambling",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stonkstimecore:golden_ticket",
+      "title": "Golden Ticket",
+      "text": "Chaque objet vendu au Chronoscope a une petite chance de devenir un Golden Ticket (approximativement 1/5000 pour un objet peu cher). Les objets chers ont une probabilité plus élevée (1/1000 pour un objet cher)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stonkstimecore:crafting/slot_machine",
+      "text": "Utilisez un Golden Ticket sur la Slot Machine pour lancer un $(l)Stonks Random Event$()."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ public class ModSounds {
     public static Holder<SoundEvent> SLOT_MACHINE_PULLING = registerSoundEvent("slot_machine.pulling");
     public static Holder<SoundEvent> SLOT_MACHINE_WINNING = registerSoundEvent("slot_machine.winning");
     public static Holder<SoundEvent> SLOT_MACHINE_LOSING = registerSoundEvent("slot_machine.losing");
+    public static Holder<SoundEvent> TERU_TERU_BOZU_USE = registerSoundEvent("teru_teru_bozu.use");
 
 
     private static Holder<SoundEvent> registerSoundEvent(String id) {
