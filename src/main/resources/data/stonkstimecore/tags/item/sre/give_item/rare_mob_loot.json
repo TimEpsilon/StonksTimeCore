@@ -1,0 +1,11 @@
+{
+  "replace" : false,
+  "values" : [
+    {"id" :  "irons_spellbooks:cinder_essence", "required" :  false},
+    {"id" :  "irons_spellbooks:icy_fang", "required" :  false},
+    {"id" :  "born_in_chaos_v1:pileof_dark_metal", "required" :  false},
+    {"id" :  "born_in_chaos_v1:seedof_chaos", "required" :  false},
+    {"id" :  "born_in_chaos_v1:nightmare_stalker_skull", "required" :  false},
+    {"id" :  "born_in_chaos_v1:nightmare_claw", "required" :  false}
+  ]
+}

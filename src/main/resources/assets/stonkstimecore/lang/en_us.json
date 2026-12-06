@@ -3,6 +3,10 @@
   "item.stonkstimecore.time_gear.tooltip.summary" : "A concentrated fragment of time. Serves as a building base for most time-based devices. Found in 1/2500 loot chests.",
   "item.stonkstimecore.golden_ticket" : "Golden Ticket",
   "item.stonkstimecore.golden_ticket.tooltip.summary" : "Can be used on a _Slot Machine_ to get some goodies... or not.",
+  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
+  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
+  "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",
+  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s hung a Teru Teru Bozu: the sky clears up!",
 
   "block.stonkstimecore.slot_machine" : "Slot Machine",
   "block.stonkstimecore.slot_machine.tooltip.summary" : "Use a _Golden Ticket_ and try to win a price!",
@@ -16,6 +20,7 @@
   "sounds.stonkstimecore.slot_machine.winning" : "Slot Machine Winning",
   "sounds.stonkstimecore.slot_machine.pulling" : "Slot Machine Pulling",
   "sounds.stonkstimecore.slot_machine.spinning" : "Slot Machine Spinning",
+    "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
 
   "error.stonkstimecore.banking_while_out" : "Bank is unavailable to bankrupt players",
 
@@ -52,6 +57,7 @@
   "sre.stonkstimecore.win_money.description" : "Won some money! You should gamble more!",
   "sre.stonkstimecore.win_money.name" : "Jackpot",
   "sre.stonkstimecore.win_money.amount" : "You won %ss / %s%s!",
+  "sre.stonkstimecore.win_money.isout" : "You're bankrupt! Have your ticket back and get out of here!",
   "sre.stonkstimecore.lose_money.name" : "Bankrupt",
   "sre.stonkstimecore.lose_money.amount" : "You lost %ss / %s%s!",
   "sre.stonkstimecore.lose_money.description" : "Lost some money! Better luck next time!",
@@ -92,6 +98,8 @@
   "config.stonkstimecore.SCTReductionLimitProportion" : "SCTReductionLimitProportion",
   "config.stonkstimecore.SCTReductionCharacteristicAmount" : "SCTReductionCharacteristicAmount",
   "config.stonkstimecore.SCTReductionTime" : "SCTReductionTime",
+  "config.stonkstimecore.RandomiumLogMean" : "RandomiumLogMean",
+  "config.stonkstimecore.RandomiumLogStd" : "RandomiumLogStd",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",

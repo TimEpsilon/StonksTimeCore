@@ -3,6 +3,10 @@
   "item.stonkstimecore.time_gear.tooltip.summary" : "Un fragment de temps concentré. Sert de base à la plupart des machines temporelles. Trouvable dans 1/2500 coffres de loot.",
   "item.stonkstimecore.golden_ticket" : "Ticket d'Or",
   "item.stonkstimecore.golden_ticket.tooltip.summary" : "Peut être utilisé avec une _Machine à Sous_ pour gagner des cadeaux... ou pas",
+  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
+  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "Une petite poupée de papier qui appelle le beau temps. _Clic droit_ pour chasser la pluie ou la neige. Se repose _5 minutes_ après usage.",
+  "item.stonkstimecore.teru_teru_bozu.already_clear" : "Le ciel est déjà dégagé.",
+  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s a suspendu un Teru Teru Bozu : le ciel s'éclaircit !",
 
   "block.stonkstimecore.slot_machine" : "Machine à Sous",
   "block.stonkstimecore.slot_machine.tooltip.summary" : "Utilises un _Ticket d'Or_ et tentes de gagner un prix!",
@@ -16,6 +20,7 @@
   "sounds.stonkstimecore.slot_machine.winning" : "Machine à Sous Victoire",
   "sounds.stonkstimecore.slot_machine.pulling" : "Machine à Sous Activation",
   "sounds.stonkstimecore.slot_machine.spinning" : "Machine à Sous Allumée",
+  "sounds.stonkstimecore.teru_teru_bozu.use" : "Le ciel s'éclaircit",
 
   "error.stonkstimecore.banking_while_out" : "Banque non disponible aux joueurs en banqueroute.",
 
@@ -51,6 +56,7 @@
   "sre.stonkstimecore.win_money.description" : "Gain d'argent! Tu devrais parier plus souvent!",
   "sre.stonkstimecore.win_money.name" : "Jackpot",
   "sre.stonkstimecore.win_money.amount" : "Tu as gagné %ss / %s%s!",
+  "sre.stonkstimecore.win_money.isout" : "Tu es banqueroute! Reprends ton ticket et casses toi!",
   "sre.stonkstimecore.lose_money.name" : "Liquidation Judiciaire",
   "sre.stonkstimecore.lose_money.amount" : "Tu as perdu %ss / %s%s!",
   "sre.stonkstimecore.lose_money.description" : "Perte d'argent! Retentes ta chance!",

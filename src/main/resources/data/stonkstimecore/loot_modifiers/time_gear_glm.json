@@ -1,7 +1,7 @@
 {
   "type": "stonkstimecore:time_gear_glm",
   "conditions": [],
-  "probability": 0.0004,
+  "probability": 0.0002,
   "whitelist": [
     "^.*:.*chests/.*$",
     "^betterarcheology:archeology/chest_.*$",

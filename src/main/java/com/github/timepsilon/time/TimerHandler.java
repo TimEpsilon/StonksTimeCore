@@ -175,6 +175,12 @@ public class TimerHandler {
         }
         if (matched == null) return;
 
+        // A bankrupt player has no running account: coins can't be picked up
+        if (PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID())) {
+            event.setCanPickup(TriState.FALSE);
+            return;
+        }
+
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
         int amount = itemStack.getCount();
         int total = matched.value * amount;
