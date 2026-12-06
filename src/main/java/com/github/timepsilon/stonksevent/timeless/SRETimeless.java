@@ -4,6 +4,7 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
+import com.github.timepsilon.time.PlayerOutData;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,6 +74,18 @@ public class SRETimeless extends AbstractRandomStonksEvent {
             player.drop(item, true, false);
         }
 
+    }
+
+    @SubscribeEvent
+    public static void onHit(LivingDamageEvent.Pre event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!player.hasEffect(ModMobEffects.TIMELESS)) return;
+
+        PlayerOutData timer = PlayerOutData.getPlayerOutData(player.server);
+
+        if (timer.isOut(player.getUUID())) {
+            event.setNewDamage(event.getNewDamage() * 2);
+        }
     }
 
     @SubscribeEvent
