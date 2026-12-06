@@ -302,11 +302,11 @@ public class StonksTemporalChronoscopeEntity extends KineticBlockEntity implemen
 
     private float computeRandomAmount(int n) {
         float amount = 0;
-        List<Float> sctValues = SCTManager.SCT_MAP.values().stream().toList();
         while (n > 0) {
-            amount += Math.clamp(
-                    sctValues.get(level.getRandom().nextInt(sctValues.size())),
-                    0 , 21600);
+            float value = (float) (level.getRandom().nextGaussian() * STCConfigServer.CONFIG.RANDOMIUM_LOG_ERROR.get() + STCConfigServer.CONFIG.RANDOMIUM_LOG_MEAN.get());
+            amount += (float) Math.clamp(
+                    Math.pow(10,value),
+                    1 , 6*3600);
             n -= 1;
         }
         return amount;

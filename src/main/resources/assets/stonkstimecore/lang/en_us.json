@@ -93,6 +93,8 @@
   "config.stonkstimecore.SCTReductionLimitProportion" : "SCTReductionLimitProportion",
   "config.stonkstimecore.SCTReductionCharacteristicAmount" : "SCTReductionCharacteristicAmount",
   "config.stonkstimecore.SCTReductionTime" : "SCTReductionTime",
+  "config.stonkstimecore.RandomiumLogMean" : "RandomiumLogMean",
+  "config.stonkstimecore.RandomiumLogStd" : "RandomiumLogStd",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",
