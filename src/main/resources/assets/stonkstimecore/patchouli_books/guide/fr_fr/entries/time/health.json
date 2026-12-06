@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Santé et temps",
-      "text": "Votre santé max dépend de votre temps :$(li)Sous $(l)30 min$() : -1 PV max toutes les 3 min, jusqu'à -10 PV.$(li)Au-dessus de $(l)6 h$() : +1 PV max toutes les 2 h, jusqu'à +20 PV.$(br2)À $(4)0$(), vous subissez des dégâts chaque seconde."
+      "text": "Votre santé max dépend de votre temps :$(li)Sous $(l)30 mins$() : -1 PV max toutes les 3 mins, jusqu'à -10 PV.$(li)Au-dessus de $(l)6 h$() : +1 PV max toutes les 2 h, jusqu'à +20 PV.$(br2)À $(4)0s$(), vous subissez des dégâts chaque seconde."
     }
   ]
 }

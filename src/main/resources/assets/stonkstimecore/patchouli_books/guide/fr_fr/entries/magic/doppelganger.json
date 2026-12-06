@@ -1,6 +1,6 @@
 {
   "name": "Dark Doppelganger",
-  "icon": "minecraft:wither_skeleton_skull",
+  "icon": "darkdoppelganger:shadow_orb",
   "category": "stonkstimecore:magic",
   "sortnum": 8,
   "pages": [

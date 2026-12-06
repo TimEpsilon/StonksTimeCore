@@ -126,5 +126,5 @@
   "ui.stonkstimecore.size" : "% Blocs de Haut",
 
   "book.stonkstimecore.guide.name" : "Guide de StonksLand",
-  "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore modifie les autres mods."
+  "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack."
 }

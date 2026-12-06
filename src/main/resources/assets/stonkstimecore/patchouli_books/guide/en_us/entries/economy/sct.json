@@ -1,6 +1,6 @@
 {
   "name": "SCT: Item Prices",
-  "icon": "minecraft:gold_ingot",
+  "icon": "numismatics:sun",
   "category": "stonkstimecore:economy",
   "sortnum": 3,
   "pages": [
@@ -12,7 +12,13 @@
     {
       "type": "patchouli:text",
       "title": "Falling prices",
-      "text": "Each item has one price for the whole server. The more it is sold over the last $(l)72 h$(), the lower its price, down to $(l)10%$() of its base value. It goes back up over time.$(br2)$(l)Tip:$() sell many different items."
+      "text": "Each item has a unique common price for the whole server. The more it is sold over the last $(l)72 h$(), the lower its price falls, down to $(l)10%%$() of its base value. It goes back up over time.$(br2)$(l)Tip:$() sell many different items."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "randomium:randomium",
+      "title": "Randomium",
+      "text": "When randomium is sold, you receive a random value between 1s and 6h, with a higher likelihood of getting around 100s."
     }
   ]
 }

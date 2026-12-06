@@ -7,17 +7,17 @@
     {
       "type": "patchouli:text",
       "title": "Mort",
-      "text": "Chaque mort coûte $(l)10 %$() de votre argent, qui s'échappe sous forme de pièces autour de vous."
+      "text": "Chaque mort coûte $(l)10 %%$() de votre argent, qui drop sous forme de pièces autour de vous. Pour une mort normale, seuls $(l)25 %%$() de l'argent perdu drop au sol, mais chaque niveau de looting ajoute $(l)+25 %%$()."
     },
     {
       "type": "patchouli:text",
-      "title": "Bankrupt",
-      "text": "Mourir à $(4)0$() vous rend $(4)bankrupt$() :$(li)votre minuteur s'arrête et votre santé max baisse ;$(li)le Bank Terminal et le Chronoscope sont bloqués ;$(li)votre écran passe en noir et blanc.$(br2)Seul un admin peut lever ce statut."
+      "title": "Banqueroute",
+      "text": "Mourir à $(4)0s$() vous rend $(4)banqueroute() :$(li)votre minuteur s'arrête et votre santé max baisse ;$(li)le Bank Terminal et le Chronoscope sont bloqués ;$(li)votre écran passe en noir et blanc.$(br2)Seul un admin peut lever ce statut."
     },
     {
       "type": "patchouli:text",
       "title": "Noir et blanc",
-      "text": "L'effet noir et blanc se désactive dans $(l)Options > Accessibilité$()."
+      "text": "L'effet noir et blanc se désactive dans $(l)Options > Config > StonksTimeCore > Client$()."
     }
   ]
 }

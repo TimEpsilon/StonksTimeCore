@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Time is Money",
-      "text": "Votre $(l)compte bancaire$() est votre temps de vie. Chaque seconde, l'équivalent d'une seconde en est retiré.$(br2)Un nouveau joueur commence avec $(l)4 heures$(). Le temps restant est affiché en haut de l'écran."
+      "text": "Votre $(l)compte bancaire$() est votre temps de vie. Chaque seconde, vous perdez 1 M-Centime.$(br2)Un nouveau joueur commence avec $(l)4 heures$(). Le temps restant est affiché en bas de l'écran."
     },
     {
       "type": "patchouli:text",

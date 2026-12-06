@@ -7,22 +7,17 @@
     {
       "type": "patchouli:text",
       "title": "Bons événements",
-      "text": "$(2)Win Item$() : un objet aléatoire.$(br)$(2)Jackpot$() : environ 1 h de temps.$(br)$(2)Lucky SCT$() : +50 % d'argent au Chronoscope pendant 15 min."
+      "text": "$(2)Gain d'Item$() : Gagnez un objet aléatoire. Les objets sont plus rare selon le niveau de luck.$(br)$(2)Jackpot$() : Gagnez environ 1 h de temps.$(br)$(2)SCT Chanceux$() : Gain additionnel de +50 % d'argent au Chronoscope pendant 15 mins."
     },
     {
       "type": "patchouli:text",
       "title": "Mauvais (1)",
-      "text": "$(4)Slow Down / Speed Up$() : temps du serveur x0,25 ou x4 pendant 1 min.$(br)$(4)Life Link$() : pendant 1 h, si quelqu'un meurt, tout le monde meurt.$(br)$(4)Spawn Mob$() : un monstre dangereux apparaît.$(br)$(4)Bankrupt$() : perte d'environ 30 min."
+      "text": "$(4)Ralentissement / Accélération$() : Change le tick speed du serveur d'un facteur x0,25 ou x4 pendant 1 min.$(br)$(4)Lien de Vie$() : Pendant 1 h, si quelqu'un meurt, tout le monde meurt.$(br)$(4)Apparition d'Ennemi$() : Un monstre dangereux aléatoire apparaît.$(br)$(4)Liquidation Judiciaire() : Perte d'environ 30 mins. $(4)Téleportation() : Télporte devant un train en marche ou à 1000 blocs.$(br)$(4)On Joue à Chat?$() : Frappez un joueur pour lui donner la patate chaude. Après 10 mins, le joueur qui a la patate meurt."
     },
     {
       "type": "patchouli:text",
       "title": "Mauvais (2)",
-      "text": "$(4)Teleportation$() : souvent devant un train en marche.$(br)$(4)Hot Potato$() : frappez un joueur en moins de 10 min, ou mourez.$(br)$(4)Timeless$() : chaque coup reçu coûte de l'argent pendant 10 min.$(br)$(4)Boost$() : projeté en l'air."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Mauvais (3)",
-      "text": "$(4)Growth Spurt / Shrinkflation$() : plus grand ou plus petit pendant 2 min.$(br)$(4)Mirror$() : écran retourné pendant 3 min.$(br)$(4)Oops All 1s!$() : santé, faim et durabilité de l'équipement tombent à 1."
+      "text": "$(br)$(4)Perte de Temps$() : Chaque coup reçu drop votre argent au sol, actif pendant 10 mins. Chaque niveau de looting augmente la quantité d'argent droppée.$(br)$(4)Boost$() : Projette en l'air.$(4)Poussée de Croissance / Minimoy$() : Devenez plus grand ou plus petit pendant 2 min.$(br)$(4)Miroir$() : Inverse l'écran pendant 3 mins.$(br)$(4)1-possible!$() : Santé, faim et durabilité de l'équipement tombent à 1."
     }
   ]
 }

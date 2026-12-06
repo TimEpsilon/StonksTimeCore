@@ -7,17 +7,17 @@
     {
       "type": "patchouli:text",
       "title": "École Time",
-      "text": "StonksTimeCore ajoute l'école $(l)Time$() à Iron's Spells 'n Spellbooks. Le Golden Ticket est son focus.$(br2)Les sorts Time ne s'apprennent pas avec l'Unfinished Manuscript."
+      "text": "StonksTimeCore ajoute l'école $(l)Time$() à Iron's Spells 'n Spellbooks (à ne pas confondre avec l'école Chrono). Le Golden Ticket est son focus.$(br2)Les sorts Time ne s'apprennent pas avec l'Unfinished Manuscript."
     },
     {
       "type": "patchouli:text",
       "title": "Sorts d'orbe",
-      "text": "$(l)Mirror$(), $(l)Growth Spurt$(), $(l)Shrinkflation$() et $(l)Timeless$() lancent une orbe qui applique l'effet à toutes les créatures en vue dans un rayon de 3,5 blocs."
+      "text": "$(l)Mirror$(), $(l)Growth Spurt$(), $(l)Shrinkflation$() et $(l)Timeless$() lancent une orbe qui applique l'effet à toutes les créatures en vue dans un rayon de 3.5 blocs."
     },
     {
       "type": "patchouli:text",
       "title": "Autres sorts",
-      "text": "$(l)Boost$() : repousse les créatures proches.$(br)$(l)Time Stealing$() : vole du temps à un joueur.$(br)$(l)Slow Down, Speed Up, Hot Potato, LifeLink$() : lancent l'événement du même nom. Ils ne marchent que lancés par un joueur."
+      "text": "$(l)Boost$() : Repousse les créatures proches.$(br)$(l)Time Stealing$() : Vole du temps à un joueur.$(br)$(l)Slow Down, Speed Up, Hot Potato, LifeLink$() : Lancent l'événement correspondant. Ils ne marchent que lorsque lancés par un joueur."
     }
   ]
 }

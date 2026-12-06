@@ -7,17 +7,17 @@
     {
       "type": "patchouli:text",
       "title": "Time School",
-      "text": "StonksTimeCore adds the $(l)Time$() school to Iron's Spells 'n Spellbooks. The Golden Ticket is its focus.$(br2)Time spells cannot be learnt with the Unfinished Manuscript."
+      "text": "StonksTimeCore adds the $(l)Time$() school to Iron's Spells 'n Spellbooks (this is not the same as the Chrono school from Eclipse Arcana). The Golden Ticket is its focus.$(br2)Time spells cannot be learnt with the Unfinished Manuscript."
     },
     {
       "type": "patchouli:text",
       "title": "Orb spells",
-      "text": "$(l)Mirror$(), $(l)Growth Spurt$(), $(l)Shrinkflation$() and $(l)Timeless$() throw an orb which applies the effect to every creature in sight within 3.5 blocks."
+      "text": "$(l)Mirror$(), $(l)Growth Spurt$(), $(l)Shrinkflation$() and $(l)Timeless$() throw an orb which applies the effect to every creature in sight within 3.5 blocks. These effects can be cancelled with milk."
     },
     {
       "type": "patchouli:text",
       "title": "Other spells",
-      "text": "$(l)Boost$(): pushes nearby creatures away.$(br)$(l)Time Stealing$(): steals time from a player.$(br)$(l)Slow Down, Speed Up, Hot Potato, LifeLink$(): start the matching event. They only work when cast by a player."
+      "text": "$(l)Boost$(): Pushes nearby creatures away.$(br)$(l)Time Stealing$(): Steals time from a player.$(br)$(l)Slow Down, Speed Up, Hot Potato, LifeLink$(): Start the matching event. They only work when cast by a player."
     }
   ]
 }
