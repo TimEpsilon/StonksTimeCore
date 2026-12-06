@@ -1,0 +1,9 @@
+{
+  "name": "book.stonkstimecore.guide.name",
+  "landing_text": "book.stonkstimecore.guide.landing",
+  "version": 1,
+  "model": "patchouli:book_brown",
+  "show_progress": false,
+  "i18n": true,
+  "use_resource_pack": true
+}

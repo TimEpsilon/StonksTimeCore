@@ -1,0 +1,28 @@
+{
+  "name": "Stonks Random Events",
+  "icon": "minecraft:firework_rocket",
+  "category": "stonkstimecore:gambling",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bons événements",
+      "text": "$(2)Win Item$() : un objet aléatoire.$(br)$(2)Jackpot$() : environ 1 h de temps.$(br)$(2)Lucky SCT$() : +50 % d'argent au Chronoscope pendant 15 min."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mauvais (1)",
+      "text": "$(4)Slow Down / Speed Up$() : temps du serveur x0,25 ou x4 pendant 1 min.$(br)$(4)Life Link$() : pendant 1 h, si quelqu'un meurt, tout le monde meurt.$(br)$(4)Spawn Mob$() : un monstre dangereux apparaît.$(br)$(4)Bankrupt$() : perte d'environ 30 min."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mauvais (2)",
+      "text": "$(4)Teleportation$() : souvent devant un train en marche.$(br)$(4)Hot Potato$() : frappez un joueur en moins de 10 min, ou mourez.$(br)$(4)Timeless$() : chaque coup reçu coûte de l'argent pendant 10 min.$(br)$(4)Boost$() : projeté en l'air."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mauvais (3)",
+      "text": "$(4)Growth Spurt / Shrinkflation$() : plus grand ou plus petit pendant 2 min.$(br)$(4)Mirror$() : écran retourné pendant 3 min.$(br)$(4)Oops All 1s!$() : santé, faim et durabilité de l'équipement tombent à 1."
+    }
+  ]
+}

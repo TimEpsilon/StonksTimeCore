@@ -1,0 +1,19 @@
+{
+  "name": "Stonks Temporal Chronoscope",
+  "icon": "stonkstimecore:stonks_temporal_chronoscope",
+  "category": "stonkstimecore:economy",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stonkstimecore:stonks_temporal_chronoscope",
+      "title": "Chronoscope",
+      "text": "Transforme les objets en temps. Fabriqué au $(l)Mechanical Crafter$() avec du laiton, des matériaux d'Iron's Spellbooks, une pièce $(l)Sun$() et un $(l)Time Gear$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Utilisation",
+      "text": "Alimentez-le en rotation Create à $(l)30 RPM$() minimum, sans surcharge. Ouvrez-le, placez les objets, puis validez : leur valeur SCT est versée sur votre compte.$(br2)Les objets renommés, pièces, Golden Tickets et sacs à dos sont refusés."
+    }
+  ]
+}

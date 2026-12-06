@@ -1,0 +1,18 @@
+{
+  "name": "SCT : prix des objets",
+  "icon": "minecraft:gold_ingot",
+  "category": "stonkstimecore:economy",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "SCT",
+      "text": "Chaque objet a un prix, le $(l)SCT$(), visible dans son infobulle. Un objet fabriqué vaut la somme de ses ingrédients."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Baisse des prix",
+      "text": "Chaque objet a un prix commun à tout le serveur. Plus il est vendu sur les dernières $(l)72 h$(), plus son prix baisse, jusqu'à $(l)10 %$() de sa valeur de base. Il remonte avec le temps.$(br2)$(l)Astuce :$() vendez des objets variés."
+    }
+  ]
+}

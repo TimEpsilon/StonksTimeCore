@@ -3,6 +3,10 @@
   "item.stonkstimecore.time_gear.tooltip.summary" : "A concentrated fragment of time. Serves as a building base for most time-based devices. Found in 1/2500 loot chests.",
   "item.stonkstimecore.golden_ticket" : "Golden Ticket",
   "item.stonkstimecore.golden_ticket.tooltip.summary" : "Can be used on a _Slot Machine_ to get some goodies... or not.",
+  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
+  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
+  "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",
+  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s hung a Teru Teru Bozu: the sky clears up!",
 
   "block.stonkstimecore.slot_machine" : "Slot Machine",
   "block.stonkstimecore.slot_machine.tooltip.summary" : "Use a _Golden Ticket_ and try to win a price!",
@@ -16,6 +20,7 @@
   "sounds.stonkstimecore.slot_machine.winning" : "Slot Machine Winning",
   "sounds.stonkstimecore.slot_machine.pulling" : "Slot Machine Pulling",
   "sounds.stonkstimecore.slot_machine.spinning" : "Slot Machine Spinning",
+    "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
 
   "error.stonkstimecore.banking_while_out" : "Bank is unavailable to bankrupt players",
 
@@ -172,9 +177,7 @@
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
   "ui.stonkstimecore.size" : "%d Blocks Tall",
-  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
-  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
-  "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",
-  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s hung a Teru Teru Bozu: the sky clears up!",
-  "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up"
+
+  "book.stonkstimecore.guide.name" : "StonksLand Guide",
+  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore changes the other mods."
 }

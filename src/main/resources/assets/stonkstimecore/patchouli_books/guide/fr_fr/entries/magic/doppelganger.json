@@ -1,0 +1,13 @@
+{
+  "name": "Dark Doppelganger",
+  "icon": "minecraft:wither_skeleton_skull",
+  "category": "stonkstimecore:magic",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Dark Doppelganger",
+      "text": "Ce boss utilise des sorts Time : $(l)Boost$() dès la phase 2, puis $(l)Mirror$(), $(l)Shrinkflation$() et $(l)Timeless$() en phase finale.$(br2)Esquivez les orbes $(4)Timeless$() : chaque coup reçu ensuite vous coûte du temps."
+    }
+  ]
+}

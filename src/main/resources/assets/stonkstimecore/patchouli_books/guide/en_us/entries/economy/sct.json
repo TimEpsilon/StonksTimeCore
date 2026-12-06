@@ -1,0 +1,18 @@
+{
+  "name": "SCT: Item Prices",
+  "icon": "minecraft:gold_ingot",
+  "category": "stonkstimecore:economy",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "SCT",
+      "text": "Every item has a price, the $(l)SCT$(), shown in its tooltip. A crafted item is worth the sum of its ingredients."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Falling prices",
+      "text": "Each item has one price for the whole server. The more it is sold over the last $(l)72 h$(), the lower its price, down to $(l)10%$() of its base value. It goes back up over time.$(br2)$(l)Tip:$() sell many different items."
+    }
+  ]
+}
