@@ -36,7 +36,8 @@ public class SRETimeless extends AbstractRandomStonksEvent {
         stackEffect(player, new MobEffectInstance(
                 ModMobEffects.TIMELESS,
                 STCConfigServer.CONFIG.SRE_TIMELESS_DURATION.getAsInt() * 20,
-                0
+                0,
+                true, true, true
         ), true);
     }
 
@@ -81,6 +82,10 @@ public class SRETimeless extends AbstractRandomStonksEvent {
         // registry reference, not the DeferredHolder, so == / != would never match it
         if (event.getEffect().value() != ModMobEffects.TIMELESS.value()) return;
         if (event.getCure() == null) return;
+        // Only the instance of the slot machine event is ambient and protected: the spell applies a
+        // non-ambient instance that milk, honey bottles... can still cure
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null || !instance.isAmbient()) return;
         event.setCanceled(true);
     }
 
