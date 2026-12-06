@@ -17,7 +17,7 @@
     {
       "type": "patchouli:text",
       "title": "Mauvais (2)",
-      "text": "$(br)$(4)Perte de Temps$() : Chaque coup reçu drop votre argent au sol, actif pendant 10 mins. Chaque niveau de looting augmente la quantité d'argent droppée.$(br)$(4)Boost$() : Projette en l'air.$(4)Poussée de Croissance / Minimoy$() : Devenez plus grand ou plus petit pendant 2 min.$(br)$(4)Miroir$() : Inverse l'écran pendant 3 mins.$(br)$(4)1-possible!$() : Santé, faim et durabilité de l'équipement tombent à 1."
+      "text": "$(br)$(4)Perte de Temps$() : Chaque coup reçu drop votre argent au sol, actif pendant 10 mins. Chaque niveau de looting augmente la quantité d'argent droppée. Si le joueur est banqueroute, les dégats sont x2.$(br)$(4)Boost$() : Projette en l'air.$(4)Poussée de Croissance / Minimoy$() : Devenez plus grand ou plus petit pendant 2 min.$(br)$(4)Miroir$() : Inverse l'écran pendant 3 mins.$(br)$(4)1-possible!$() : Santé, faim et durabilité de l'équipement tombent à 1."
     }
   ]
 }

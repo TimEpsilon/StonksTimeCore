@@ -17,7 +17,7 @@
     {
       "type": "patchouli:text",
       "title": "Bad events (2)",
-      "text": "$(br)$(4)Timeless$(): Each hit drops your money on the ground, active for 10 mins. Each level of looting drops more money.$(br)$(4)Boost$(): Get thrown in the air.$(4)Growth Spurt / Shrinkflation$(): Become bigger or smaller for 2 mins.$(br)$(4)Mirror$(): Flips your screen for 3 mins.$(br)$(4)Oops All 1s!$(): Health, hunger and durability of your gear drop to 1."
+      "text": "$(br)$(4)Timeless$(): Each hit drops your money on the ground, active for 10 mins. Each level of looting drops more money. If the player is bankrupt, damage is x2.$(br)$(4)Boost$(): Get thrown in the air.$(4)Growth Spurt / Shrinkflation$(): Become bigger or smaller for 2 mins.$(br)$(4)Mirror$(): Flips your screen for 3 mins.$(br)$(4)Oops All 1s!$(): Health, hunger and durability of your gear drop to 1."
     }
   ]
 }
