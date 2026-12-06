@@ -70,6 +70,7 @@ public class TimerHandler {
         if (timer.isOut(uuid)) {
             sendOverlayPacket(player, 0, 0, true);
             setLowHp(player);
+            MalusManager.drawRandomMalus(player);
             return; // Time stops for out people
         }
 

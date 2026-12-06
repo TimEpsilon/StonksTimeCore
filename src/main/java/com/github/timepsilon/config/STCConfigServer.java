@@ -21,6 +21,8 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue SCT_REDUCTION_TIME;
     public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_MEAN;
     public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_ERROR;
+    public final ModConfigSpec.IntValue MALUS_AVERAGE_TIME;
+    public final ModConfigSpec.IntValue DEATH_CAP;
 
     public final ModConfigSpec.DoubleValue DEATH_LOSS;
     public final ModConfigSpec.DoubleValue SRE_GAIN_AMOUNT;
@@ -95,6 +97,10 @@ public class STCConfigServer {
                 .comment("Fraction of money that should be lost on player death.")
                 .translation("config.stonkstimecore.deathLoss")
                 .defineInRange("deathLoss",0.1, 0, 1);
+        DEATH_CAP = builder
+                .comment("Maximum amount of time that can be lost on death, in seconds")
+                .translation("config.stonkstimecore.deathCap")
+                .defineInRange("deathCap", 3600, 0, Integer.MAX_VALUE);
         SCT_REDUCTION_CHARACTERISTIC_AMOUNT = builder
                 .comment("For an item with a default SCT of 1, how many items should be sold before losing 50% of the price compared to the minimum?")
                 .translation("config.stonkstimecore.SCTReductionCharacteristicAmount")
@@ -115,6 +121,10 @@ public class STCConfigServer {
                 .comment("When converting randomium, what is the standard deviation of the conversion value, in log scale.")
                 .translation("config.stonkstimecore.RandomiumLogStd")
                 .defineInRange("RandomiumLogStd",0.8f, 0.00001f,3.5f);
+        MALUS_AVERAGE_TIME = builder
+                .comment("How long, in seconds, should a malus apply to a bankrupt player on average.")
+                .translation("config.stonkstimecore.malusTime")
+                .defineInRange("malusTime", 1800, 1, Integer.MAX_VALUE);
 
         builder.pop();
         builder.translation("config.stonkstimecore.sre").push("SRE");

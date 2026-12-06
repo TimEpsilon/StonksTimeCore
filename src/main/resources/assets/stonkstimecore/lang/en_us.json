@@ -100,6 +100,7 @@
   "config.stonkstimecore.SCTReductionTime" : "SCTReductionTime",
   "config.stonkstimecore.RandomiumLogMean" : "RandomiumLogMean",
   "config.stonkstimecore.RandomiumLogStd" : "RandomiumLogStd",
+  "config.stonkstimecore.deathCap" : "deathCap",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",

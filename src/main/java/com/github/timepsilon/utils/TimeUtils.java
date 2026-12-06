@@ -114,8 +114,11 @@ public class TimeUtils {
     }
 
     public static void loseAndExplodeOnDeath(BankAccount account, Player player, ItemStack killerWeapon) {
-        // Lose x% of total amount
+        // Lose x% of total amount or 1h
         int amount = (int) (account.getBalance()*STCConfigServer.CONFIG.DEATH_LOSS.getAsDouble());
+        amount = Math.min(amount, STCConfigServer.CONFIG.DEATH_CAP.getAsInt());
+        if (amount == 0) return;
+
         account.deduct(amount,true);
 
         player.sendSystemMessage(Component.translatable("info.stonkstimecore.money_lost",amount,
