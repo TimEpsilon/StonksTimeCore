@@ -4,6 +4,7 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.block.entity.ModBlockEntities;
 import com.github.timepsilon.block.entity.client.SlotMachineRenderer;
 import com.github.timepsilon.block.entity.server.SlotMachineEntity;
+import com.github.timepsilon.client.gui.overlay.MoneyGraphOverlay;
 import com.github.timepsilon.client.gui.overlay.TimerOverlay;
 import com.github.timepsilon.create.STCPartialModels;
 import com.github.timepsilon.entity.ModEntities;
@@ -56,6 +57,7 @@ public class ClientEventsManager {
     @SubscribeEvent
     public static void onRegisterOverlay(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.TITLE, ResourceLocation.fromNamespaceAndPath(Core.MODID,"timer_overlay"), TimerOverlay.instance);
+        event.registerAbove(VanillaGuiLayers.TAB_LIST, ResourceLocation.fromNamespaceAndPath(Core.MODID,"money_graph"), MoneyGraphOverlay.instance);
     }
 
     @SubscribeEvent

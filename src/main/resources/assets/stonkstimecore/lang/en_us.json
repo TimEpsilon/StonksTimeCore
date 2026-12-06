@@ -131,6 +131,7 @@
   "config.stonkstimecore.database.DBName" : "DBName",
   "config.stonkstimecore.database.DBPassword" : "DBPassword",
   "config.stonkstimecore.database.bankSaveIntervalSeconds" : "bankSaveIntervalSeconds",
+  "config.stonkstimecore.database.moneyGraphWindowMinutes" : "moneyGraphWindowMinutes",
 
   "config.stonkstimecore.applyShader": "applyShader",
   "config.stonkstimecore.seeOutAsTranslucent": "seeBankruptAsTranslucent",
@@ -177,6 +178,8 @@
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
   "ui.stonkstimecore.size" : "%d Blocks Tall",
+  "gui.stonkstimecore.money_graph.title" : "Money of connected players (last %s)",
+  "gui.stonkstimecore.money_graph.now" : "now",
 
   "book.stonkstimecore.guide.name" : "StonksLand Guide",
   "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack."

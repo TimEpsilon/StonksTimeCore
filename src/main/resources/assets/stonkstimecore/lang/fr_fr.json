@@ -124,6 +124,8 @@
   "ui.stonkstimecore.timeless" : "Perdu Par Dégâts",
   "ui.stonkstimecore.power" : "%d de Puissance",
   "ui.stonkstimecore.size" : "% Blocs de Haut",
+  "gui.stonkstimecore.money_graph.title" : "Argent des joueurs connectés (dernières %s)",
+  "gui.stonkstimecore.money_graph.now" : "maint.",
 
   "book.stonkstimecore.guide.name" : "Guide de StonksLand",
   "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack."
