@@ -28,5 +28,12 @@
     "sounds" : [
       "stonkstimecore:slot_machine/pulling"
     ]
+  },
+  "teru_teru_bozu.use" : {
+    "subtitle" : "sounds.stonkstimecore.teru_teru_bozu.use",
+    "sounds" : [
+      { "name" : "minecraft:block.amethyst_block.resonate", "type" : "event" },
+      { "name" : "minecraft:block.amethyst_block.chime", "type" : "event" }
+    ]
   }
 }

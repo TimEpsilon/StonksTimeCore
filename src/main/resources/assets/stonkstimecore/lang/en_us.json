@@ -171,6 +171,10 @@
   "ui.stonkstimecore.lose_money" : "Stolen",
   "ui.stonkstimecore.timeless" : "Lost Per Damage",
   "ui.stonkstimecore.power" : "%d Power",
-  "ui.stonkstimecore.size" : "%d Blocks Tall"
-
+  "ui.stonkstimecore.size" : "%d Blocks Tall",
+  "item.stonkstimecore.teru_teru_bozu" : "Teru Teru Bozu",
+  "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
+  "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",
+  "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s hung a Teru Teru Bozu: the sky clears up!",
+  "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up"
 }
