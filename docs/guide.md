@@ -110,7 +110,7 @@ Le bloc qui transforme vos objets en temps.
 ## 8. Le Time Gear
 
 - Un fragment de temps concentré, ingrédient des machines temporelles.
-- **Obtention** : environ **1 coffre de butin sur 2500** (coffres de structures, archéologie, coffres ominous, spawners de trial chambers…). Le serveur annonce chaque découverte. Apparait au dessus du coffre une fois ouvert.
+- **Obtention** : environ **1 coffre de butin sur 5000** et augmente avec le niveau de luck du joueur (coffres de structures, archéologie, coffres ominous, spawners de trial chambers…). Le serveur annonce chaque découverte. Apparait au-dessus du coffre une fois ouvert.
 - **Utilisé dans** : le Chronoscope, la Slot Machine, la **Time in a Bottle** (mod *Time in a Bottle*) et le **Traveler's Compass** (mod *Traveler's Compass*), dont les recettes sont modifiées par StonksTimeCore.
 
 ## 9. L'école de magie « Time » (Iron's Spells 'n Spellbooks)
