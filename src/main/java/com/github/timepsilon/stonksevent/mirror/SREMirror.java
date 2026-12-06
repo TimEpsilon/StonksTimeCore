@@ -24,7 +24,8 @@ public class SREMirror extends AbstractRandomStonksEvent {
     public void onStart(Player player) {
         stackEffect(player, new MobEffectInstance(
                 ModMobEffects.MIRROR,
-                STCConfigServer.CONFIG.SRE_MIRROR_DURATION.getAsInt()*20
+                STCConfigServer.CONFIG.SRE_MIRROR_DURATION.getAsInt()*20,
+                0, true, true, true
         ));
     }
 
@@ -40,6 +41,10 @@ public class SREMirror extends AbstractRandomStonksEvent {
         // registry reference, not the DeferredHolder, so == / != would never match it
         if (event.getEffect().value() != ModMobEffects.MIRROR.value()) return;
         if (event.getCure() == null) return;
+        // Only the instance of the slot machine event is ambient and protected: the spell applies a
+        // non-ambient instance that milk, honey bottles... can still cure
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null || !instance.isAmbient()) return;
         event.setCanceled(true);
     }
 }
