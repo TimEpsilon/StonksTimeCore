@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": { "item": "minecraft:string" },
-    "P": { "item": "irons_spellbooks:arcane_cloth" },
+    "P": { "item": "irons_spellbooks:magic_cloth" },
     "W": { "item": "minecraft:white_wool" }
   },
   "result": {
