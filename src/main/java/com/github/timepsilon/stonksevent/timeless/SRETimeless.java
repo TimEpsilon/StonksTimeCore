@@ -55,7 +55,7 @@ public class SRETimeless extends AbstractRandomStonksEvent {
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
         maxAmountToLose = Math.min(maxAmountToLose, account.getBalance());
 
-        // Lose at most 60s per lost hp
+        // Lose at most 30s per lost hp
         account.deduct(maxAmountToLose,true);
 
         int lootingLevel = 0;

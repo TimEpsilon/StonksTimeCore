@@ -185,7 +185,7 @@ public class STCConfigServer {
         SRE_TIMELESS_LOSS = builder
                 .comment("Amount of money to lose on incoming damage.")
                 .translation("config.stonkstimecore.sre.timelessLoss")
-                .defineInRange("timelessLoss", 60, 0, Integer.MAX_VALUE);
+                .defineInRange("timelessLoss", 30, 0, Integer.MAX_VALUE);
         SRE_GROWTH_SPURT_DURATION = builder
                 .comment("Duration (in seconds) during which the entity will be taller.")
                 .translation("config.stonkstimecore.sre.growthSpurtDuration")
