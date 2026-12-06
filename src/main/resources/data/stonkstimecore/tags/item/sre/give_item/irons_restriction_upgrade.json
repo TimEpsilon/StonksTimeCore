@@ -1,0 +1,9 @@
+{
+  "replace" : false,
+  "values" : [
+    {"id" :  "irons_restrictions:uncommon_upgrade", "required" :  false},
+    {"id" :  "irons_restrictions:rare_upgrade", "required" :  false},
+    {"id" :  "irons_restrictions:epic_upgrade", "required" :  false},
+    {"id" :  "irons_restrictions:legendary_upgrade", "required" :  false}
+  ]
+}
