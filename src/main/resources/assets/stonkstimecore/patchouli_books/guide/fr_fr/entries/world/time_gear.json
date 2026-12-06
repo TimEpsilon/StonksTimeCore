@@ -8,7 +8,7 @@
       "type": "patchouli:spotlight",
       "item": "stonkstimecore:time_gear",
       "title": "Time Gear",
-      "text": "Un fragment de temps concentré, trouvé dans environ $(l)1 coffre sur 5000$(). Le serveur annonce chaque découverte."
+      "text": "Un fragment de temps concentré, trouvé dans environ $(l)1 coffre sur 5000$(). La probabilité augmente avec chaque niveau de luck. Le serveur annonce chaque découverte."
     },
     {
       "type": "patchouli:text",
