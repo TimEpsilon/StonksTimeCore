@@ -236,7 +236,7 @@ public class TimeGearEntity extends Entity implements GeoEntity {
         }
 
         long debt = DebtService.computeDebtSeconds(player.getUUID());
-        List<Item> items = DebtService.pickItems(debt, new java.util.Random(player.getRandom().nextLong()));
+        List<Item> items = DebtService.pickItems(debt, new java.util.Random(player.getRandom().nextLong()), player.server);
         if (items.isEmpty()) {
             player.displayClientMessage(Component.translatable("debt.stonkstimecore.no_items").withStyle(ChatFormatting.RED), true);
             return;
