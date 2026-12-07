@@ -205,5 +205,7 @@
   "config.stonkstimecore.bankruptcy.initialDebt" : "Initial debt",
   "config.stonkstimecore.bankruptcy.speed" : "Bankruptcy speed",
   "config.stonkstimecore.bankruptcy.limit" : "Final bankruptcy limit",
-  "config.stonkstimecore.bankruptcy.malusStep" : "Malus step"
+  "config.stonkstimecore.bankruptcy.malusStep" : "Malus step",
+  "bankruptcy.stonkstimecore.malus.grounded" : "Grounded (no more elytra)",
+  "attribute.stonkstimecore.grounded" : "Grounded"
 }

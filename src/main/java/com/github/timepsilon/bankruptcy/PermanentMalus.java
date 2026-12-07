@@ -15,17 +15,20 @@ import java.util.function.Supplier;
  * <p>The list is a first draft, meant to be refined.</p>
  */
 public enum PermanentMalus {
-    SLUGGISH(() -> Attributes.MOVEMENT_SPEED, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
-    FRAIL(() -> Attributes.MAX_HEALTH, -1, AttributeModifier.Operation.ADD_VALUE, 8),
-    FEEBLE(() -> Attributes.ATTACK_DAMAGE, -0.03, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 15),
-    SOFT_SKIN(() -> Attributes.ARMOR, -0.5, AttributeModifier.Operation.ADD_VALUE, 16),
-    SLOW_HANDS(() -> Attributes.ATTACK_SPEED, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 15),
-    SHORT_ARMS(() -> Attributes.ENTITY_INTERACTION_RANGE, -0.1, AttributeModifier.Operation.ADD_VALUE, 15),
-    BLUNT_HANDS(() -> Attributes.BLOCK_BREAK_SPEED, -0.03, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
-    BAD_LUCK(() -> Attributes.LUCK, -0.5, AttributeModifier.Operation.ADD_VALUE, 10),
-    TIRED_LEGS(() -> Attributes.JUMP_STRENGTH, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 15),
-    BRITTLE_BONES(() -> Attributes.FALL_DAMAGE_MULTIPLIER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
-    LEAKY_POCKETS(() -> ModAttributes.SCT_FACTOR, -0.01, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 30);
+    SLUGGISH(() -> Attributes.MOVEMENT_SPEED, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
+    FRAIL(() -> Attributes.MAX_HEALTH, -2, AttributeModifier.Operation.ADD_VALUE, 8),
+    FEEBLE(() -> Attributes.ATTACK_DAMAGE, -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 16),
+    SOFT_SKIN(() -> Attributes.ARMOR, -1, AttributeModifier.Operation.ADD_VALUE, 16),
+    SLOW_HANDS(() -> Attributes.ATTACK_SPEED, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
+    SHORT_ARMS(() -> Attributes.ENTITY_INTERACTION_RANGE, -0.15, AttributeModifier.Operation.ADD_VALUE, 15),
+    BLUNT_HANDS(() -> Attributes.BLOCK_BREAK_SPEED, -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 18),
+    BAD_LUCK(() -> Attributes.LUCK, -1, AttributeModifier.Operation.ADD_VALUE, 10),
+    /** Down to no jump at all */
+    TIRED_LEGS(() -> Attributes.JUMP_STRENGTH, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 25),
+    BRITTLE_BONES(() -> Attributes.FALL_DAMAGE_MULTIPLIER, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 30),
+    LEAKY_POCKETS(() -> ModAttributes.SCT_FACTOR, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 40),
+    /** Pinned to the ground: no more flying with an elytra. A single level is enough */
+    GROUNDED(() -> ModAttributes.GROUNDED, 1, AttributeModifier.Operation.ADD_VALUE, 1);
 
     private final Supplier<Holder<Attribute>> attribute;
     private final double perStack;

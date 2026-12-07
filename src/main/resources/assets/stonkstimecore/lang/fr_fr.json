@@ -150,5 +150,7 @@
   "config.stonkstimecore.bankruptcy.initialDebt" : "Dette initiale",
   "config.stonkstimecore.bankruptcy.speed" : "Vitesse de la banqueroute",
   "config.stonkstimecore.bankruptcy.limit" : "Limite de la banqueroute définitive",
-  "config.stonkstimecore.bankruptcy.malusStep" : "Palier de malus"
+  "config.stonkstimecore.bankruptcy.malusStep" : "Palier de malus",
+  "bankruptcy.stonkstimecore.malus.grounded" : "Plaquage au sol (plus d'élytres)",
+  "attribute.stonkstimecore.grounded" : "Plaqué au sol"
 }

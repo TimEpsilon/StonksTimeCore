@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -152,6 +153,15 @@ public final class BankruptcyManager {
             if (stacks <= 0) attribute.removeModifier(malus.modifierId());
             else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
         }
+    }
+
+    /** The grounded malus: an elytra flight stops at once. Runs on both sides so the client does not rubber-band */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        var player = event.getEntity();
+        if (!player.isFallFlying()) return;
+        AttributeInstance grounded = player.getAttribute(com.github.timepsilon.attributes.ModAttributes.GROUNDED);
+        if (grounded != null && grounded.getValue() > 0) player.stopFallFlying();
     }
 
     @SubscribeEvent

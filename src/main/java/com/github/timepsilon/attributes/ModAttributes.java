@@ -22,6 +22,14 @@ public class ModAttributes {
             100
     ));
 
+    /** 0 normally. Above 0, the player cannot fly with an elytra: given by a bankruptcy malus */
+    public static final Holder<Attribute> GROUNDED = ATTRIBUTES.register("grounded", () -> new RangedAttribute(
+            "attribute.stonkstimecore.grounded",
+            0,
+            0,
+            1
+    ).setSyncable(true));
+
     public static final Holder<Attribute> TIME_POWER = ATTRIBUTES.register("time_spell_power", () -> new MagicPercentAttribute(
             "attribute.stonkstimecore.time_spell_power",
             1.0D,
