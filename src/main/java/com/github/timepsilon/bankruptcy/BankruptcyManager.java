@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -28,6 +29,8 @@ public final class BankruptcyManager {
 
     /** The first ad shows up this many seconds after going bankrupt, then every configured interval */
     private static final int FIRST_AD_DELAY = 20;
+    /** The health malus never takes the max health under one heart */
+    private static final double MIN_MAX_HEALTH = 2;
     /** Seconds each player has spent bankrupt since this server started, for the ads */
     private static final java.util.Map<UUID, Integer> SECONDS_BANKRUPT = new java.util.HashMap<>();
 
@@ -54,7 +57,16 @@ public final class BankruptcyManager {
         } else {
             state.setDebt(uuid, 0);
             state.setPermanent(uuid, false);
+            // Brought back by an admin: the maluses are rolled back too, like a normal exit
+            clearMaluses(server, uuid);
+            SECONDS_BANKRUPT.remove(uuid);
         }
+    }
+
+    /** Admin: shows a random ad to the player, bankrupt or not */
+    public static void showAd(ServerPlayer player) {
+        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
+                new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000)));
     }
 
     /** Admin: removes the permanent maluses of the player */
@@ -90,6 +102,8 @@ public final class BankruptcyManager {
     /** Runs every second for a bankrupt player */
     public static void tick(ServerPlayer player, BankAccount account) {
         showAdIfDue(player);
+        // The low time hearts and the armor change all the time: the health malus follows them
+        refreshHealthMalus(player);
         BankruptcyState state = BankruptcyState.get(player.server);
         UUID uuid = player.getUUID();
         int ttm = timeToMoney();
@@ -128,8 +142,7 @@ public final class BankruptcyManager {
         if (interval <= 0) return;
         int second = SECONDS_BANKRUPT.merge(player.getUUID(), 1, Integer::sum);
         if (second < FIRST_AD_DELAY || (second - FIRST_AD_DELAY) % interval != 0) return;
-        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
-                new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000)));
+        showAd(player);
     }
 
     private static void makePermanent(ServerPlayer player, BankruptcyState state) {
@@ -171,8 +184,24 @@ public final class BankruptcyManager {
             if (attribute == null) continue;
             int stacks = state.getMaluses(player.getUUID()).getOrDefault(malus.name(), 0);
             if (stacks <= 0) attribute.removeModifier(malus.modifierId());
+            else if (malus == PermanentMalus.FRAIL) applyHealthMalus(attribute, malus.modifier(stacks));
             else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
         }
+    }
+
+    private static void refreshHealthMalus(ServerPlayer player) {
+        int stacks = BankruptcyState.get(player.server).getMaluses(player.getUUID()).getOrDefault(PermanentMalus.FRAIL.name(), 0);
+        AttributeInstance attribute = player.getAttribute(PermanentMalus.FRAIL.attribute());
+        if (stacks > 0 && attribute != null) applyHealthMalus(attribute, PermanentMalus.FRAIL.modifier(stacks));
+    }
+
+    /** The max health malus never leaves less than one heart, whatever the low time hearts and the armor give or take */
+    private static void applyHealthMalus(AttributeInstance attribute, AttributeModifier full) {
+        AttributeModifier current = attribute.getModifier(full.id());
+        double without = attribute.getValue() - (current == null ? 0 : current.amount());
+        double amount = BankruptcyMath.healthMalus(full.amount(), without, MIN_MAX_HEALTH);
+        if (current != null && current.amount() == amount) return; // nothing changed, no need to sync it again
+        attribute.addOrReplacePermanentModifier(new AttributeModifier(full.id(), amount, full.operation()));
     }
 
     /** The grounded malus: an elytra flight stops at once. Runs on both sides so the client does not rubber-band */

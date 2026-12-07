@@ -202,6 +202,8 @@
   "bankruptcy.stonkstimecore.malus.leaky_pockets" : "Leaky pockets (less money from the SCT)",
   "commands.stonkstimecore.clear_maluses" : "Removed the permanent maluses of %s",
   "commands.stonkstimecore.debt" : "%s owes %s (final bankruptcy: %s)",
+  "commands.stonkstimecore.ad_shown" : "Showed an ad to %s",
+  "commands.stonkstimecore.ad_offline" : "%s is offline, no ad shown",
   "config.stonkstimecore.bankruptcy.initialDebt" : "Initial debt",
   "config.stonkstimecore.bankruptcy.speed" : "Bankruptcy speed",
   "config.stonkstimecore.bankruptcy.limit" : "Final bankruptcy limit",

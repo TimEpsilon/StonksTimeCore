@@ -62,6 +62,22 @@ public class OutLogic {
         return players.size();
     }
 
+    /** Shows a random ad to the online players, bankrupt or not */
+    public static int showAd(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        int shown = 0;
+        for (GameProfile player : GameProfileArgument.getGameProfiles(ctx, "player")) {
+            ServerPlayer sPlayer = tryGettingPlayer(ctx.getSource().getServer(), player.getId());
+            if (sPlayer == null) {
+                ctx.getSource().sendFailure(Component.translatable("commands.stonkstimecore.ad_offline", player.getName()));
+                continue;
+            }
+            BankruptcyManager.showAd(sPlayer);
+            shown++;
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.ad_shown", player.getName()), false);
+        }
+        return shown;
+    }
+
     public static int getDebt(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         BankruptcyState state = BankruptcyState.get(ctx.getSource().getServer());
         int total = 0;

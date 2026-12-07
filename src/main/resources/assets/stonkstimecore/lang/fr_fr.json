@@ -147,6 +147,8 @@
   "bankruptcy.stonkstimecore.malus.leaky_pockets" : "Poches trouées (moins d'argent via le SCT)",
   "commands.stonkstimecore.clear_maluses" : "Malus permanents de %s retirés",
   "commands.stonkstimecore.debt" : "%s doit %s (banqueroute définitive : %s)",
+  "commands.stonkstimecore.ad_shown" : "Pub affichée à %s",
+  "commands.stonkstimecore.ad_offline" : "%s est hors ligne, aucune pub affichée",
   "config.stonkstimecore.bankruptcy.initialDebt" : "Dette initiale",
   "config.stonkstimecore.bankruptcy.speed" : "Vitesse de la banqueroute",
   "config.stonkstimecore.bankruptcy.limit" : "Limite de la banqueroute définitive",
