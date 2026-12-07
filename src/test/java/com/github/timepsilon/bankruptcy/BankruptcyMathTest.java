@@ -39,6 +39,26 @@ class BankruptcyMathTest {
     }
 
     @Test
+    void scaleGrowsWithTheLogOfTheTimePlayed() {
+        assertEquals(0, BankruptcyMath.scale(0, 20, 2), 1e-9);
+        assertEquals(1, BankruptcyMath.scale(20, 20, 2), 1e-9);   // reference hours: +1
+        assertEquals(2, BankruptcyMath.scale(60, 20, 2), 1e-9);   // three times as much: +2
+        assertEquals(2, BankruptcyMath.scale(500, 20, 2), 1e-9);  // capped
+        assertEquals(0, BankruptcyMath.scale(100, 0, 2), 1e-9);   // disabled
+    }
+
+    @Test
+    void initialDebtAndSpeedFollowTheScale() {
+        assertEquals(3600, BankruptcyMath.scaledInitialDebt(3600, 0));
+        assertEquals(7200, BankruptcyMath.scaledInitialDebt(3600, 1));
+        assertEquals(10800, BankruptcyMath.scaledInitialDebt(3600, 2));
+        assertEquals(4, BankruptcyMath.scaledSpeed(4, 0));
+        assertEquals(6, BankruptcyMath.scaledSpeed(4, 1));
+        assertEquals(8, BankruptcyMath.scaledSpeed(4, 2));
+        assertEquals(1, BankruptcyMath.scaledSpeed(0, 2));
+    }
+
+    @Test
     void healthMalusAlwaysLeavesOneHeart() {
         // 20 base, -10 for the low time: the full malus fits until 2 hp are left
         assertEquals(-6, BankruptcyMath.healthMalus(-6, 10, 2));

@@ -44,6 +44,30 @@ public final class BankruptcyManager {
         return STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
     }
 
+    /** Initial debt (money) and speed of a bankruptcy */
+    record Terms(int initialDebt, int speed) {}
+
+    private static int baseInitialDebt() {
+        return (int) Math.min(Integer.MAX_VALUE, (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * timeToMoney());
+    }
+
+    /** Hours the player has played on this world, from the vanilla statistic */
+    private static double hoursPlayed(ServerPlayer player) {
+        return player.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.PLAY_TIME)) / 72_000.0;
+    }
+
+    /** The terms of a bankruptcy starting now, scaled on the time the player has played */
+    static Terms terms(ServerPlayer player) {
+        double scale = BankruptcyMath.scale(hoursPlayed(player),
+                STCConfigServer.CONFIG.BANKRUPTCY_SCALE_HOURS.getAsInt(), STCConfigServer.CONFIG.BANKRUPTCY_SCALE_MAX.get());
+        long initial = BankruptcyMath.scaledInitialDebt(baseInitialDebt(), scale);
+        // Never at the final bankruptcy straight away, whatever the config: at least a minute before it
+        long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * timeToMoney();
+        initial = Math.max(0, Math.min(initial, limit - 60L * timeToMoney()));
+        int speed = BankruptcyMath.scaledSpeed(STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt(), scale);
+        return new Terms((int) Math.min(Integer.MAX_VALUE, initial), speed);
+    }
+
     public static boolean isPermanent(MinecraftServer server, UUID uuid) {
         return BankruptcyState.get(server).isPermanent(uuid);
     }
@@ -57,10 +81,14 @@ public final class BankruptcyManager {
     public static void setBankrupt(MinecraftServer server, UUID uuid, boolean bankrupt) {
         BankruptcyState state = BankruptcyState.get(server);
         if (bankrupt) {
-            state.setDebt(uuid, (int) Math.min(Integer.MAX_VALUE, (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * timeToMoney()));
+            ServerPlayer player = server.getPlayerList().getPlayer(uuid);
+            Terms terms = player != null ? terms(player) : new Terms(baseInitialDebt(), STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt());
+            state.setTerms(uuid, terms.initialDebt(), terms.speed());
+            state.setDebt(uuid, terms.initialDebt());
         } else {
             state.setDebt(uuid, 0);
             state.setPermanent(uuid, false);
+            state.clearTerms(uuid);
             // Brought back by an admin: the maluses are rolled back too, like a normal exit
             clearMaluses(server, uuid);
             SECONDS_BANKRUPT.remove(uuid);
@@ -83,11 +111,13 @@ public final class BankruptcyManager {
     /** The balance just reached 0: the player goes bankrupt and starts with a debt */
     public static void enter(ServerPlayer player) {
         BankruptcyState state = BankruptcyState.get(player.server);
-        long initial = (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * timeToMoney();
-        state.setDebt(player.getUUID(), (int) Math.min(Integer.MAX_VALUE, initial));
+        // The more they have played, the deeper they fall: decided now, it stays the same for this whole bankruptcy
+        Terms terms = terms(player);
+        state.setTerms(player.getUUID(), terms.initialDebt(), terms.speed());
+        state.setDebt(player.getUUID(), terms.initialDebt());
         PlayerOutHandler.setOut(player, true);
         player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.entered",
-                com.github.timepsilon.utils.TimeUtils.secondsToTime(STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt()))
+                com.github.timepsilon.utils.TimeUtils.secondsToTime(terms.initialDebt() / timeToMoney()), terms.speed())
                 .withStyle(ChatFormatting.DARK_RED));
         Confiscation.confiscate(player);
     }
@@ -96,6 +126,7 @@ public final class BankruptcyManager {
     public static void exit(ServerPlayer player) {
         BankruptcyState state = BankruptcyState.get(player.server);
         state.setDebt(player.getUUID(), 0);
+        state.clearTerms(player.getUUID());
         // Back in the black: the maluses of the bankruptcy are rolled back
         state.clearMaluses(player.getUUID());
         applyMaluses(player);
@@ -131,7 +162,7 @@ public final class BankruptcyManager {
         }
 
         long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * ttm;
-        long grown = BankruptcyMath.growth(debt, ttm, STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt());
+        long grown = BankruptcyMath.growth(debt, ttm, state.getSpeed(uuid, STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt()));
         boolean permanent = BankruptcyMath.isPermanent(grown, limit);
         if (permanent) grown = limit;
         grown = Math.min(grown, Integer.MAX_VALUE);
@@ -161,7 +192,7 @@ public final class BankruptcyManager {
     private static void grantMaluses(ServerPlayer player, BankruptcyState state, long debt) {
         int ttm = timeToMoney();
         int level = BankruptcyMath.malusLevel(debt,
-                (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * ttm,
+                state.getInitialDebt(player.getUUID(), baseInitialDebt()),
                 (long) STCConfigServer.CONFIG.BANKRUPTCY_MALUS_STEP.getAsInt() * ttm);
 
         UUID uuid = player.getUUID();

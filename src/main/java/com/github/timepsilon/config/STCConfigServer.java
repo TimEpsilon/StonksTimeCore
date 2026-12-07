@@ -58,6 +58,8 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue BANKRUPTCY_LIMIT;
     public final ModConfigSpec.IntValue BANKRUPTCY_MALUS_STEP;
     public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
+    public final ModConfigSpec.IntValue BANKRUPTCY_SCALE_HOURS;
+    public final ModConfigSpec.DoubleValue BANKRUPTCY_SCALE_MAX;
 
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
@@ -274,6 +276,15 @@ public class STCConfigServer {
                 .comment("A fake advertisement pops up on the screen of bankrupt players every this many seconds. 0 disables them.")
                 .translation("config.stonkstimecore.bankruptcy.adInterval")
                 .defineInRange("bankruptcyAdInterval", 3 * 60, 0, Integer.MAX_VALUE);
+        BANKRUPTCY_SCALE_HOURS = builder
+                .comment("The more a player has played, the harder their bankruptcy: scale = log2(1 + hours played / this), up to bankruptcyScaleMax.",
+                        "The initial debt is multiplied by (1 + scale) and the speed by (1 + scale / 2). 0 disables the scaling.")
+                .translation("config.stonkstimecore.bankruptcy.scaleHours")
+                .defineInRange("bankruptcyScaleHours", 20, 0, Integer.MAX_VALUE);
+        BANKRUPTCY_SCALE_MAX = builder
+                .comment("Highest scale, reached at 3 x bankruptcyScaleHours played with the default 2: initial debt x3 and speed x2.")
+                .translation("config.stonkstimecore.bankruptcy.scaleMax")
+                .defineInRange("bankruptcyScaleMax", 2.0, 0.0, 10.0);
         builder.pop();
     }
 

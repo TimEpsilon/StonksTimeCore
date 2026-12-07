@@ -24,6 +24,9 @@ public class BankruptcyState extends SavedData {
     /** Number of maluses already given, whatever they were: a level is never given twice */
     private final Map<UUID, Integer> malusLevels = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> maluses = new HashMap<>();
+    /** The initial debt and speed of a bankruptcy, set when it starts from the time the player had played */
+    private final Map<UUID, Integer> initialDebts = new HashMap<>();
+    private final Map<UUID, Integer> speeds = new HashMap<>();
 
     public static BankruptcyState get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -47,6 +50,10 @@ public class BankruptcyState extends SavedData {
             for (String malus : playerTag.getAllKeys()) counts.put(malus, playerTag.getInt(malus));
             state.maluses.put(UUID.fromString(key), counts);
         }
+        CompoundTag initialTag = tag.getCompound("initial");
+        for (String key : initialTag.getAllKeys()) state.initialDebts.put(UUID.fromString(key), initialTag.getInt(key));
+        CompoundTag speedTag = tag.getCompound("speed");
+        for (String key : speedTag.getAllKeys()) state.speeds.put(UUID.fromString(key), speedTag.getInt(key));
         return state;
     }
 
@@ -68,6 +75,12 @@ public class BankruptcyState extends SavedData {
             malusTag.put(uuid.toString(), playerTag);
         });
         tag.put("maluses", malusTag);
+        CompoundTag initialTag = new CompoundTag();
+        initialDebts.forEach((uuid, debt) -> initialTag.putInt(uuid.toString(), debt));
+        tag.put("initial", initialTag);
+        CompoundTag speedTag = new CompoundTag();
+        speeds.forEach((uuid, speed) -> speedTag.putInt(uuid.toString(), speed));
+        tag.put("speed", speedTag);
         return tag;
     }
 
@@ -108,6 +121,27 @@ public class BankruptcyState extends SavedData {
         int count = maluses.computeIfAbsent(uuid, k -> new HashMap<>()).merge(malus, 1, Integer::sum);
         setDirty();
         return count;
+    }
+
+    /** @param fallback for a bankruptcy started before the terms were kept */
+    public int getInitialDebt(UUID uuid, int fallback) {
+        return initialDebts.getOrDefault(uuid, fallback);
+    }
+
+    public int getSpeed(UUID uuid, int fallback) {
+        return speeds.getOrDefault(uuid, fallback);
+    }
+
+    public void setTerms(UUID uuid, int initialDebt, int speed) {
+        initialDebts.put(uuid, initialDebt);
+        speeds.put(uuid, speed);
+        setDirty();
+    }
+
+    public void clearTerms(UUID uuid) {
+        initialDebts.remove(uuid);
+        speeds.remove(uuid);
+        setDirty();
     }
 
     public void clearMaluses(UUID uuid) {
