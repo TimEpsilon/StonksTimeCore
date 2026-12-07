@@ -29,6 +29,8 @@ public final class BankruptcyManager {
 
     /** The first ad shows up this many seconds after going bankrupt, then every configured interval */
     private static final int FIRST_AD_DELAY = 20;
+    /** Seconds of "Ad in X s" above the timer before an ad shows up */
+    public static final int AD_COUNTDOWN = 10;
     /** The health malus never takes the max health under one heart */
     private static final double MIN_MAX_HEALTH = 2;
     /** Seconds each player has spent bankrupt since this server started, for the ads */
@@ -63,10 +65,10 @@ public final class BankruptcyManager {
         }
     }
 
-    /** Admin: shows a random ad to the player, bankrupt or not */
-    public static void showAd(ServerPlayer player) {
+    /** Shows a random ad to the player, bankrupt or not, once "Ad in X s" has counted down the given seconds */
+    public static void showAd(ServerPlayer player, int countdown) {
         net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
-                new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000)));
+                new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000), countdown));
     }
 
     /** Admin: removes the permanent maluses of the player */
@@ -85,6 +87,7 @@ public final class BankruptcyManager {
         player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.entered",
                 com.github.timepsilon.utils.TimeUtils.secondsToTime(STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt()))
                 .withStyle(ChatFormatting.DARK_RED));
+        Confiscation.confiscate(player);
     }
 
     /** The debt is paid back and the bank account is positive again */
@@ -142,7 +145,7 @@ public final class BankruptcyManager {
         if (interval <= 0) return;
         int second = SECONDS_BANKRUPT.merge(player.getUUID(), 1, Integer::sum);
         if (second < FIRST_AD_DELAY || (second - FIRST_AD_DELAY) % interval != 0) return;
-        showAd(player);
+        showAd(player, AD_COUNTDOWN);
     }
 
     private static void makePermanent(ServerPlayer player, BankruptcyState state) {

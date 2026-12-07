@@ -57,6 +57,8 @@ public class TimerOverlay implements LayeredDraw.Layer {
 
         drawStatusRow(guiGraphics, minecraft, panelX, timeRowY, TIME_ICON, timeText, getColor());
         drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, Color.WHITE.getRGB());
+        // "Ad in 2 s", right above the time
+        com.github.timepsilon.client.gui.ad.AdCountdown.render(guiGraphics, font, width - EDGE_MARGIN, timeRowY + 4);
 
 
         if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, timeRowY, panelWidth, font, minecraft);

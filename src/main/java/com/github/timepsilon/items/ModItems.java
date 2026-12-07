@@ -3,6 +3,7 @@ package com.github.timepsilon.items;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.items.custom.TeruTeruBozuItem;
 import com.github.timepsilon.items.custom.TimeGearItem;
+import com.github.timepsilon.items.custom.VaultItem;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import dev.ithundxr.createnumismatics.registry.NumismaticsCreativeModeTabs;
@@ -35,6 +36,13 @@ public class ModItems {
             .properties(p -> p.stacksTo(1))
             .properties(p -> p.rarity(Rarity.RARE))
             .tab(NumismaticsCreativeModeTabs.getBaseTabKey())
+            .register();
+
+    /** What a bankrupt player pawned, given back once they are out of debt */
+    public static final ItemEntry<VaultItem> VAULT = Core.REGISTRATE.item("vault", VaultItem::new)
+            .properties(p -> p.stacksTo(1))
+            .properties(p -> p.fireResistant())
+            .properties(p -> p.rarity(Rarity.EPIC))
             .register();
 
     public static void register() {}

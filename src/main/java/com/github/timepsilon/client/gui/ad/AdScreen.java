@@ -29,7 +29,14 @@ public class AdScreen extends Screen {
             new Ad("coach", 0xFF0F7B3A, 0xFF05301A, 0xFFFFFFFF, () -> new ItemStack(Items.DIAMOND)),
             new Ad("insurance", 0xFFB71C1C, 0xFF3E0808, 0xFFFFFFFF, () -> new ItemStack(Items.SHIELD)),
             new Ad("gear", 0xFF263238, 0xFF0A0F12, 0xFF4DD0E1, () -> new ItemStack(ModItems.TIME_GEAR.get())),
-            new Ad("soul", 0xFF4A148C, 0xFF000000, 0xFFFF5252, () -> new ItemStack(Items.TOTEM_OF_UNDYING))
+            new Ad("soul", 0xFF4A148C, 0xFF000000, 0xFFFF5252, () -> new ItemStack(Items.TOTEM_OF_UNDYING)),
+            new Ad("crypto", 0xFFF7931A, 0xFF5A3200, 0xFFFFFFFF, () -> new ItemStack(Items.AMETHYST_SHARD)),
+            new Ad("dating", 0xFFE91E63, 0xFF4A0620, 0xFFFFE0EC, () -> new ItemStack(Items.POPPY)),
+            new Ad("pawn", 0xFF3E2723, 0xFF140B08, 0xFFFFB74D, () -> new ItemStack(ModItems.VAULT.get())),
+            new Ad("warranty", 0xFF00695C, 0xFF00251F, 0xFFB2FF59, () -> new ItemStack(Items.GOLDEN_APPLE)),
+            new Ad("winner", 0xFFFF6F00, 0xFFB71C1C, 0xFFFFEB3B, () -> new ItemStack(Items.NETHER_STAR)),
+            new Ad("vpn", 0xFF1B1464, 0xFF05031F, 0xFF00E5FF, () -> new ItemStack(Items.ENDER_EYE)),
+            new Ad("trick", 0xFF212121, 0xFF000000, 0xFFFFEA00, () -> new ItemStack(Items.EMERALD))
     );
 
     private static final int WIDTH = 280;
@@ -39,6 +46,8 @@ public class AdScreen extends Screen {
     private final Ad ad;
     private int age = 0;
     private boolean ctaClicked = false;
+    /** The close button leads to a captcha, which must be solved to really close the ad */
+    private AdCaptcha captcha = null;
 
     public AdScreen(int index) {
         super(Component.translatable("ad.stonkstimecore.tag"));
@@ -56,6 +65,20 @@ public class AdScreen extends Screen {
     @Override
     public void tick() {
         age++;
+        if (captcha != null) {
+            captcha.tick();
+            if (captcha.isSolved() && solvedAt < 0) solvedAt = age;
+            if (solvedAt >= 0 && age - solvedAt >= 15) super.onClose(); // a short moment to see the check
+        }
+    }
+
+    private int solvedAt = -1;
+
+    /** Closing, through the close button or Escape, first asks for the captcha */
+    @Override
+    public void onClose() {
+        if (!canClose()) return;
+        if (captcha == null) captcha = AdCaptcha.random();
     }
 
     @Override
@@ -65,7 +88,7 @@ public class AdScreen extends Screen {
 
     @Override
     public boolean shouldCloseOnEsc() {
-        return canClose();
+        return canClose() && captcha == null;
     }
 
     private int left() { return (this.width - WIDTH) / 2; }
@@ -85,7 +108,17 @@ public class AdScreen extends Screen {
         float time = age + partialTick;
 
         // Card: shadow, gradient, accent border
-        g.fill(x + 5, y + 5, x + WIDTH + 5, y + HEIGHT + 5, 0x80000000);
+        g.fill(x - 2, y - 2, x + WIDTH + 12, y + HEIGHT + 12, 0x80000000);
+
+        // The captcha takes the whole card: the ad is not drawn under it, its items would show through
+        if (captcha != null) {
+            AdFrame.render(g, x, y, WIDTH, HEIGHT, time);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300);
+            captcha.render(g, font, x, y, WIDTH, HEIGHT, mouseX, mouseY);
+            g.pose().popPose();
+            return;
+        }
         g.fillGradient(x, y, x + WIDTH, y + HEIGHT, ad.top(), ad.bottom());
         g.renderOutline(x, y, WIDTH, HEIGHT, ad.accent());
         g.renderOutline(x + 2, y + 2, WIDTH - 4, HEIGHT - 4, (ad.accent() & 0x00FFFFFF) | 0x60000000);
@@ -157,7 +190,12 @@ public class AdScreen extends Screen {
         g.drawString(font, Component.translatable(key("fine")), 0, 0, 0xB0FFFFFF, false);
         g.pose().popPose();
 
-        // Close button, or the countdown before it
+        // Steampunk frame, in the colours of the Time Gear
+        AdFrame.render(g, x, y, WIDTH, HEIGHT, time);
+
+        // Close button, or the countdown before it, over the corner gear
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
         int closeX = x + WIDTH - 16;
         int closeY = y + 4;
         if (canClose()) {
@@ -168,6 +206,7 @@ public class AdScreen extends Screen {
             String seconds = String.valueOf((CLOSE_DELAY_TICKS - age + 19) / 20);
             g.drawString(font, seconds, closeX + 3, closeY + 2, 0xFFAAAAAA, false);
         }
+        g.pose().popPose();
     }
 
     private boolean isOverClose(double mouseX, double mouseY) {
@@ -185,7 +224,32 @@ public class AdScreen extends Screen {
     }
 
     @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (captcha != null) {
+            captcha.release();
+            return true;
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean charTyped(char character, int modifiers) {
+        if (captcha != null && !captcha.isSolved() && captcha.typed(character)) return true;
+        return super.charTyped(character, modifiers);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (captcha != null && !captcha.isSolved() && captcha.key(keyCode)) return true;
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (captcha != null) {
+            if (!captcha.isSolved()) captcha.click(mouseX, mouseY, left(), top(), WIDTH, HEIGHT);
+            return true;
+        }
         if (canClose() && isOverClose(mouseX, mouseY)) {
             onClose();
             return true;

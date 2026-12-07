@@ -41,6 +41,8 @@ public class OutLogic {
             if (sPlayer != null) {
                 // player is online -> add client effects
                 PlayerOutHandler.setOut(sPlayer, out);
+                // Bankrupt like any other: the inventory is pawned
+                if (out) com.github.timepsilon.bankruptcy.Confiscation.confiscate(sPlayer);
             } else {
                 // player is offline -> purely server side
                 PlayerOutHandler.setOut(player.getId(), out);
@@ -62,8 +64,8 @@ public class OutLogic {
         return players.size();
     }
 
-    /** Shows a random ad to the online players, bankrupt or not */
-    public static int showAd(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+    /** Shows a random ad to the online players, bankrupt or not, after "Ad in X s" for the given seconds */
+    public static int showAd(CommandContext<CommandSourceStack> ctx, int countdown) throws CommandSyntaxException {
         int shown = 0;
         for (GameProfile player : GameProfileArgument.getGameProfiles(ctx, "player")) {
             ServerPlayer sPlayer = tryGettingPlayer(ctx.getSource().getServer(), player.getId());
@@ -71,7 +73,7 @@ public class OutLogic {
                 ctx.getSource().sendFailure(Component.translatable("commands.stonkstimecore.ad_offline", player.getName()));
                 continue;
             }
-            BankruptcyManager.showAd(sPlayer);
+            BankruptcyManager.showAd(sPlayer, countdown);
             shown++;
             ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.ad_shown", player.getName()), false);
         }

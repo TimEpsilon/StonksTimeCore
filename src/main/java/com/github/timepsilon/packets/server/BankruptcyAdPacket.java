@@ -1,19 +1,19 @@
 package com.github.timepsilon.packets.server;
 
-import com.github.timepsilon.client.gui.ad.AdScreen;
+import com.github.timepsilon.client.gui.ad.AdCountdown;
 import com.github.timepsilon.packets.ModPackets;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ClientboundPacketPayload;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-/** Shows a fake advertisement to a bankrupt player, unless another screen is already open */
-public record BankruptcyAdPacket(int ad) implements ClientboundPacketPayload {
+/** Shows a fake advertisement to a bankrupt player, after a short countdown and once no other screen is open */
+public record BankruptcyAdPacket(int ad, int countdown) implements ClientboundPacketPayload {
 
     public static final StreamCodec<ByteBuf, BankruptcyAdPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, BankruptcyAdPacket::ad,
+            ByteBufCodecs.VAR_INT, BankruptcyAdPacket::countdown,
             BankruptcyAdPacket::new
     );
 
@@ -24,7 +24,7 @@ public record BankruptcyAdPacket(int ad) implements ClientboundPacketPayload {
 
     @Override
     public void handle(LocalPlayer player) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen == null) minecraft.setScreen(new AdScreen(ad));
+        // "Ad in 2 s" above the timer first, then the ad itself
+        AdCountdown.start(ad, countdown);
     }
 }
