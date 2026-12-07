@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.function.Supplier;
 
 /**
- * Permanent maluses of the players who sink into debt. Each time one is drawn, its effect grows by one more step.
+ * Maluses of the players who sink into debt. They last until the debt is paid back, or forever in a final bankruptcy. Each time one is drawn, its effect grows by one more step.
  * <p>The list is a first draft, meant to be refined.</p>
  */
 public enum PermanentMalus {

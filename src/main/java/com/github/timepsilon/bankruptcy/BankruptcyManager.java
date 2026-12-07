@@ -21,10 +21,15 @@ import java.util.UUID;
 
 /**
  * Negative time: at 0s a player goes bankrupt, starts with a debt, and the time runs backwards faster than usual
- * until they pay it back. Sinking deeper and deeper gives permanent maluses, then a final bankruptcy.
+ * until they pay it back. Sinking deeper and deeper gives maluses, lifted once the debt is paid back, then a final bankruptcy.
  */
 @EventBusSubscriber(modid = Core.MODID)
 public final class BankruptcyManager {
+
+    /** The first ad shows up this many seconds after going bankrupt, then every configured interval */
+    private static final int FIRST_AD_DELAY = 20;
+    /** Seconds each player has spent bankrupt since this server started, for the ads */
+    private static final java.util.Map<UUID, Integer> SECONDS_BANKRUPT = new java.util.HashMap<>();
 
     private BankruptcyManager() {}
 
@@ -72,7 +77,12 @@ public final class BankruptcyManager {
 
     /** The debt is paid back and the bank account is positive again */
     public static void exit(ServerPlayer player) {
-        BankruptcyState.get(player.server).setDebt(player.getUUID(), 0);
+        BankruptcyState state = BankruptcyState.get(player.server);
+        state.setDebt(player.getUUID(), 0);
+        // Back in the black: the maluses of the bankruptcy are rolled back
+        state.clearMaluses(player.getUUID());
+        applyMaluses(player);
+        SECONDS_BANKRUPT.remove(player.getUUID());
         PlayerOutHandler.setOut(player, false);
         player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.exited").withStyle(ChatFormatting.GREEN));
     }
@@ -116,8 +126,8 @@ public final class BankruptcyManager {
     private static void showAdIfDue(ServerPlayer player) {
         int interval = STCConfigServer.CONFIG.BANKRUPTCY_AD_INTERVAL.getAsInt();
         if (interval <= 0) return;
-        long second = player.serverLevel().getGameTime() / 20;
-        if (second % interval != 0) return;
+        int second = SECONDS_BANKRUPT.merge(player.getUUID(), 1, Integer::sum);
+        if (second < FIRST_AD_DELAY || (second - FIRST_AD_DELAY) % interval != 0) return;
         net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
                 new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000)));
     }
