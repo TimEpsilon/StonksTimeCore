@@ -40,6 +40,7 @@
   "info.stonkstimecore.self_is_out" : "Tu es désormais en banqueroute . Tu ne pourras plus interagir avec tes comptes bancaires.",
   "info.stonkstimecore.time_gear_found" : "Un Rouage Temporel a été découvert!",
   "info.stonkstimecore.money_lost" : "Tu as perdu %s%s",
+  "info.stonkstimecore.malus_effect" : "Tu viens d'être maudit par l'effet %s!",
 
   "sre.stonkstimecore.generic.starting" : "%s a parrié pour %s!",
   "sre.stonkstimecore.generic.stopping" : "%s prend fin...",

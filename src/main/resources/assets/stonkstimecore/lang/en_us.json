@@ -20,7 +20,7 @@
   "sounds.stonkstimecore.slot_machine.winning" : "Slot Machine Winning",
   "sounds.stonkstimecore.slot_machine.pulling" : "Slot Machine Pulling",
   "sounds.stonkstimecore.slot_machine.spinning" : "Slot Machine Spinning",
-    "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
+  "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
 
   "error.stonkstimecore.banking_while_out" : "Bank is unavailable to bankrupt players",
 
@@ -41,6 +41,7 @@
   "info.stonkstimecore.self_is_out" : "You are now bankrupt. You will no longer be able to interact with your bank account.",
   "info.stonkstimecore.time_gear_found" : "A Time Gear has been discovered!",
   "info.stonkstimecore.money_lost" : "You lost %s%s",
+  "info.stonkstimecore.malus_effect" : "You just got cursed by the %s effect!",
 
   "sre.stonkstimecore.generic.starting" : "%s has gambled for %s!",
   "sre.stonkstimecore.generic.stopping" : "%s is ending...",

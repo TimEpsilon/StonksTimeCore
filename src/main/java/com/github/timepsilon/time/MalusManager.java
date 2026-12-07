@@ -2,8 +2,11 @@ package com.github.timepsilon.time;
 
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.stonksevent.StonksEventType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -50,6 +53,12 @@ public class MalusManager {
         ResolvedMalus picked = available.get(player.getRandom().nextInt(available.size()));
         player.addEffect(new MobEffectInstance(
                 picked.effect(), picked.malus().getDuration()*20, picked.malus().getLevel()));
+
+        player.sendSystemMessage(
+                Component.translatable("info.stonkstimecore.malus_effect",
+                                picked.effect.value().getDisplayName())
+                        .withColor(ChatFormatting.GRAY.getColor())
+        );
     }
 
     private static StonksEventType drawWeightedEvent() {
