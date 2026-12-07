@@ -9,6 +9,7 @@
   "item.stonkstimecore.vault.more" : "...and %s more",
   "item.stonkstimecore.vault.empty" : "Empty",
   "item.stonkstimecore.vault.locked" : "Locked: pay your debt back first",
+  "item.stonkstimecore.vault.not_owner" : "This vault is not yours",
   "item.stonkstimecore.vault.opened" : "%s pawned stacks given back",
   "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
   "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",

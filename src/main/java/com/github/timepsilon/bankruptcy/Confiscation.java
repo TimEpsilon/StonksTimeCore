@@ -40,7 +40,7 @@ public final class Confiscation {
         int vaults = 0;
         for (int from = 0; from < pawned.size(); from += VaultItem.CAPACITY) {
             List<ItemStack> part = pawned.subList(from, Math.min(pawned.size(), from + VaultItem.CAPACITY));
-            inventory.placeItemBackInInventory(VaultItem.create(new ArrayList<>(part)));
+            inventory.placeItemBackInInventory(VaultItem.create(new ArrayList<>(part), player.getUUID()));
             vaults++;
         }
 

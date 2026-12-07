@@ -9,6 +9,7 @@
   "item.stonkstimecore.vault.more" : "...et %s autres",
   "item.stonkstimecore.vault.empty" : "Vide",
   "item.stonkstimecore.vault.locked" : "Verrouillé : remboursez d'abord votre dette",
+  "item.stonkstimecore.vault.not_owner" : "Ce vault ne vous appartient pas",
   "item.stonkstimecore.vault.opened" : "%s piles d'objets rendues",
   "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "Une petite poupée de papier qui appelle le beau temps. _Clic droit_ pour chasser la pluie ou la neige. Se repose _5 minutes_ après usage.",
   "item.stonkstimecore.teru_teru_bozu.already_clear" : "Le ciel est déjà dégagé.",

@@ -150,7 +150,8 @@ public final class BankruptcyManager {
 
     private static void makePermanent(ServerPlayer player, BankruptcyState state) {
         state.setPermanent(player.getUUID(), true);
-        PlayerOutHandler.setOut(player, true); // also tells the client
+        // Already out: only the client needs to know the bank is closed now, without announcing again that they ran out of time
+        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player, new com.github.timepsilon.packets.server.IsOutPacket(true, true));
         player.server.getPlayerList().broadcastSystemMessage(
                 Component.translatable("bankruptcy.stonkstimecore.permanent", player.getDisplayName()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
     }
