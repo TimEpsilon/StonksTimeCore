@@ -3,8 +3,6 @@ package com.github.timepsilon.bankruptcy;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BankruptcyMathTest {
 
@@ -33,12 +31,6 @@ class BankruptcyMathTest {
     }
 
     @Test
-    void bankruptcyBecomesFinalAtTheLimit() {
-        assertFalse(BankruptcyMath.isPermanent(35999, 36000));
-        assertTrue(BankruptcyMath.isPermanent(36000, 36000));
-    }
-
-    @Test
     void scaleGrowsWithTheLogOfTheTimePlayed() {
         assertEquals(0, BankruptcyMath.scale(0, 20, 2), 1e-9);
         assertEquals(1, BankruptcyMath.scale(20, 20, 2), 1e-9);   // reference hours: +1
@@ -59,16 +51,5 @@ class BankruptcyMathTest {
         assertEquals(4, BankruptcyMath.scaledSpeed(4, 1));
         assertEquals(7, BankruptcyMath.scaledSpeed(4, 3));
         assertEquals(1, BankruptcyMath.scaledSpeed(1, 0.1));
-    }
-
-    @Test
-    void healthMalusAlwaysLeavesOneHeart() {
-        // 20 base, -10 for the low time: the full malus fits until 2 hp are left
-        assertEquals(-6, BankruptcyMath.healthMalus(-6, 10, 2));
-        assertEquals(-8, BankruptcyMath.healthMalus(-16, 10, 2));
-        // Armor giving 8 more hearts lets more of the malus through
-        assertEquals(-16, BankruptcyMath.healthMalus(-16, 26, 2));
-        // Already under the floor: the malus takes nothing more
-        assertEquals(0, BankruptcyMath.healthMalus(-16, 1, 2));
     }
 }

@@ -20,7 +20,6 @@ public class BankruptcyState extends SavedData {
     private static final String DATA_ID = "player_bankruptcy";
 
     private final Map<UUID, Integer> debts = new HashMap<>();
-    private final Set<UUID> permanent = new HashSet<>();
     /** Number of maluses already given, whatever they were: a level is never given twice */
     private final Map<UUID, Integer> malusLevels = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> maluses = new HashMap<>();
@@ -38,8 +37,6 @@ public class BankruptcyState extends SavedData {
         BankruptcyState state = new BankruptcyState();
         CompoundTag debtTag = tag.getCompound("debts");
         for (String key : debtTag.getAllKeys()) state.debts.put(UUID.fromString(key), debtTag.getInt(key));
-        CompoundTag permanentTag = tag.getCompound("permanent");
-        for (String key : permanentTag.getAllKeys()) state.permanent.add(UUID.fromString(key));
         CompoundTag levelTag = tag.getCompound("levels");
         for (String key : levelTag.getAllKeys()) state.malusLevels.put(UUID.fromString(key), levelTag.getInt(key));
         CompoundTag malusTag = tag.getCompound("maluses");
@@ -59,9 +56,6 @@ public class BankruptcyState extends SavedData {
         CompoundTag debtTag = new CompoundTag();
         debts.forEach((uuid, debt) -> debtTag.putInt(uuid.toString(), debt));
         tag.put("debts", debtTag);
-        CompoundTag permanentTag = new CompoundTag();
-        permanent.forEach(uuid -> permanentTag.putBoolean(uuid.toString(), true));
-        tag.put("permanent", permanentTag);
         CompoundTag levelTag = new CompoundTag();
         malusLevels.forEach((uuid, level) -> levelTag.putInt(uuid.toString(), level));
         tag.put("levels", levelTag);
@@ -85,16 +79,6 @@ public class BankruptcyState extends SavedData {
     public void setDebt(UUID uuid, int debt) {
         if (debt <= 0) debts.remove(uuid);
         else debts.put(uuid, debt);
-        setDirty();
-    }
-
-    public boolean isPermanent(UUID uuid) {
-        return permanent.contains(uuid);
-    }
-
-    public void setPermanent(UUID uuid, boolean value) {
-        if (value) permanent.add(uuid);
-        else permanent.remove(uuid);
         setDirty();
     }
 

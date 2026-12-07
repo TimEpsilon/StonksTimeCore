@@ -16,7 +16,6 @@ import java.util.function.Supplier;
  */
 public enum PermanentMalus {
     SLUGGISH(() -> Attributes.MOVEMENT_SPEED, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
-    FRAIL(() -> Attributes.MAX_HEALTH, -2, AttributeModifier.Operation.ADD_VALUE, 8),
     FEEBLE(() -> Attributes.ATTACK_DAMAGE, -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 16),
     SOFT_SKIN(() -> Attributes.ARMOR, -1, AttributeModifier.Operation.ADD_VALUE, 16),
     SLOW_HANDS(() -> Attributes.ATTACK_SPEED, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 20),
@@ -27,9 +26,9 @@ public enum PermanentMalus {
     TIRED_LEGS(() -> Attributes.JUMP_STRENGTH, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 25),
     BRITTLE_BONES(() -> Attributes.FALL_DAMAGE_MULTIPLIER, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 30),
     LEAKY_POCKETS(() -> ModAttributes.SCT_FACTOR, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 40),
-    /** Pinned to the ground: no more flying with an elytra. A single level is enough */
+    /** Pinned to the ground: no more flying with an elytra. A single level is enough. Drawn among the first */
     GROUNDED(() -> ModAttributes.GROUNDED, 1, AttributeModifier.Operation.ADD_VALUE, 1),
-    /** Food no longer heals. A single level */
+    /** Food no longer heals. A single level. Drawn among the first */
     NO_REGEN(() -> ModAttributes.NO_REGEN, 1, AttributeModifier.Operation.ADD_VALUE, 1);
 
     private final Supplier<Holder<Attribute>> attribute;
@@ -64,6 +63,11 @@ public enum PermanentMalus {
 
     public String translationKey() {
         return "bankruptcy.stonkstimecore.malus." + name().toLowerCase();
+    }
+
+    /** Drawn before all the others, so a bankruptcy bites from the first malus */
+    public boolean drawnFirst() {
+        return this == GROUNDED || this == NO_REGEN;
     }
 
     public static PermanentMalus byName(String name) {

@@ -55,7 +55,6 @@ public class STCConfigServer {
 
     public final ModConfigSpec.IntValue BANKRUPTCY_INITIAL_DEBT;
     public final ModConfigSpec.IntValue BANKRUPTCY_SPEED;
-    public final ModConfigSpec.IntValue BANKRUPTCY_LIMIT;
     public final ModConfigSpec.IntValue BANKRUPTCY_MALUS_STEP;
     public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
     public final ModConfigSpec.IntValue BANKRUPTCY_SCALE_HOURS;
@@ -265,10 +264,6 @@ public class STCConfigServer {
                 .comment("While bankrupt, the time runs this many times faster: 1 minute of play consumes this many minutes of debt.")
                 .translation("config.stonkstimecore.bankruptcy.speed")
                 .defineInRange("bankruptcySpeed", 4, 1, 100);
-        BANKRUPTCY_LIMIT = builder
-                .comment("Debt (in seconds) after which the bankruptcy is final. Only an admin command can bring the player back.")
-                .translation("config.stonkstimecore.bankruptcy.limit")
-                .defineInRange("bankruptcyLimit", 10 * 60 * 60, 1, Integer.MAX_VALUE);
         BANKRUPTCY_MALUS_STEP = builder
                 .comment("A permanent malus is given each time the debt grows by this amount (in seconds), after the initial debt.")
                 .translation("config.stonkstimecore.bankruptcy.malusStep")

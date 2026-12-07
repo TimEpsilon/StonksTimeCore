@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -34,7 +33,6 @@ public final class BankruptcyManager {
     /** Seconds given back to a player left out by the old system, before they go bankrupt the new way */
     private static final int MIGRATION_SECONDS = 5;
     /** The health malus never takes the max health under one heart */
-    private static final double MIN_MAX_HEALTH = 2;
     /** Seconds each player has spent bankrupt since this server started, for the ads */
     private static final java.util.Map<UUID, Integer> SECONDS_BANKRUPT = new java.util.HashMap<>();
 
@@ -64,15 +62,8 @@ public final class BankruptcyManager {
         double factor = STCConfigServer.CONFIG.BANKRUPTCY_SCALE_HOURS.getAsInt() <= 0 ? 1
                 : BankruptcyMath.factor(scale, STCConfigServer.CONFIG.BANKRUPTCY_NEWCOMER_FACTOR.get());
         long initial = BankruptcyMath.scaledInitialDebt(baseInitialDebt(), factor);
-        // Never at the final bankruptcy straight away, whatever the config: at least a minute before it
-        long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * timeToMoney();
-        initial = Math.max(0, Math.min(initial, limit - 60L * timeToMoney()));
         int speed = BankruptcyMath.scaledSpeed(STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt(), factor);
         return new Terms((int) Math.min(Integer.MAX_VALUE, initial), speed);
-    }
-
-    public static boolean isPermanent(MinecraftServer server, UUID uuid) {
-        return BankruptcyState.get(server).isPermanent(uuid);
     }
 
     /** The time of the player, negative when they are in debt */
@@ -80,7 +71,7 @@ public final class BankruptcyManager {
         return balance - BankruptcyState.get(server).getDebt(uuid);
     }
 
-    /** Admin: puts the player in debt like a normal bankruptcy, or brings them back for good (final bankruptcy included) */
+    /** Admin: puts the player in debt like a normal bankruptcy, or brings them back */
     public static void setBankrupt(MinecraftServer server, UUID uuid, boolean bankrupt) {
         BankruptcyState state = BankruptcyState.get(server);
         if (bankrupt) {
@@ -90,7 +81,6 @@ public final class BankruptcyManager {
             state.setDebt(uuid, terms.initialDebt());
         } else {
             state.setDebt(uuid, 0);
-            state.setPermanent(uuid, false);
             state.clearTerms(uuid);
             // Brought back by an admin: the maluses are rolled back too, like a normal exit
             clearMaluses(server, uuid);
@@ -141,18 +131,11 @@ public final class BankruptcyManager {
     /** Runs every second for a bankrupt player */
     public static void tick(ServerPlayer player, BankAccount account) {
         showAdIfDue(player);
-        // The low time hearts and the armor change all the time: the health malus follows them
-        refreshHealthMalus(player);
         syncEffects(player);
         BankruptcyState state = BankruptcyState.get(player.server);
         UUID uuid = player.getUUID();
         int ttm = timeToMoney();
         int debt = state.getDebt(uuid);
-
-        if (state.isPermanent(uuid)) { // Final bankruptcy: nothing moves anymore
-            TimerHandler.sendOverlayPacket(player, -debt / ttm, -debt, true);
-            return;
-        }
 
         // Whatever the player earned pays the debt back first
         int repayment = BankruptcyMath.repayment(account.getBalance(), debt);
@@ -164,17 +147,13 @@ public final class BankruptcyManager {
             exit(player);
             return;
         }
-
-        long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * ttm;
         // Read from the config every second, so an admin can tune the multiplier live
         long grown = BankruptcyMath.growth(debt, ttm, terms(player).speed());
-        boolean permanent = BankruptcyMath.isPermanent(grown, limit);
-        if (permanent) grown = limit;
+        // No floor: the debt can grow forever
         grown = Math.min(grown, Integer.MAX_VALUE);
         state.setDebt(uuid, (int) grown);
 
         grantMaluses(player, state, grown);
-        if (permanent) makePermanent(player, state);
         TimerHandler.sendOverlayPacket(player, (int) (-grown / ttm), (int) -grown, true);
     }
 
@@ -184,14 +163,6 @@ public final class BankruptcyManager {
         int second = SECONDS_BANKRUPT.merge(player.getUUID(), 1, Integer::sum);
         if (second < FIRST_AD_DELAY || (second - FIRST_AD_DELAY) % interval != 0) return;
         showAd(player, AD_COUNTDOWN);
-    }
-
-    private static void makePermanent(ServerPlayer player, BankruptcyState state) {
-        state.setPermanent(player.getUUID(), true);
-        // Already out: only the client needs to know the bank is closed now, without announcing again that they ran out of time
-        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player, new com.github.timepsilon.packets.server.IsOutPacket(true, true));
-        player.server.getPlayerList().broadcastSystemMessage(
-                Component.translatable("bankruptcy.stonkstimecore.permanent", player.getDisplayName()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
     }
 
     private static void grantMaluses(ServerPlayer player, BankruptcyState state, long debt) {
@@ -207,6 +178,9 @@ public final class BankruptcyManager {
             for (PermanentMalus malus : PermanentMalus.values()) {
                 if (state.getMaluses(uuid).getOrDefault(malus.name(), 0) < malus.maxStacks()) available.add(malus);
             }
+            // Grounded and no regen come first, in a random order, before any other malus
+            List<PermanentMalus> first = available.stream().filter(PermanentMalus::drawnFirst).toList();
+            if (!first.isEmpty()) available = new ArrayList<>(first);
             if (available.isEmpty()) return;
 
             PermanentMalus drawn = available.get(player.getRandom().nextInt(available.size()));
@@ -228,7 +202,6 @@ public final class BankruptcyManager {
             if (attribute == null) continue;
             int stacks = state.getMaluses(player.getUUID()).getOrDefault(malus.name(), 0);
             if (stacks <= 0) attribute.removeModifier(malus.modifierId());
-            else if (malus == PermanentMalus.FRAIL) applyHealthMalus(attribute, malus.modifier(stacks));
             else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
         }
         syncEffects(player);
@@ -251,20 +224,6 @@ public final class BankruptcyManager {
         }
     }
 
-    private static void refreshHealthMalus(ServerPlayer player) {
-        int stacks = BankruptcyState.get(player.server).getMaluses(player.getUUID()).getOrDefault(PermanentMalus.FRAIL.name(), 0);
-        AttributeInstance attribute = player.getAttribute(PermanentMalus.FRAIL.attribute());
-        if (stacks > 0 && attribute != null) applyHealthMalus(attribute, PermanentMalus.FRAIL.modifier(stacks));
-    }
-
-    /** The max health malus never leaves less than one heart, whatever the low time hearts and the armor give or take */
-    private static void applyHealthMalus(AttributeInstance attribute, AttributeModifier full) {
-        AttributeModifier current = attribute.getModifier(full.id());
-        double without = attribute.getValue() - (current == null ? 0 : current.amount());
-        double amount = BankruptcyMath.healthMalus(full.amount(), without, MIN_MAX_HEALTH);
-        if (current != null && current.amount() == amount) return; // nothing changed, no need to sync it again
-        attribute.addOrReplacePermanentModifier(new AttributeModifier(full.id(), amount, full.operation()));
-    }
 
     /** The grounded malus: an elytra flight stops at once. Runs on both sides so the client does not rubber-band */
     @SubscribeEvent
@@ -279,6 +238,9 @@ public final class BankruptcyManager {
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         migrateOldOut(player);
+        // The frail malus is gone: take its max health modifier off the players who still have it
+        var health = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (health != null) health.removeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Core.MODID, "bankruptcy_malus/frail"));
         applyMaluses(player);
     }
 
@@ -290,7 +252,7 @@ public final class BankruptcyManager {
         UUID uuid = player.getUUID();
         if (!com.github.timepsilon.time.PlayerOutData.getPlayerOutData(player.server).isOut(uuid)) return;
         BankruptcyState state = BankruptcyState.get(player.server);
-        if (state.getDebt(uuid) > 0 || state.isPermanent(uuid)) return; // already in the new system
+        if (state.getDebt(uuid) > 0) return; // already in the new system
 
         BankAccount account = dev.ithundxr.createnumismatics.Numismatics.BANK.getOrCreateAccount(uuid, BankAccount.Type.PLAYER);
         account.setBalance(MIGRATION_SECONDS * timeToMoney());

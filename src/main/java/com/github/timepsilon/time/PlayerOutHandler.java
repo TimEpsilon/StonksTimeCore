@@ -1,6 +1,5 @@
 package com.github.timepsilon.time;
 
-import com.github.timepsilon.bankruptcy.BankruptcyManager;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.block.ModBlocks;
 import com.github.timepsilon.config.STCConfigClient;
@@ -97,14 +96,14 @@ public class PlayerOutHandler {
 
         if (out) {
             // outPlayer desaturated visual
-            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(true, BankruptcyManager.isPermanent(player.server, player.getUUID())));
+            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(true));
             // Player chat message
             player.sendSystemMessage(Component.translatable("info.stonkstimecore.self_is_out", player.getName()).withColor(Color.GRAY.getRGB()).withStyle(ChatFormatting.ITALIC));
             // Low HP
             setLowHp(player);
 
         } else {
-            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(false, false));
+            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(false));
         }
     }
 
@@ -142,7 +141,7 @@ public class PlayerOutHandler {
         PlayerOutData timer = PlayerOutData.getPlayerOutData(level);
 
         // If the player is out, send them the desaturate packet, else, removes it
-        CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(timer.isOut(player.getUUID()), BankruptcyManager.isPermanent(level, player.getUUID())));
+        CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(timer.isOut(player.getUUID())));
 
         // If out, set HP to low
         if (timer.isOut(player.getUUID())) {
@@ -159,28 +158,6 @@ public class PlayerOutHandler {
         // Remove any kind of post effect to the player when they leave
         if (!(event.getEntity().isLocalPlayer())) return;
         Minecraft.getInstance().gameRenderer.shutdownEffect();
-    }
-
-    @SubscribeEvent
-    public static void onBankInteraction(PlayerInteractEvent.RightClickBlock event) {
-        Level level = event.getLevel();
-        Player player = event.getEntity();
-        boolean isOut = player.isLocalPlayer()
-                ? ClientOutState.PERMANENT
-                : BankruptcyManager.isPermanent(level.getServer(), player.getUUID());
-
-        if  (!isOut) return;
-
-        BlockPos pos = event.getPos();
-        Block block = level.getBlockState(pos).getBlock();
-        if (block.equals(NumismaticsBlocks.BANK_TERMINAL.get()) || block.equals(ModBlocks.STONKS_TEMPORAL_CHRONOSCOPE.get())) {
-            event.setCancellationResult(InteractionResult.FAIL);
-            event.setCanceled(true);
-            if (player.isLocalPlayer()) {
-                player.sendSystemMessage(Component.translatable("error.stonkstimecore.banking_while_out").withStyle(ChatFormatting.RED));
-                player.playNotifySound(SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1, 2);
-            }
-        }
     }
 
     @SubscribeEvent

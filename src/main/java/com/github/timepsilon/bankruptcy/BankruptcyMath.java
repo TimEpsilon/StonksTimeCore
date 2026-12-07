@@ -55,20 +55,4 @@ public final class BankruptcyMath {
     public static int scaledSpeed(int baseSpeed, double factor) {
         return (int) Math.max(1, Math.round(baseSpeed * Math.sqrt(Math.max(0, factor))));
     }
-
-    public static boolean isPermanent(long debt, long limit) {
-        return debt >= limit;
-    }
-
-    /**
-     * The max health malus adds up with the low time hearts and armor or other mods, so it is softened to never take the
-     * player under a floor.
-     * @param malus         the full malus, negative
-     * @param healthWithout the max health of the player without this malus
-     * @param floor         the lowest max health the malus may leave
-     * @return the malus to apply, between the full malus and 0
-     */
-    public static double healthMalus(double malus, double healthWithout, double floor) {
-        return Math.min(0, Math.max(malus, floor - healthWithout));
-    }
 }

@@ -97,7 +97,6 @@ public class ModMobEffects {
     static {
         java.util.Map<String, String> colors = java.util.Map.ofEntries(
                 java.util.Map.entry("SLUGGISH", "#5a6c81"),
-                java.util.Map.entry("FRAIL", "#8b1e1e"),
                 java.util.Map.entry("FEEBLE", "#6b4a3a"),
                 java.util.Map.entry("SOFT_SKIN", "#c98f7a"),
                 java.util.Map.entry("SLOW_HANDS", "#7a6a9b"),

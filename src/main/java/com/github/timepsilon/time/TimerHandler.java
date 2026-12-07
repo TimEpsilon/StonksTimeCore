@@ -184,13 +184,7 @@ public class TimerHandler {
         }
         if (matched == null) return;
 
-        // A bankrupt player has no running account: coins can't be picked up
-        // Coins pay the debt back, except in the final bankruptcy
-        if (BankruptcyManager.isPermanent(player.server, player.getUUID())) {
-            event.setCanPickup(TriState.FALSE);
-            return;
-        }
-
+        // Coins go to the bank account: for a bankrupt player, they pay the debt back
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
         int amount = itemStack.getCount();
         int total = matched.value * amount;

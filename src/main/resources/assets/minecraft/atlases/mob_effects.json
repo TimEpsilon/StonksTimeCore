@@ -1,0 +1,10 @@
+{
+  "sources": [
+    { "type": "single", "resource": "minecraft:mob_effect/slowness", "sprite": "stonkstimecore:malus_sluggish" },
+    { "type": "single", "resource": "minecraft:mob_effect/weakness", "sprite": "stonkstimecore:malus_feeble" },
+    { "type": "single", "resource": "minecraft:mob_effect/mining_fatigue", "sprite": "stonkstimecore:malus_blunt_hands" },
+    { "type": "single", "resource": "minecraft:mob_effect/unluck", "sprite": "stonkstimecore:malus_bad_luck" },
+    { "type": "single", "resource": "minecraft:mob_effect/hunger", "sprite": "stonkstimecore:malus_no_regen" },
+    { "type": "single", "resource": "stonkstimecore:mob_effect/lucky_sct", "sprite": "stonkstimecore:malus_leaky_pockets" }
+  ]
+}

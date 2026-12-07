@@ -8,11 +8,10 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public record IsOutPacket(boolean isOut, boolean permanent) implements ClientboundPacketPayload {
+public record IsOutPacket(boolean isOut) implements ClientboundPacketPayload {
 
     public static final StreamCodec<ByteBuf, IsOutPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL, IsOutPacket::isOut,
-            ByteBufCodecs.BOOL, IsOutPacket::permanent,
             IsOutPacket::new
     );
 
@@ -24,6 +23,5 @@ public record IsOutPacket(boolean isOut, boolean permanent) implements Clientbou
     @Override
     public void handle(LocalPlayer player) {
         ClientOutState.IS_OUT = isOut;
-        ClientOutState.PERMANENT = permanent;
     }
 }

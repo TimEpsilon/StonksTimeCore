@@ -85,9 +85,8 @@ public class OutLogic {
         int total = 0;
         for (GameProfile player : GameProfileArgument.getGameProfiles(ctx, "player")) {
             int debt = state.getDebt(player.getId());
-            boolean permanent = state.isPermanent(player.getId());
             total += debt;
-            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.debt", player.getName(), debt, String.valueOf(permanent)), false);
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.debt", player.getName(), debt), false);
         }
         return total;
     }

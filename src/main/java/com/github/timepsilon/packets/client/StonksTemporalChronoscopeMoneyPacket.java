@@ -1,6 +1,5 @@
 package com.github.timepsilon.packets.client;
 
-import com.github.timepsilon.bankruptcy.BankruptcyManager;
 import com.github.timepsilon.block.entity.server.StonksTemporalChronoscopeEntity;
 import com.github.timepsilon.client.gui.StonksTemporalChronoscopeMenu;
 import com.github.timepsilon.packets.ModPackets;
@@ -36,7 +35,6 @@ public record StonksTemporalChronoscopeMoneyPacket(BlockPos STCPos) implements S
         if (stcBE == null || stcBE.isRemoved() || !stcBE.getBlockPos().equals(STCPos)) return;
         if (stcBE.getLevel() != player.level() || !menu.stillValid(player)) return;
         if (player.distanceToSqr(Vec3.atCenterOf(STCPos)) > MAX_DISTANCE_SQR) return;
-        if (BankruptcyManager.isPermanent(player.server, player.getUUID())) return;
 
         stcBE.computeSCTAmount(player);
     }
