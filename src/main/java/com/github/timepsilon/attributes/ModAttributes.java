@@ -30,6 +30,14 @@ public class ModAttributes {
             1
     ).setSyncable(true));
 
+    /** 0 normally. Above 0, food no longer heals the player: given by a bankruptcy malus */
+    public static final Holder<Attribute> NO_REGEN = ATTRIBUTES.register("no_natural_regeneration", () -> new RangedAttribute(
+            "attribute.stonkstimecore.no_natural_regeneration",
+            0,
+            0,
+            1
+    ).setSyncable(true));
+
     public static final Holder<Attribute> TIME_POWER = ATTRIBUTES.register("time_spell_power", () -> new MagicPercentAttribute(
             "attribute.stonkstimecore.time_spell_power",
             1.0D,

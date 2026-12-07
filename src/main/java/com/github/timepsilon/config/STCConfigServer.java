@@ -57,6 +57,7 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue BANKRUPTCY_SPEED;
     public final ModConfigSpec.IntValue BANKRUPTCY_LIMIT;
     public final ModConfigSpec.IntValue BANKRUPTCY_MALUS_STEP;
+    public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
 
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
@@ -269,6 +270,10 @@ public class STCConfigServer {
                 .comment("A permanent malus is given each time the debt grows by this amount (in seconds), after the initial debt.")
                 .translation("config.stonkstimecore.bankruptcy.malusStep")
                 .defineInRange("bankruptcyMalusStep", 5 * 60, 1, Integer.MAX_VALUE);
+        BANKRUPTCY_AD_INTERVAL = builder
+                .comment("A fake advertisement pops up on the screen of bankrupt players every this many seconds. 0 disables them.")
+                .translation("config.stonkstimecore.bankruptcy.adInterval")
+                .defineInRange("bankruptcyAdInterval", 3 * 60, 0, Integer.MAX_VALUE);
         builder.pop();
     }
 

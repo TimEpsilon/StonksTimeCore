@@ -79,6 +79,7 @@ public final class BankruptcyManager {
 
     /** Runs every second for a bankrupt player */
     public static void tick(ServerPlayer player, BankAccount account) {
+        showAdIfDue(player);
         BankruptcyState state = BankruptcyState.get(player.server);
         UUID uuid = player.getUUID();
         int ttm = timeToMoney();
@@ -110,6 +111,15 @@ public final class BankruptcyManager {
         grantMaluses(player, state, grown);
         if (permanent) makePermanent(player, state);
         TimerHandler.sendOverlayPacket(player, (int) (-grown / ttm), (int) -grown, true);
+    }
+
+    private static void showAdIfDue(ServerPlayer player) {
+        int interval = STCConfigServer.CONFIG.BANKRUPTCY_AD_INTERVAL.getAsInt();
+        if (interval <= 0) return;
+        long second = player.serverLevel().getGameTime() / 20;
+        if (second % interval != 0) return;
+        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
+                new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000)));
     }
 
     private static void makePermanent(ServerPlayer player, BankruptcyState state) {

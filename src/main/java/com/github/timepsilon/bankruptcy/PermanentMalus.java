@@ -28,7 +28,9 @@ public enum PermanentMalus {
     BRITTLE_BONES(() -> Attributes.FALL_DAMAGE_MULTIPLIER, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 30),
     LEAKY_POCKETS(() -> ModAttributes.SCT_FACTOR, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 40),
     /** Pinned to the ground: no more flying with an elytra. A single level is enough */
-    GROUNDED(() -> ModAttributes.GROUNDED, 1, AttributeModifier.Operation.ADD_VALUE, 1);
+    GROUNDED(() -> ModAttributes.GROUNDED, 1, AttributeModifier.Operation.ADD_VALUE, 1),
+    /** Food no longer heals. A single level */
+    NO_REGEN(() -> ModAttributes.NO_REGEN, 1, AttributeModifier.Operation.ADD_VALUE, 1);
 
     private final Supplier<Holder<Attribute>> attribute;
     private final double perStack;
