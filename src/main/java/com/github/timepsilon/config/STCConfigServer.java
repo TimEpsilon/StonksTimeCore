@@ -60,6 +60,7 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
     public final ModConfigSpec.IntValue BANKRUPTCY_SCALE_HOURS;
     public final ModConfigSpec.DoubleValue BANKRUPTCY_SCALE_MAX;
+    public final ModConfigSpec.DoubleValue BANKRUPTCY_NEWCOMER_FACTOR;
 
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
@@ -278,13 +279,18 @@ public class STCConfigServer {
                 .defineInRange("bankruptcyAdInterval", 3 * 60, 0, Integer.MAX_VALUE);
         BANKRUPTCY_SCALE_HOURS = builder
                 .comment("The more a player has played, the harder their bankruptcy: scale = log2(1 + hours played / this), up to bankruptcyScaleMax.",
-                        "The initial debt is multiplied by (1 + scale) and the speed by (1 + scale / 2). 0 disables the scaling.")
+                        "Factor = bankruptcyNewcomerFactor at 0h, rising to 1 (the base values) at this many hours played, then 2 x scale - 1.",
+                        "The initial debt is multiplied by the factor and the speed by its square root. 0 disables the scaling.")
                 .translation("config.stonkstimecore.bankruptcy.scaleHours")
                 .defineInRange("bankruptcyScaleHours", 20, 0, Integer.MAX_VALUE);
         BANKRUPTCY_SCALE_MAX = builder
-                .comment("Highest scale, reached at 3 x bankruptcyScaleHours played with the default 2: initial debt x3 and speed x2.")
+                .comment("Highest scale, reached at 3 x bankruptcyScaleHours played with the default 2: factor x3.")
                 .translation("config.stonkstimecore.bankruptcy.scaleMax")
                 .defineInRange("bankruptcyScaleMax", 2.0, 0.0, 10.0);
+        BANKRUPTCY_NEWCOMER_FACTOR = builder
+                .comment("Factor for a player who has not played yet: their initial debt is multiplied by this, their speed by its square root.")
+                .translation("config.stonkstimecore.bankruptcy.newcomerFactor")
+                .defineInRange("bankruptcyNewcomerFactor", 0.5, 0.05, 1.0);
         builder.pop();
     }
 

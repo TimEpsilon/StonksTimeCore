@@ -38,14 +38,22 @@ public final class BankruptcyMath {
         return Math.min(max, Math.log1p(hoursPlayed / referenceHours) / Math.log(2));
     }
 
-    /** The initial debt grows by the full scale: x2 at scale 1, x3 at scale 2 */
-    public static long scaledInitialDebt(long baseDebt, double scale) {
-        return Math.round(baseDebt * (1 + scale));
+    /**
+     * What the base debt is multiplied by. A new player gets the newcomer factor, rising to x1 (the base values) at
+     * scale 1, which is the reference hours played. Past that, it climbs twice as fast: x3 at scale 2.
+     */
+    public static double factor(double scale, double newcomerFactor) {
+        if (scale <= 1) return newcomerFactor + (1 - newcomerFactor) * Math.max(0, scale);
+        return 2 * scale - 1;
     }
 
-    /** The speed grows by half the scale: x1.5 at scale 1, x2 at scale 2. A whole number, at least 1 */
-    public static int scaledSpeed(int baseSpeed, double scale) {
-        return (int) Math.max(1, Math.round(baseSpeed * (1 + scale / 2)));
+    public static long scaledInitialDebt(long baseDebt, double factor) {
+        return Math.round(baseDebt * factor);
+    }
+
+    /** The speed follows the square root of the factor, so it moves less than the debt. A whole number, at least 1 */
+    public static int scaledSpeed(int baseSpeed, double factor) {
+        return (int) Math.max(1, Math.round(baseSpeed * Math.sqrt(Math.max(0, factor))));
     }
 
     public static boolean isPermanent(long debt, long limit) {

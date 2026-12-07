@@ -48,14 +48,17 @@ class BankruptcyMathTest {
     }
 
     @Test
-    void initialDebtAndSpeedFollowTheScale() {
-        assertEquals(3600, BankruptcyMath.scaledInitialDebt(3600, 0));
-        assertEquals(7200, BankruptcyMath.scaledInitialDebt(3600, 1));
-        assertEquals(10800, BankruptcyMath.scaledInitialDebt(3600, 2));
-        assertEquals(4, BankruptcyMath.scaledSpeed(4, 0));
-        assertEquals(6, BankruptcyMath.scaledSpeed(4, 1));
-        assertEquals(8, BankruptcyMath.scaledSpeed(4, 2));
-        assertEquals(1, BankruptcyMath.scaledSpeed(0, 2));
+    void newPlayersGetLessThanTheBaseVeteransMore() {
+        assertEquals(0.5, BankruptcyMath.factor(0, 0.5), 1e-9);   // new player
+        assertEquals(1, BankruptcyMath.factor(1, 0.5), 1e-9);     // reference hours: the base values
+        assertEquals(3, BankruptcyMath.factor(2, 0.5), 1e-9);     // capped scale
+        assertEquals(1800, BankruptcyMath.scaledInitialDebt(3600, 0.5));
+        assertEquals(3600, BankruptcyMath.scaledInitialDebt(3600, 1));
+        assertEquals(10800, BankruptcyMath.scaledInitialDebt(3600, 3));
+        assertEquals(3, BankruptcyMath.scaledSpeed(4, 0.5));
+        assertEquals(4, BankruptcyMath.scaledSpeed(4, 1));
+        assertEquals(7, BankruptcyMath.scaledSpeed(4, 3));
+        assertEquals(1, BankruptcyMath.scaledSpeed(1, 0.1));
     }
 
     @Test
