@@ -59,10 +59,6 @@ public class TimerOverlay implements LayeredDraw.Layer {
         drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, Color.WHITE.getRGB());
         // "Ad in 2 s", right above the time
         com.github.timepsilon.client.gui.ad.AdCountdown.render(guiGraphics, font, width - EDGE_MARGIN, timeRowY + 4);
-        // The debt maluses carried, above the time (and above the ad countdown when there is one)
-        boolean countdown = com.github.timepsilon.client.gui.ad.AdCountdown.isRunning();
-        MalusOverlay.render(guiGraphics, font, width - EDGE_MARGIN, countdown ? timeRowY - 12 : timeRowY + 2);
-
 
         if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, timeRowY, panelWidth, font, minecraft);
     }

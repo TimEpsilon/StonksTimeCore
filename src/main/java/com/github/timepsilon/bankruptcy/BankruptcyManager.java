@@ -143,6 +143,7 @@ public final class BankruptcyManager {
         showAdIfDue(player);
         // The low time hearts and the armor change all the time: the health malus follows them
         refreshHealthMalus(player);
+        syncEffects(player);
         BankruptcyState state = BankruptcyState.get(player.server);
         UUID uuid = player.getUUID();
         int ttm = timeToMoney();
@@ -229,9 +230,24 @@ public final class BankruptcyManager {
             else if (malus == PermanentMalus.FRAIL) applyHealthMalus(attribute, malus.modifier(stacks));
             else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
         }
-        // The player sees their maluses on screen
-        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
-                new com.github.timepsilon.packets.server.MalusSyncPacket(new java.util.HashMap<>(state.getMaluses(player.getUUID()))));
+        syncEffects(player);
+    }
+
+    /** Each malus shows as a potion effect, its level the number of times it was drawn. Put back if anything took it away */
+    private static void syncEffects(ServerPlayer player) {
+        java.util.Map<String, Integer> maluses = BankruptcyState.get(player.server).getMaluses(player.getUUID());
+        for (PermanentMalus malus : PermanentMalus.values()) {
+            var effect = com.github.timepsilon.mobeffect.ModMobEffects.MALUSES.get(malus);
+            int stacks = Math.min(maluses.getOrDefault(malus.name(), 0), malus.maxStacks());
+            var current = player.getEffect(effect);
+            if (stacks <= 0) {
+                if (current != null) player.removeEffect(effect);
+            } else if (current == null || current.getAmplifier() != stacks - 1 || !current.isInfiniteDuration()) {
+                if (current != null) player.removeEffect(effect);
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect,
+                        net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION, stacks - 1, true, false, true));
+            }
+        }
     }
 
     private static void refreshHealthMalus(ServerPlayer player) {
