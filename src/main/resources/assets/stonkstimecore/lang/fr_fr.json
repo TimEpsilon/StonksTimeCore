@@ -29,7 +29,7 @@
   "sounds.stonkstimecore.slot_machine.spinning" : "Machine à Sous Allumée",
   "sounds.stonkstimecore.teru_teru_bozu.use" : "Le ciel s'éclaircit",
 
-  "error.stonkstimecore.banking_while_out" : "Banque non disponible aux joueurs en banqueroute.",
+  "error.stonkstimecore.banking_while_out" : "Banque fermée pendant la banqueroute : vends des objets au chronoscope pour rembourser ta dette.",
 
   "commands.stonkstimecore.generate_equivalency" : "Liste d'Items et dictionnaire de Recipe ont été sauvegardé dans le dossier world",
   "commands.stonkstimecore.update_out" : "L'état de banqueroute  de %s a été mis à %s",

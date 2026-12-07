@@ -160,6 +160,29 @@ public class PlayerOutHandler {
         Minecraft.getInstance().gameRenderer.shutdownEffect();
     }
 
+    /**
+     * A bankrupt player cannot use the bank terminal: no depositing money to wipe the debt.
+     * Selling items at the chronoscope stays open, it is the way to pay the debt back.
+     */
+    @SubscribeEvent
+    public static void onBankInteraction(PlayerInteractEvent.RightClickBlock event) {
+        Level level = event.getLevel();
+        Player player = event.getEntity();
+        boolean isOut = player.isLocalPlayer()
+                ? ClientOutState.IS_OUT
+                : PlayerOutData.getPlayerOutData(level.getServer()).isOut(player.getUUID());
+        if (!isOut) return;
+
+        Block block = level.getBlockState(event.getPos()).getBlock();
+        if (!block.equals(NumismaticsBlocks.BANK_TERMINAL.get())) return;
+        event.setCancellationResult(InteractionResult.FAIL);
+        event.setCanceled(true);
+        if (player.isLocalPlayer()) {
+            player.sendSystemMessage(Component.translatable("error.stonkstimecore.banking_while_out").withStyle(ChatFormatting.RED));
+            player.playNotifySound(SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1, 2);
+        }
+    }
+
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;

@@ -184,7 +184,10 @@ public class TimerHandler {
         }
         if (matched == null) return;
 
-        // Coins go to the bank account: for a bankrupt player, they pay the debt back
+        // A bankrupt player keeps the coins as items: only selling at the chronoscope pays the debt back
+        if (PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID())) return;
+
+        // Coins go to the bank account
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
         int amount = itemStack.getCount();
         int total = matched.value * amount;

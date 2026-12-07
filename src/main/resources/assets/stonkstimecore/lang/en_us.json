@@ -29,7 +29,7 @@
   "sounds.stonkstimecore.slot_machine.spinning" : "Slot Machine Spinning",
   "sounds.stonkstimecore.teru_teru_bozu.use" : "Sky clears up",
 
-  "error.stonkstimecore.banking_while_out" : "Bank is unavailable to bankrupt players",
+  "error.stonkstimecore.banking_while_out" : "The bank is closed while you are bankrupt: sell items at the chronoscope to pay your debt back.",
 
   "commands.stonkstimecore.generate_equivalency" : "Item list and Recipe dict have been saved in your world folder",
   "commands.stonkstimecore.update_out" : "%s's bankrupt status has been set to %s",
