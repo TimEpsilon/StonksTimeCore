@@ -24,9 +24,8 @@ public class BankruptcyState extends SavedData {
     /** Number of maluses already given, whatever they were: a level is never given twice */
     private final Map<UUID, Integer> malusLevels = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> maluses = new HashMap<>();
-    /** The initial debt and speed of a bankruptcy, set when it starts from the time the player had played */
+    /** The initial debt of a bankruptcy, set when it starts from the time the player had played */
     private final Map<UUID, Integer> initialDebts = new HashMap<>();
-    private final Map<UUID, Integer> speeds = new HashMap<>();
 
     public static BankruptcyState get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -52,8 +51,6 @@ public class BankruptcyState extends SavedData {
         }
         CompoundTag initialTag = tag.getCompound("initial");
         for (String key : initialTag.getAllKeys()) state.initialDebts.put(UUID.fromString(key), initialTag.getInt(key));
-        CompoundTag speedTag = tag.getCompound("speed");
-        for (String key : speedTag.getAllKeys()) state.speeds.put(UUID.fromString(key), speedTag.getInt(key));
         return state;
     }
 
@@ -78,9 +75,6 @@ public class BankruptcyState extends SavedData {
         CompoundTag initialTag = new CompoundTag();
         initialDebts.forEach((uuid, debt) -> initialTag.putInt(uuid.toString(), debt));
         tag.put("initial", initialTag);
-        CompoundTag speedTag = new CompoundTag();
-        speeds.forEach((uuid, speed) -> speedTag.putInt(uuid.toString(), speed));
-        tag.put("speed", speedTag);
         return tag;
     }
 
@@ -128,19 +122,13 @@ public class BankruptcyState extends SavedData {
         return initialDebts.getOrDefault(uuid, fallback);
     }
 
-    public int getSpeed(UUID uuid, int fallback) {
-        return speeds.getOrDefault(uuid, fallback);
-    }
-
-    public void setTerms(UUID uuid, int initialDebt, int speed) {
+    public void setInitialDebt(UUID uuid, int initialDebt) {
         initialDebts.put(uuid, initialDebt);
-        speeds.put(uuid, speed);
         setDirty();
     }
 
     public void clearTerms(UUID uuid) {
         initialDebts.remove(uuid);
-        speeds.remove(uuid);
         setDirty();
     }
 

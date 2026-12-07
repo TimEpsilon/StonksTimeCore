@@ -86,7 +86,7 @@ public final class BankruptcyManager {
         if (bankrupt) {
             ServerPlayer player = server.getPlayerList().getPlayer(uuid);
             Terms terms = player != null ? terms(player) : new Terms(baseInitialDebt(), STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt());
-            state.setTerms(uuid, terms.initialDebt(), terms.speed());
+            state.setInitialDebt(uuid, terms.initialDebt());
             state.setDebt(uuid, terms.initialDebt());
         } else {
             state.setDebt(uuid, 0);
@@ -114,9 +114,9 @@ public final class BankruptcyManager {
     /** The balance just reached 0: the player goes bankrupt and starts with a debt */
     public static void enter(ServerPlayer player) {
         BankruptcyState state = BankruptcyState.get(player.server);
-        // The more they have played, the deeper they fall: decided now, it stays the same for this whole bankruptcy
+        // The more they have played, the deeper they fall. The initial debt is decided now, the speed follows the config live
         Terms terms = terms(player);
-        state.setTerms(player.getUUID(), terms.initialDebt(), terms.speed());
+        state.setInitialDebt(player.getUUID(), terms.initialDebt());
         state.setDebt(player.getUUID(), terms.initialDebt());
         PlayerOutHandler.setOut(player, true);
         player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.entered",
@@ -166,7 +166,8 @@ public final class BankruptcyManager {
         }
 
         long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * ttm;
-        long grown = BankruptcyMath.growth(debt, ttm, state.getSpeed(uuid, STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt()));
+        // Read from the config every second, so an admin can tune the multiplier live
+        long grown = BankruptcyMath.growth(debt, ttm, terms(player).speed());
         boolean permanent = BankruptcyMath.isPermanent(grown, limit);
         if (permanent) grown = limit;
         grown = Math.min(grown, Integer.MAX_VALUE);
