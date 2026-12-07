@@ -70,7 +70,7 @@ public class TimerHandler {
 
         if (timer.isOut(uuid)) {
             setLowHp(player);
-            MalusManager.drawRandomMalus(player);
+            // No more random effects and events from MalusManager: the debt maluses of BankruptcyManager replace them
             // The time runs backwards, faster: the debt grows and what the player earns pays it back
             BankruptcyManager.tick(player, account);
             return;
