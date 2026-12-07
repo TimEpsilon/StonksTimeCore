@@ -178,7 +178,9 @@ public final class BankruptcyManager {
             applyMaluses(player);
             player.server.getPlayerList().broadcastSystemMessage(
                     Component.translatable("bankruptcy.stonkstimecore.malus", player.getDisplayName(),
-                            Component.translatable(drawn.translationKey()), stacks).withStyle(ChatFormatting.RED), false);
+                            // The malus stands out from the red sentence
+                            Component.translatable(drawn.translationKey()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                            Component.literal(String.valueOf(stacks)).withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.RED), false);
         }
     }
 
