@@ -31,6 +31,8 @@ public final class BankruptcyManager {
     private static final int FIRST_AD_DELAY = 20;
     /** Seconds of "Ad in X s" above the timer before an ad shows up */
     public static final int AD_COUNTDOWN = 10;
+    /** Seconds given back to a player left out by the old system, before they go bankrupt the new way */
+    private static final int MIGRATION_SECONDS = 5;
     /** The health malus never takes the max health under one heart */
     private static final double MIN_MAX_HEALTH = 2;
     /** Seconds each player has spent bankrupt since this server started, for the ads */
@@ -219,7 +221,26 @@ public final class BankruptcyManager {
 
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) applyMaluses(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        migrateOldOut(player);
+        applyMaluses(player);
+    }
+
+    /**
+     * A player left "out" by the old system has no debt. They get a few seconds back, so they reach 0s again
+     * and go bankrupt the new way: with a debt, the time running backwards and the inventory pawned.
+     */
+    private static void migrateOldOut(ServerPlayer player) {
+        UUID uuid = player.getUUID();
+        if (!com.github.timepsilon.time.PlayerOutData.getPlayerOutData(player.server).isOut(uuid)) return;
+        BankruptcyState state = BankruptcyState.get(player.server);
+        if (state.getDebt(uuid) > 0 || state.isPermanent(uuid)) return; // already in the new system
+
+        BankAccount account = dev.ithundxr.createnumismatics.Numismatics.BANK.getOrCreateAccount(uuid, BankAccount.Type.PLAYER);
+        account.setBalance(MIGRATION_SECONDS * timeToMoney());
+        PlayerOutHandler.setOut(player, false);
+        Core.LOGGER.info("{} was out in the old bankruptcy system, {}s given back to enter the new one", player.getName().getString(), MIGRATION_SECONDS);
+        player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.migrated", MIGRATION_SECONDS).withStyle(ChatFormatting.GOLD));
     }
 
     @SubscribeEvent

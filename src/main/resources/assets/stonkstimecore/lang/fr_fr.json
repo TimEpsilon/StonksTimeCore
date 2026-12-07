@@ -139,6 +139,7 @@
   "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack.",
   "bankruptcy.stonkstimecore.entered" : "Vous êtes en banqueroute ! Une dette de %s s'ajoute à votre compte. Le temps s'écoule maintenant à l'envers, 4 fois plus vite. Gagnez de l'argent pour la rembourser.",
   "bankruptcy.stonkstimecore.exited" : "Votre dette est remboursée. Vous êtes de nouveau dans le vert et vos malus sont levés. Clic droit sur votre vault pour récupérer vos objets.",
+  "bankruptcy.stonkstimecore.migrated" : "La banqueroute a changé ! Tu récupères %s secondes avant de tomber dans la nouvelle banqueroute : avec une dette à rembourser.",
   "bankruptcy.stonkstimecore.permanent" : "%s est en banqueroute définitive. Il n'y a pas de retour en arrière.",
   "bankruptcy.stonkstimecore.malus" : "%s s'enfonce dans la dette et subit un malus jusqu'au remboursement de sa dette : %s (niveau %s)",
   "bankruptcy.stonkstimecore.malus.sluggish" : "Lenteur (marche plus lente)",

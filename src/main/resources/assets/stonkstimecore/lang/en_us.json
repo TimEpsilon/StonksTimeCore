@@ -194,6 +194,7 @@
   "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack.",
   "bankruptcy.stonkstimecore.entered" : "You are bankrupt! A debt of %s is added to your account. The time now runs backwards, 4 times faster. Earn money to pay it back.",
   "bankruptcy.stonkstimecore.exited" : "Your debt is paid back. You are back in the black and your maluses are lifted. Right click your vault to get your items back.",
+  "bankruptcy.stonkstimecore.migrated" : "The bankruptcy has changed! You get %s seconds back before going bankrupt the new way: with a debt to pay back.",
   "bankruptcy.stonkstimecore.permanent" : "%s is bankrupt for good. There is no coming back.",
   "bankruptcy.stonkstimecore.malus" : "%s sinks deeper into debt and suffers a malus until the debt is paid back: %s (level %s)",
   "bankruptcy.stonkstimecore.malus.sluggish" : "Sluggish (slower walking)",
