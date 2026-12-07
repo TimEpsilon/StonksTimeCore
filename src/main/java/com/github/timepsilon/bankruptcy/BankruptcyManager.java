@@ -85,6 +85,7 @@ public final class BankruptcyManager {
             // Brought back by an admin: the maluses are rolled back too, like a normal exit
             clearMaluses(server, uuid);
             SECONDS_BANKRUPT.remove(uuid);
+            Detonation.reset(uuid);
         }
     }
 
@@ -92,6 +93,7 @@ public final class BankruptcyManager {
     public static void showAd(ServerPlayer player, int countdown) {
         net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
                 new com.github.timepsilon.packets.server.BankruptcyAdPacket(player.getRandom().nextInt(1000), countdown));
+        Detonation.adShown(player, countdown);
     }
 
     /** Admin: removes the permanent maluses of the player */
@@ -124,6 +126,7 @@ public final class BankruptcyManager {
         state.clearMaluses(player.getUUID());
         applyMaluses(player);
         SECONDS_BANKRUPT.remove(player.getUUID());
+        Detonation.reset(player.getUUID());
         PlayerOutHandler.setOut(player, false);
         player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.exited").withStyle(ChatFormatting.GREEN));
     }
@@ -131,6 +134,7 @@ public final class BankruptcyManager {
     /** Runs every second for a bankrupt player */
     public static void tick(ServerPlayer player, BankAccount account) {
         showAdIfDue(player);
+        Detonation.tick(player);
         syncEffects(player);
         BankruptcyState state = BankruptcyState.get(player.server);
         UUID uuid = player.getUUID();
@@ -232,6 +236,11 @@ public final class BankruptcyManager {
         if (!player.isFallFlying()) return;
         AttributeInstance grounded = player.getAttribute(com.github.timepsilon.attributes.ModAttributes.GROUNDED);
         if (grounded != null && grounded.getValue() > 0) player.stopFallFlying();
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLeave(PlayerEvent.PlayerLoggedOutEvent event) {
+        Detonation.reset(event.getEntity().getUUID());
     }
 
     @SubscribeEvent

@@ -106,6 +106,7 @@ public class ModMobEffects {
                 java.util.Map.entry("TIRED_LEGS", "#4f6e8a"),
                 java.util.Map.entry("BRITTLE_BONES", "#d8d2b8"),
                 java.util.Map.entry("LEAKY_POCKETS", "#c9a227"),
+                java.util.Map.entry("DETONATION", "#e04a1a"),
                 java.util.Map.entry("GROUNDED", "#6b4f2a"),
                 java.util.Map.entry("NO_REGEN", "#a33a5a")
         );

@@ -57,6 +57,7 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue BANKRUPTCY_SPEED;
     public final ModConfigSpec.IntValue BANKRUPTCY_MALUS_STEP;
     public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
+    public final ModConfigSpec.IntValue BANKRUPTCY_DETONATION_DELAY;
     public final ModConfigSpec.IntValue BANKRUPTCY_SCALE_HOURS;
     public final ModConfigSpec.DoubleValue BANKRUPTCY_SCALE_MAX;
     public final ModConfigSpec.DoubleValue BANKRUPTCY_NEWCOMER_FACTOR;
@@ -272,6 +273,10 @@ public class STCConfigServer {
                 .comment("A fake advertisement pops up on the screen of bankrupt players every this many seconds. 0 disables them.")
                 .translation("config.stonkstimecore.bankruptcy.adInterval")
                 .defineInRange("bankruptcyAdInterval", 3 * 60, 0, Integer.MAX_VALUE);
+        BANKRUPTCY_DETONATION_DELAY = builder
+                .comment("Detonation malus: seconds a player may stand still at level 1 before exploding. Divided by the level (at least 5 s).")
+                .translation("config.stonkstimecore.bankruptcy.detonationDelay")
+                .defineInRange("bankruptcyDetonationDelay", 60, 5, 3600);
         BANKRUPTCY_SCALE_HOURS = builder
                 .comment("The more a player has played, the harder their bankruptcy: scale = log2(1 + hours played / this), up to bankruptcyScaleMax.",
                         "Factor = bankruptcyNewcomerFactor at 0h, rising to 1 (the base values) at this many hours played, then 2 x scale - 1.",

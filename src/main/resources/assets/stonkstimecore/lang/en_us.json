@@ -347,5 +347,10 @@
   "effect.stonkstimecore.malus_brittle_bones" : "Brittle bones (debt)",
   "effect.stonkstimecore.malus_leaky_pockets" : "Leaky pockets (debt)",
   "effect.stonkstimecore.malus_grounded" : "Grounded (debt)",
-  "effect.stonkstimecore.malus_no_regen" : "Starving body (debt)"
+  "effect.stonkstimecore.malus_no_regen" : "Starving body (debt)",
+  "bankruptcy.stonkstimecore.malus.detonation" : "Detonation (explodes when standing still)",
+  "effect.stonkstimecore.malus_detonation" : "Detonation (debt)",
+  "bankruptcy.stonkstimecore.detonation.warning" : "Move or you explode! %s s",
+  "attribute.stonkstimecore.detonation" : "Detonation",
+  "config.stonkstimecore.bankruptcy.detonationDelay" : "Detonation delay (level 1)"
 }

@@ -55,4 +55,9 @@ public final class BankruptcyMath {
     public static int scaledSpeed(int baseSpeed, double factor) {
         return (int) Math.max(1, Math.round(baseSpeed * Math.sqrt(Math.max(0, factor))));
     }
+
+    /** Seconds a player may stand still before the detonation malus goes off: the base delay divided by the level, at least 5 s */
+    public static int detonationFuse(int baseSeconds, int level) {
+        return Math.max(5, baseSeconds / Math.max(1, level));
+    }
 }

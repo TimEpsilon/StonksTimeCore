@@ -52,4 +52,12 @@ class BankruptcyMathTest {
         assertEquals(7, BankruptcyMath.scaledSpeed(4, 3));
         assertEquals(1, BankruptcyMath.scaledSpeed(1, 0.1));
     }
+
+    @Test
+    void detonationFuseShortensWithTheLevel() {
+        assertEquals(60, BankruptcyMath.detonationFuse(60, 1));
+        assertEquals(30, BankruptcyMath.detonationFuse(60, 2));
+        assertEquals(12, BankruptcyMath.detonationFuse(60, 5));
+        assertEquals(5, BankruptcyMath.detonationFuse(20, 10)); // never under 5 s
+    }
 }

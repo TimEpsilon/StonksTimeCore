@@ -292,5 +292,10 @@
   "effect.stonkstimecore.malus_brittle_bones" : "Os fragiles (dette)",
   "effect.stonkstimecore.malus_leaky_pockets" : "Poches trouées (dette)",
   "effect.stonkstimecore.malus_grounded" : "Plaquage au sol (dette)",
-  "effect.stonkstimecore.malus_no_regen" : "Corps affamé (dette)"
+  "effect.stonkstimecore.malus_no_regen" : "Corps affamé (dette)",
+  "bankruptcy.stonkstimecore.malus.detonation" : "Détonation (explose si immobile)",
+  "effect.stonkstimecore.malus_detonation" : "Détonation (dette)",
+  "bankruptcy.stonkstimecore.detonation.warning" : "Bouge ou tu exploses ! %s s",
+  "attribute.stonkstimecore.detonation" : "Détonation",
+  "config.stonkstimecore.bankruptcy.detonationDelay" : "Délai de détonation (niveau 1)"
 }

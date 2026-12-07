@@ -26,6 +26,8 @@ public enum PermanentMalus {
     TIRED_LEGS(() -> Attributes.JUMP_STRENGTH, -0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 25),
     BRITTLE_BONES(() -> Attributes.FALL_DAMAGE_MULTIPLIER, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 30),
     LEAKY_POCKETS(() -> ModAttributes.SCT_FACTOR, -0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, 40),
+    /** Standing still too long makes the player explode, sooner at each level */
+    DETONATION(() -> ModAttributes.DETONATION, 1, AttributeModifier.Operation.ADD_VALUE, 5),
     /** Pinned to the ground: no more flying with an elytra. A single level is enough. Drawn among the first */
     GROUNDED(() -> ModAttributes.GROUNDED, 1, AttributeModifier.Operation.ADD_VALUE, 1),
     /** Food no longer heals. A single level. Drawn among the first */

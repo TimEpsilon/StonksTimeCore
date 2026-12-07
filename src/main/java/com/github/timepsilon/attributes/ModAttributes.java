@@ -38,6 +38,14 @@ public class ModAttributes {
             1
     ).setSyncable(true));
 
+    /** 0 normally. The level of the detonation bankruptcy malus: standing still too long makes the player explode */
+    public static final Holder<Attribute> DETONATION = ATTRIBUTES.register("detonation", () -> new RangedAttribute(
+            "attribute.stonkstimecore.detonation",
+            0,
+            0,
+            10
+    ));
+
     public static final Holder<Attribute> TIME_POWER = ATTRIBUTES.register("time_spell_power", () -> new MagicPercentAttribute(
             "attribute.stonkstimecore.time_spell_power",
             1.0D,
