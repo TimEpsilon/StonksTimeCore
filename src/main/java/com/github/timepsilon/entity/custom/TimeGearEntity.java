@@ -1,5 +1,6 @@
 package com.github.timepsilon.entity.custom;
 
+import com.github.timepsilon.bankruptcy.BankruptcyManager;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.items.ModItems;
 import com.github.timepsilon.time.PlayerOutData;
@@ -96,7 +97,11 @@ public class TimeGearEntity extends Entity implements GeoEntity {
         if (this.getOwnerName() == null && this.tickCount % 20 == 0) refreshOwnerName();
 
         if (this.bank != null) {
-            int seconds = this.bank.getBalance() / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
+            int balance = this.bank.getBalance();
+            if (this.getServer() != null && this.getPlayerUUID() != null) { // negative while in debt
+                balance = BankruptcyManager.netMoney(this.getServer(), this.getPlayerUUID(), balance);
+            }
+            int seconds = balance / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
             String time = TimeUtils.secondsToTime(seconds);
             this.setCustomName(Component.literal(time).withStyle(ChatFormatting.GOLD));
 

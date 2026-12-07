@@ -53,6 +53,11 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue GRAFANA_SNAPSHOT_INTERVAL_SECONDS;
     public final ModConfigSpec.IntValue MONEY_GRAPH_WINDOW_MINUTES;
 
+    public final ModConfigSpec.IntValue BANKRUPTCY_INITIAL_DEBT;
+    public final ModConfigSpec.IntValue BANKRUPTCY_SPEED;
+    public final ModConfigSpec.IntValue BANKRUPTCY_LIMIT;
+    public final ModConfigSpec.IntValue BANKRUPTCY_MALUS_STEP;
+
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
         CONFIG = pair.getLeft();
@@ -245,6 +250,25 @@ public class STCConfigServer {
                 .translation("config.stonkstimecore.database.moneyGraphWindowMinutes")
                 .defineInRange("moneyGraphWindowMinutes", 240, 5, 24 * 60);
 
+        builder.pop();
+
+        builder.push("Bankruptcy");
+        BANKRUPTCY_INITIAL_DEBT = builder
+                .comment("Debt (in seconds) a player starts with when they reach 0s and go bankrupt.")
+                .translation("config.stonkstimecore.bankruptcy.initialDebt")
+                .defineInRange("bankruptcyInitialDebt", 60 * 60, 0, Integer.MAX_VALUE);
+        BANKRUPTCY_SPEED = builder
+                .comment("While bankrupt, the time runs this many times faster: 1 minute of play consumes this many minutes of debt.")
+                .translation("config.stonkstimecore.bankruptcy.speed")
+                .defineInRange("bankruptcySpeed", 4, 1, 100);
+        BANKRUPTCY_LIMIT = builder
+                .comment("Debt (in seconds) after which the bankruptcy is final. Only an admin command can bring the player back.")
+                .translation("config.stonkstimecore.bankruptcy.limit")
+                .defineInRange("bankruptcyLimit", 10 * 60 * 60, 1, Integer.MAX_VALUE);
+        BANKRUPTCY_MALUS_STEP = builder
+                .comment("A permanent malus is given each time the debt grows by this amount (in seconds), after the initial debt.")
+                .translation("config.stonkstimecore.bankruptcy.malusStep")
+                .defineInRange("bankruptcyMalusStep", 5 * 60, 1, Integer.MAX_VALUE);
         builder.pop();
     }
 

@@ -1,5 +1,6 @@
 package com.github.timepsilon.time;
 
+import com.github.timepsilon.bankruptcy.BankruptcyManager;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.commands.timer.TimerLogic;
 import com.github.timepsilon.config.STCConfigServer;
@@ -68,14 +69,21 @@ public class TimerHandler {
         BankAccount account = Numismatics.BANK.getOrCreateAccount(uuid, BankAccount.Type.PLAYER);
 
         if (timer.isOut(uuid)) {
-            sendOverlayPacket(player, 0, 0, true);
             setLowHp(player);
             MalusManager.drawRandomMalus(player);
-            return; // Time stops for out people
+            // The time runs backwards, faster: the debt grows and what the player earns pays it back
+            BankruptcyManager.tick(player, account);
+            return;
         }
 
         // Decrease account by 1s
         account.deduct(STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt(), true);
+
+        // 0s reached: bankrupt, no need to die
+        if (account.getBalance() <= 0) {
+            BankruptcyManager.enter(player);
+            return;
+        }
 
         // Convert money to seconds
         int seconds = account.getBalance() / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
@@ -138,9 +146,9 @@ public class TimerHandler {
 
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
 
-        // If time is now 0 -> set as out, preventing timer to update
-        if (account.getBalance() <= 0) {
-            PlayerOutHandler.setOut(player, true);
+        // Dying with no time left is going bankrupt too
+        if (account.getBalance() <= 0 && !PlayerOutData.getPlayerOutData(player.getServer()).isOut(player.getUUID())) {
+            BankruptcyManager.enter(player);
         }
 
         // Nothing happens if player is out (no money to lose)
@@ -177,7 +185,8 @@ public class TimerHandler {
         if (matched == null) return;
 
         // A bankrupt player has no running account: coins can't be picked up
-        if (PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID())) {
+        // Coins pay the debt back, except in the final bankruptcy
+        if (BankruptcyManager.isPermanent(player.server, player.getUUID())) {
             event.setCanPickup(TriState.FALSE);
             return;
         }

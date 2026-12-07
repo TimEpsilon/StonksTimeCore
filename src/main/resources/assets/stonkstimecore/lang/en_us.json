@@ -184,5 +184,26 @@
   "gui.stonkstimecore.money_graph.now" : "now",
 
   "book.stonkstimecore.guide.name" : "StonksLand Guide",
-  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack."
+  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack.",
+  "bankruptcy.stonkstimecore.entered" : "You are bankrupt! A debt of %s is added to your account. The time now runs backwards, 4 times faster. Earn money to pay it back.",
+  "bankruptcy.stonkstimecore.exited" : "Your debt is paid back. You are back in the black.",
+  "bankruptcy.stonkstimecore.permanent" : "%s is bankrupt for good. There is no coming back.",
+  "bankruptcy.stonkstimecore.malus" : "%s sinks deeper into debt and suffers a permanent malus: %s (level %s)",
+  "bankruptcy.stonkstimecore.malus.sluggish" : "Sluggish (slower walking)",
+  "bankruptcy.stonkstimecore.malus.frail" : "Frail (less health)",
+  "bankruptcy.stonkstimecore.malus.feeble" : "Feeble (less damage)",
+  "bankruptcy.stonkstimecore.malus.soft_skin" : "Soft skin (less armor)",
+  "bankruptcy.stonkstimecore.malus.slow_hands" : "Slow hands (slower attacks)",
+  "bankruptcy.stonkstimecore.malus.short_arms" : "Short arms (less reach)",
+  "bankruptcy.stonkstimecore.malus.blunt_hands" : "Blunt hands (slower mining)",
+  "bankruptcy.stonkstimecore.malus.bad_luck" : "Bad luck (less luck)",
+  "bankruptcy.stonkstimecore.malus.tired_legs" : "Tired legs (lower jumps)",
+  "bankruptcy.stonkstimecore.malus.brittle_bones" : "Brittle bones (more fall damage)",
+  "bankruptcy.stonkstimecore.malus.leaky_pockets" : "Leaky pockets (less money from the SCT)",
+  "commands.stonkstimecore.clear_maluses" : "Removed the permanent maluses of %s",
+  "commands.stonkstimecore.debt" : "%s owes %s (final bankruptcy: %s)",
+  "config.stonkstimecore.bankruptcy.initialDebt" : "Initial debt",
+  "config.stonkstimecore.bankruptcy.speed" : "Bankruptcy speed",
+  "config.stonkstimecore.bankruptcy.limit" : "Final bankruptcy limit",
+  "config.stonkstimecore.bankruptcy.malusStep" : "Malus step"
 }

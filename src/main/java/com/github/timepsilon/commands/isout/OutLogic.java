@@ -1,5 +1,7 @@
 package com.github.timepsilon.commands.isout;
 
+import com.github.timepsilon.bankruptcy.BankruptcyManager;
+import com.github.timepsilon.bankruptcy.BankruptcyState;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.time.PlayerOutHandler;
 import com.mojang.authlib.GameProfile;
@@ -34,6 +36,7 @@ public class OutLogic {
         boolean out = BoolArgumentType.getBool(ctx, "boolean");
 
         for (GameProfile player : players) {
+            BankruptcyManager.setBankrupt(ctx.getSource().getServer(), player.getId(), out);
             ServerPlayer sPlayer = tryGettingPlayer(ctx.getSource().getServer(), player.getId());
             if (sPlayer != null) {
                 // player is online -> add client effects
@@ -48,6 +51,27 @@ public class OutLogic {
         }
 
         return out ? 1 : 0;
+    }
+
+    public static int clearMaluses(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        Collection<GameProfile> players = GameProfileArgument.getGameProfiles(ctx, "player");
+        for (GameProfile player : players) {
+            BankruptcyManager.clearMaluses(ctx.getSource().getServer(), player.getId());
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.clear_maluses", player.getName()), false);
+        }
+        return players.size();
+    }
+
+    public static int getDebt(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        BankruptcyState state = BankruptcyState.get(ctx.getSource().getServer());
+        int total = 0;
+        for (GameProfile player : GameProfileArgument.getGameProfiles(ctx, "player")) {
+            int debt = state.getDebt(player.getId());
+            boolean permanent = state.isPermanent(player.getId());
+            total += debt;
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.debt", player.getName(), debt, String.valueOf(permanent)), false);
+        }
+        return total;
     }
 
     public static ServerPlayer tryGettingPlayer(MinecraftServer server, UUID uuid) {

@@ -1,0 +1,171 @@
+package com.github.timepsilon.bankruptcy;
+
+import com.github.timepsilon.Core;
+import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.time.PlayerOutHandler;
+import com.github.timepsilon.time.TimerHandler;
+import dev.ithundxr.createnumismatics.content.backend.BankAccount;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Negative time: at 0s a player goes bankrupt, starts with a debt, and the time runs backwards faster than usual
+ * until they pay it back. Sinking deeper and deeper gives permanent maluses, then a final bankruptcy.
+ */
+@EventBusSubscriber(modid = Core.MODID)
+public final class BankruptcyManager {
+
+    private BankruptcyManager() {}
+
+    private static int timeToMoney() {
+        return STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt();
+    }
+
+    public static boolean isPermanent(MinecraftServer server, UUID uuid) {
+        return BankruptcyState.get(server).isPermanent(uuid);
+    }
+
+    /** The time of the player, negative when they are in debt */
+    public static int netMoney(MinecraftServer server, UUID uuid, int balance) {
+        return balance - BankruptcyState.get(server).getDebt(uuid);
+    }
+
+    /** Admin: puts the player in debt like a normal bankruptcy, or brings them back for good (final bankruptcy included) */
+    public static void setBankrupt(MinecraftServer server, UUID uuid, boolean bankrupt) {
+        BankruptcyState state = BankruptcyState.get(server);
+        if (bankrupt) {
+            state.setDebt(uuid, (int) Math.min(Integer.MAX_VALUE, (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * timeToMoney()));
+        } else {
+            state.setDebt(uuid, 0);
+            state.setPermanent(uuid, false);
+        }
+    }
+
+    /** Admin: removes the permanent maluses of the player */
+    public static void clearMaluses(MinecraftServer server, UUID uuid) {
+        BankruptcyState.get(server).clearMaluses(uuid);
+        ServerPlayer player = server.getPlayerList().getPlayer(uuid);
+        if (player != null) applyMaluses(player);
+    }
+
+    /** The balance just reached 0: the player goes bankrupt and starts with a debt */
+    public static void enter(ServerPlayer player) {
+        BankruptcyState state = BankruptcyState.get(player.server);
+        long initial = (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * timeToMoney();
+        state.setDebt(player.getUUID(), (int) Math.min(Integer.MAX_VALUE, initial));
+        PlayerOutHandler.setOut(player, true);
+        player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.entered",
+                com.github.timepsilon.utils.TimeUtils.secondsToTime(STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt()))
+                .withStyle(ChatFormatting.DARK_RED));
+    }
+
+    /** The debt is paid back and the bank account is positive again */
+    public static void exit(ServerPlayer player) {
+        BankruptcyState.get(player.server).setDebt(player.getUUID(), 0);
+        PlayerOutHandler.setOut(player, false);
+        player.sendSystemMessage(Component.translatable("bankruptcy.stonkstimecore.exited").withStyle(ChatFormatting.GREEN));
+    }
+
+    /** Runs every second for a bankrupt player */
+    public static void tick(ServerPlayer player, BankAccount account) {
+        BankruptcyState state = BankruptcyState.get(player.server);
+        UUID uuid = player.getUUID();
+        int ttm = timeToMoney();
+        int debt = state.getDebt(uuid);
+
+        if (state.isPermanent(uuid)) { // Final bankruptcy: nothing moves anymore
+            TimerHandler.sendOverlayPacket(player, -debt / ttm, -debt, true);
+            return;
+        }
+
+        // Whatever the player earned pays the debt back first
+        int repayment = BankruptcyMath.repayment(account.getBalance(), debt);
+        if (repayment > 0) {
+            account.deduct(repayment, false);
+            debt -= repayment;
+        }
+        if (debt <= 0 && account.getBalance() > 0) {
+            exit(player);
+            return;
+        }
+
+        long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * ttm;
+        long grown = BankruptcyMath.growth(debt, ttm, STCConfigServer.CONFIG.BANKRUPTCY_SPEED.getAsInt());
+        boolean permanent = BankruptcyMath.isPermanent(grown, limit);
+        if (permanent) grown = limit;
+        grown = Math.min(grown, Integer.MAX_VALUE);
+        state.setDebt(uuid, (int) grown);
+
+        grantMaluses(player, state, grown);
+        if (permanent) makePermanent(player, state);
+        TimerHandler.sendOverlayPacket(player, (int) (-grown / ttm), (int) -grown, true);
+    }
+
+    private static void makePermanent(ServerPlayer player, BankruptcyState state) {
+        state.setPermanent(player.getUUID(), true);
+        PlayerOutHandler.setOut(player, true); // also tells the client
+        player.server.getPlayerList().broadcastSystemMessage(
+                Component.translatable("bankruptcy.stonkstimecore.permanent", player.getDisplayName()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
+    }
+
+    private static void grantMaluses(ServerPlayer player, BankruptcyState state, long debt) {
+        int ttm = timeToMoney();
+        int level = BankruptcyMath.malusLevel(debt,
+                (long) STCConfigServer.CONFIG.BANKRUPTCY_INITIAL_DEBT.getAsInt() * ttm,
+                (long) STCConfigServer.CONFIG.BANKRUPTCY_MALUS_STEP.getAsInt() * ttm);
+
+        UUID uuid = player.getUUID();
+        while (state.getMalusLevel(uuid) < level) {
+            state.setMalusLevel(uuid, state.getMalusLevel(uuid) + 1);
+            List<PermanentMalus> available = new ArrayList<>();
+            for (PermanentMalus malus : PermanentMalus.values()) {
+                if (state.getMaluses(uuid).getOrDefault(malus.name(), 0) < malus.maxStacks()) available.add(malus);
+            }
+            if (available.isEmpty()) return;
+
+            PermanentMalus drawn = available.get(player.getRandom().nextInt(available.size()));
+            int stacks = state.addMalus(uuid, drawn.name());
+            applyMaluses(player);
+            player.server.getPlayerList().broadcastSystemMessage(
+                    Component.translatable("bankruptcy.stonkstimecore.malus", player.getDisplayName(),
+                            Component.translatable(drawn.translationKey()), stacks).withStyle(ChatFormatting.RED), false);
+        }
+    }
+
+    /** Puts the permanent maluses of the player on their attributes */
+    public static void applyMaluses(ServerPlayer player) {
+        BankruptcyState state = BankruptcyState.get(player.server);
+        for (PermanentMalus malus : PermanentMalus.values()) {
+            AttributeInstance attribute = player.getAttribute(malus.attribute());
+            if (attribute == null) continue;
+            int stacks = state.getMaluses(player.getUUID()).getOrDefault(malus.name(), 0);
+            if (stacks <= 0) attribute.removeModifier(malus.modifierId());
+            else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) applyMaluses(player);
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) applyMaluses(player);
+    }
+
+    @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+        if (event.getEntity() instanceof ServerPlayer player) applyMaluses(player);
+    }
+}

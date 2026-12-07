@@ -41,7 +41,7 @@ public class TimerOverlay implements LayeredDraw.Layer {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) return;
         if (minecraft.options.hideGui || minecraft.player.isSpectator()) return; // Hide timer if F1 or spectator
-        if (isOut) return ; // Being out =>  no more render
+        // A bankrupt player still sees their negative time: they have to pay it back
 
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();

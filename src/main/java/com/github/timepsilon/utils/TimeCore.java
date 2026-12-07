@@ -13,10 +13,11 @@ public final class TimeCore {
     private TimeCore() {}
 
     public static String secondsToTime(int seconds) {
-        int h = seconds / 3600;
-        int m = (seconds % 3600) / 60;
-        int s = seconds % 60;
-        return String.format("%d:%02d:%02d", h, m, s);
+        long abs = Math.abs((long) seconds);
+        long h = abs / 3600;
+        long m = (abs % 3600) / 60;
+        long s = abs % 60;
+        return String.format("%s%d:%02d:%02d", seconds < 0 ? "-" : "", h, m, s);
     }
 
     public static String formatMoney(int amount) {

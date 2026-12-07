@@ -1,5 +1,6 @@
 package com.github.timepsilon.time;
 
+import com.github.timepsilon.bankruptcy.BankruptcyManager;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.block.ModBlocks;
 import com.github.timepsilon.config.STCConfigClient;
@@ -96,14 +97,14 @@ public class PlayerOutHandler {
 
         if (out) {
             // outPlayer desaturated visual
-            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(true));
+            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(true, BankruptcyManager.isPermanent(player.server, player.getUUID())));
             // Player chat message
             player.sendSystemMessage(Component.translatable("info.stonkstimecore.self_is_out", player.getName()).withColor(Color.GRAY.getRGB()).withStyle(ChatFormatting.ITALIC));
             // Low HP
             setLowHp(player);
 
         } else {
-            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(false));
+            CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(false, false));
         }
     }
 
@@ -141,7 +142,7 @@ public class PlayerOutHandler {
         PlayerOutData timer = PlayerOutData.getPlayerOutData(level);
 
         // If the player is out, send them the desaturate packet, else, removes it
-        CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(timer.isOut(player.getUUID())));
+        CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(timer.isOut(player.getUUID()), BankruptcyManager.isPermanent(level, player.getUUID())));
 
         // If out, set HP to low
         if (timer.isOut(player.getUUID())) {
@@ -165,8 +166,8 @@ public class PlayerOutHandler {
         Level level = event.getLevel();
         Player player = event.getEntity();
         boolean isOut = player.isLocalPlayer()
-                ? ClientOutState.IS_OUT
-                : PlayerOutData.getPlayerOutData(level.getServer()).isOut(player.getUUID());
+                ? ClientOutState.PERMANENT
+                : BankruptcyManager.isPermanent(level.getServer(), player.getUUID());
 
         if  (!isOut) return;
 
