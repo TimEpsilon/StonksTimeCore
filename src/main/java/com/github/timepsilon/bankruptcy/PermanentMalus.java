@@ -62,6 +62,28 @@ public enum PermanentMalus {
         return maxStacks;
     }
 
+    /** How the malus changes its attribute at this level, to show it: "-12 %", "-2 ❤", "-0.45", or "" for an on/off malus */
+    public String display(int stacks) {
+        if (maxStacks <= 1) return "";
+        double amount = perStack * Math.min(stacks, maxStacks);
+        if (operation != AttributeModifier.Operation.ADD_VALUE) return String.format("%+d %%", Math.round(amount * 100));
+        if (this == FRAIL) return number(amount / 2) + " ❤";
+        return number(amount);
+    }
+
+    private static String number(double value) {
+        String text = value == Math.rint(value) ? String.valueOf((long) value) : String.format(java.util.Locale.ROOT, "%.2f", value).replaceAll("0+$", "");
+        return value > 0 ? "+" + text : text;
+    }
+
+    public String shortKey() {
+        return translationKey() + ".short";
+    }
+
+    public String statKey() {
+        return translationKey() + ".stat";
+    }
+
     public String translationKey() {
         return "bankruptcy.stonkstimecore.malus." + name().toLowerCase();
     }

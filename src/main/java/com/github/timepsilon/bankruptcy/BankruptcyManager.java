@@ -229,6 +229,9 @@ public final class BankruptcyManager {
             else if (malus == PermanentMalus.FRAIL) applyHealthMalus(attribute, malus.modifier(stacks));
             else attribute.addOrReplacePermanentModifier(malus.modifier(stacks));
         }
+        // The player sees their maluses on screen
+        net.createmod.catnip.platform.CatnipServices.NETWORK.sendToClient(player,
+                new com.github.timepsilon.packets.server.MalusSyncPacket(new java.util.HashMap<>(state.getMaluses(player.getUUID()))));
     }
 
     private static void refreshHealthMalus(ServerPlayer player) {
