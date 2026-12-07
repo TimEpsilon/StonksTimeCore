@@ -1,6 +1,22 @@
 package com.github.timepsilon.entity.custom;
 
 import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.debt.BankruptcyData;
+import com.github.timepsilon.debt.BankruptcyManager;
+import com.github.timepsilon.debt.DebtMath;
+import com.github.timepsilon.debt.DebtService;
+import com.github.timepsilon.packets.server.DebtPaidPacket;
+import com.github.timepsilon.time.PlayerOutHandler;
+import net.createmod.catnip.platform.CatnipServices;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
 import com.github.timepsilon.items.ModItems;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.utils.TimeUtils;
@@ -34,6 +50,8 @@ import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -43,16 +61,27 @@ public class TimeGearEntity extends Entity implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private PlayerOutData outData;
     private BankAccount bank;
+    /** Server side: ticks left for the debt ritual. Only counts down while the owner is online */
+    private int debtTicks = -1;
+    private final List<Item> debtItems = new ArrayList<>();
+    private String parsedDebtItemsKey = "";
+    private List<ItemStack> parsedDebtItems = List.of();
 
     // This ensures sync between client and server
     protected static final EntityDataAccessor<Optional<UUID>> DATA_OWNERUUID_ID;
     protected static final EntityDataAccessor<Byte> DATA_STATE;
     protected static final EntityDataAccessor<String> DATA_OWNER_NAME;
+    /** Items still to bring for the debt ritual, as registry ids separated by commas. Empty when there is none */
+    protected static final EntityDataAccessor<String> DATA_DEBT_ITEMS;
+    /** Seconds left for the debt ritual, -1 when there is none */
+    protected static final EntityDataAccessor<Integer> DATA_DEBT_SECONDS;
 
     static {
         DATA_OWNERUUID_ID = SynchedEntityData.defineId(TimeGearEntity.class, EntityDataSerializers.OPTIONAL_UUID);
         DATA_STATE = SynchedEntityData.defineId(TimeGearEntity.class, EntityDataSerializers.BYTE);
         DATA_OWNER_NAME = SynchedEntityData.defineId(TimeGearEntity.class, EntityDataSerializers.STRING);
+        DATA_DEBT_ITEMS = SynchedEntityData.defineId(TimeGearEntity.class, EntityDataSerializers.STRING);
+        DATA_DEBT_SECONDS = SynchedEntityData.defineId(TimeGearEntity.class, EntityDataSerializers.INT);
     }
 
     public TimeGearEntity(EntityType<?> entityType, Level level) {
@@ -70,6 +99,8 @@ public class TimeGearEntity extends Entity implements GeoEntity {
         builder.define(DATA_OWNERUUID_ID, Optional.empty());
         builder.define(DATA_STATE, (byte) State.OFFLINE.ordinal());
         builder.define(DATA_OWNER_NAME, "");
+        builder.define(DATA_DEBT_ITEMS, "");
+        builder.define(DATA_DEBT_SECONDS, -1);
     }
 
     @Override
@@ -79,6 +110,16 @@ public class TimeGearEntity extends Entity implements GeoEntity {
 
         State state = State.values()[compound.getByte("State")];
         this.setState(state);
+
+        if (compound.contains("DebtTicks")) {
+            this.debtTicks = compound.getInt("DebtTicks");
+            this.debtItems.clear();
+            for (Tag tag : compound.getList("DebtItems", Tag.TAG_STRING)) {
+                Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getAsString()));
+                this.debtItems.add(item);
+            }
+            syncDebt();
+        }
     }
 
     @Override
@@ -87,11 +128,20 @@ public class TimeGearEntity extends Entity implements GeoEntity {
             compound.putUUID("Player", this.getPlayerUUID());
         }
         compound.putByte("State", (byte) this.getState().ordinal());
+        if (isDebtRunning()) {
+            compound.putInt("DebtTicks", this.debtTicks);
+            ListTag items = new ListTag();
+            for (Item item : this.debtItems) items.add(StringTag.valueOf(BuiltInRegistries.ITEM.getKey(item).toString()));
+            compound.put("DebtItems", items);
+        }
     }
 
     @Override
     public void tick() {
-        if (!this.level().isClientSide()) setState(computeState());
+        if (!this.level().isClientSide()) {
+            setState(computeState());
+            tickDebt();
+        }
 
         if (this.getOwnerName() == null && this.tickCount % 20 == 0) refreshOwnerName();
 
@@ -100,6 +150,171 @@ public class TimeGearEntity extends Entity implements GeoEntity {
             String time = TimeUtils.secondsToTime(seconds);
             this.setCustomName(Component.literal(time).withStyle(ChatFormatting.GOLD));
 
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Debt ritual
+    // ---------------------------------------------------------------------------------------------
+
+    /** Server side */
+    public boolean isDebtRunning() {
+        return this.debtTicks >= 0;
+    }
+
+    /** Works on both sides: the client reads what the server synced */
+    public int getDebtSeconds() {
+        return this.entityData.get(DATA_DEBT_SECONDS);
+    }
+
+    /** Items still to bring, to be rendered around the gear. Works on both sides */
+    public List<ItemStack> getDebtItems() {
+        String key = this.entityData.get(DATA_DEBT_ITEMS);
+        if (!key.equals(this.parsedDebtItemsKey)) {
+            List<ItemStack> stacks = new ArrayList<>();
+            for (String id : key.split(",")) {
+                ResourceLocation location = ResourceLocation.tryParse(id);
+                if (location != null && BuiltInRegistries.ITEM.containsKey(location)) {
+                    stacks.add(new ItemStack(BuiltInRegistries.ITEM.get(location)));
+                }
+            }
+            this.parsedDebtItems = stacks;
+            this.parsedDebtItemsKey = key;
+        }
+        return this.parsedDebtItems;
+    }
+
+    private void syncDebt() {
+        if (!isDebtRunning()) {
+            this.entityData.set(DATA_DEBT_ITEMS, "");
+            this.entityData.set(DATA_DEBT_SECONDS, -1);
+            return;
+        }
+        StringBuilder ids = new StringBuilder();
+        for (Item item : this.debtItems) {
+            if (!ids.isEmpty()) ids.append(',');
+            ids.append(BuiltInRegistries.ITEM.getKey(item));
+        }
+        this.entityData.set(DATA_DEBT_ITEMS, ids.toString());
+        this.entityData.set(DATA_DEBT_SECONDS, (this.debtTicks + 19) / 20);
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
+        ItemStack held = player.getItemInHand(hand);
+
+        boolean ticket = held.is(ModItems.GOLDEN_TICKET.get());
+        boolean requested = isDebtRunning() && this.debtItems.contains(held.getItem());
+        if (!ticket && !requested) return InteractionResult.PASS;
+
+        if (!player.getUUID().equals(this.getPlayerUUID())) {
+            serverPlayer.displayClientMessage(Component.translatable("debt.stonkstimecore.not_owner").withStyle(ChatFormatting.RED), true);
+            return InteractionResult.FAIL;
+        }
+
+        if (requested) {
+            giveItem(serverPlayer, held);
+        } else {
+            startDebt(serverPlayer, held);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private void startDebt(ServerPlayer player, ItemStack ticket) {
+        if (isDebtRunning()) {
+            player.displayClientMessage(Component.translatable("debt.stonkstimecore.already_running").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (!PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID())) {
+            player.displayClientMessage(Component.translatable("debt.stonkstimecore.not_out").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (!DebtMath.canStartRitual(BankruptcyManager.getCount(player))) {
+            player.displayClientMessage(Component.translatable("debt.stonkstimecore.refused").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+
+        long debt = DebtService.computeDebtSeconds(player.getUUID());
+        List<Item> items = DebtService.pickItems(debt, new java.util.Random(player.getRandom().nextLong()));
+        if (items.isEmpty()) {
+            player.displayClientMessage(Component.translatable("debt.stonkstimecore.no_items").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+
+        if (!player.getAbilities().instabuild) ticket.shrink(1);
+        this.debtItems.clear();
+        this.debtItems.addAll(items);
+        this.debtTicks = STCConfigServer.CONFIG.DEBT_DURATION.getAsInt() * 20;
+        syncDebt();
+
+        player.sendSystemMessage(Component.translatable("debt.stonkstimecore.started",
+                items.size(), TimeUtils.secondsToTime((int) Math.min(Integer.MAX_VALUE, debt)),
+                TimeUtils.secondsToTime(STCConfigServer.CONFIG.DEBT_DURATION.getAsInt())).withStyle(ChatFormatting.RED));
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BELL_RESONATE, this.getSoundSource(), 2.0F, 0.6F);
+            serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY() + 0.5, this.getZ(), 40, 0.8, 0.8, 0.8, 0.03);
+        }
+    }
+
+    private void giveItem(ServerPlayer player, ItemStack held) {
+        this.debtItems.remove(held.getItem());
+        if (!player.getAbilities().instabuild) held.shrink(1);
+
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, this.getSoundSource(), 1.0F, 1.2F);
+            serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(held.getItem())),
+                    this.getX(), this.getY() + 0.5, this.getZ(), 12, 0.4, 0.4, 0.4, 0.05);
+        }
+
+        if (this.debtItems.isEmpty()) {
+            payDebt(player);
+        } else {
+            syncDebt();
+            player.displayClientMessage(Component.translatable("debt.stonkstimecore.item_given", this.debtItems.size()).withStyle(ChatFormatting.GOLD), true);
+        }
+    }
+
+    /** The debt is paid: the gear breaks like a totem, the player is back in the game with one more bankruptcy */
+    private void payDebt(ServerPlayer player) {
+        PlayerOutHandler.setOut(player, false);
+        BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
+        account.setBalance(STCConfigServer.CONFIG.DEBT_FLAT.getAsInt() * STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt());
+
+        BankruptcyManager.setCount(player.server, player.getUUID(), BankruptcyData.get(player.server).getCount(player.getUUID()) + 1);
+
+        player.sendSystemMessage(Component.translatable("debt.stonkstimecore.paid").withStyle(ChatFormatting.GOLD));
+        CatnipServices.NETWORK.sendToClient(player, new DebtPaidPacket());
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TOTEM_USE, this.getSoundSource(), 1.0F, 1.0F);
+            serverLevel.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 0.5, this.getZ(), 60, 0.5, 0.8, 0.5, 0.4);
+            serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(ModItems.TIME_GEAR.get())),
+                    this.getX(), this.getY() + 0.5, this.getZ(), 30, 0.4, 0.4, 0.4, 0.1);
+        }
+        this.discard();
+    }
+
+    private void tickDebt() {
+        if (!isDebtRunning()) return;
+        UUID owner = this.getPlayerUUID();
+        ServerPlayer player = owner == null ? null : this.getServer().getPlayerList().getPlayer(owner);
+        if (player == null) return; // the time is frozen while the owner is offline
+
+        this.debtTicks--;
+        if (this.debtTicks <= 0) {
+            failDebt(player);
+        } else if (this.debtTicks % 20 == 0) {
+            syncDebt();
+        }
+    }
+
+    private void failDebt(ServerPlayer player) {
+        this.debtTicks = -1;
+        this.debtItems.clear();
+        syncDebt();
+        player.sendSystemMessage(Component.translatable("debt.stonkstimecore.failed").withStyle(ChatFormatting.DARK_RED));
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WITHER_SPAWN, this.getSoundSource(), 0.6F, 1.5F);
         }
     }
 

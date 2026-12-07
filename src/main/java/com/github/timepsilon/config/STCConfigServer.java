@@ -53,6 +53,10 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue GRAFANA_SNAPSHOT_INTERVAL_SECONDS;
     public final ModConfigSpec.IntValue MONEY_GRAPH_WINDOW_MINUTES;
 
+    public final ModConfigSpec.IntValue DEBT_FLAT;
+    public final ModConfigSpec.DoubleValue DEBT_INTEREST;
+    public final ModConfigSpec.IntValue DEBT_DURATION;
+
     static {
         Pair<STCConfigServer,ModConfigSpec> pair = new ModConfigSpec.Builder().configure(STCConfigServer::new);
         CONFIG = pair.getLeft();
@@ -245,6 +249,22 @@ public class STCConfigServer {
                 .translation("config.stonkstimecore.database.moneyGraphWindowMinutes")
                 .defineInRange("moneyGraphWindowMinutes", 240, 5, 24 * 60);
 
+        builder.pop();
+
+        builder.push("Debt ritual");
+        DEBT_FLAT = builder
+                .comment("Flat time (in seconds) added to the debt of a bankrupt player, and given back to them once the debt is paid.")
+                .translation("config.stonkstimecore.debt.flat")
+                .defineInRange("debtFlat", 60 * 60, 0, Integer.MAX_VALUE);
+        DEBT_INTEREST = builder
+                .comment("Interest of the debt: (time spent bankrupt + flat time) is multiplied by 1 + this value.",
+                        "At 0.3, 1h of bankruptcy and no flat time becomes 1h18 to pay back.")
+                .translation("config.stonkstimecore.debt.interest")
+                .defineInRange("debtInterest", 0.3, 0, 10);
+        DEBT_DURATION = builder
+                .comment("Time (in seconds) the player has to bring the requested items once the ritual is started.")
+                .translation("config.stonkstimecore.debt.duration")
+                .defineInRange("debtDuration", 15 * 60, 10, Integer.MAX_VALUE);
         builder.pop();
     }
 

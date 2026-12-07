@@ -184,5 +184,19 @@
   "gui.stonkstimecore.money_graph.now" : "now",
 
   "book.stonkstimecore.guide.name" : "StonksLand Guide",
-  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack."
+  "book.stonkstimecore.guide.landing" : "Welcome to $(l)StonksLand$()! Here, $(l)time is money$(): your bank account is your lifetime. This book explains how to earn time, what happens when it runs out, and how StonksTimeCore interacts with the modpack.",
+  "commands.stonkstimecore.bankruptcies" : "%s has gone through %s bankruptcies",
+  "commands.stonkstimecore.update_bankruptcies" : "%s now has %s bankruptcies",
+  "debt.stonkstimecore.not_owner" : "This Time Gear is not yours.",
+  "debt.stonkstimecore.not_out" : "You are not bankrupt.",
+  "debt.stonkstimecore.already_running" : "The ritual is already running.",
+  "debt.stonkstimecore.refused" : "Your SCT transactions are already at -100%: the ritual no longer works for you.",
+  "debt.stonkstimecore.no_items" : "The Time Gear finds no combination of items worth your debt.",
+  "debt.stonkstimecore.started" : "The Time Gear demands a debt: bring the %s items floating around it, worth about %s, in %s. Right click it holding each item.",
+  "debt.stonkstimecore.item_given" : "Item given. %s left to bring.",
+  "debt.stonkstimecore.paid" : "The debt is paid. Time flows again, but your SCT transactions are reduced by 10% for good.",
+  "debt.stonkstimecore.failed" : "Time is up: the debt remains. You are still bankrupt.",
+  "config.stonkstimecore.debt.flat" : "Debt flat time",
+  "config.stonkstimecore.debt.interest" : "Debt interest",
+  "config.stonkstimecore.debt.duration" : "Debt ritual duration"
 }

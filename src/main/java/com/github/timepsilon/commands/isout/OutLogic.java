@@ -1,9 +1,12 @@
 package com.github.timepsilon.commands.isout;
 
+import com.github.timepsilon.debt.BankruptcyData;
+import com.github.timepsilon.debt.BankruptcyManager;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.time.PlayerOutHandler;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -48,6 +51,28 @@ public class OutLogic {
         }
 
         return out ? 1 : 0;
+    }
+
+    public static int getBankruptcies(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        BankruptcyData data = BankruptcyData.get(ctx.getSource().getServer());
+        int total = 0;
+        for (GameProfile player : GameProfileArgument.getGameProfiles(ctx, "player")) {
+            int count = data.getCount(player.getId());
+            total += count;
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.bankruptcies", player.getName(), count), false);
+        }
+        return total;
+    }
+
+    public static int setBankruptcies(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        int count = IntegerArgumentType.getInteger(ctx, "count");
+        Collection<GameProfile> players = GameProfileArgument.getGameProfiles(ctx, "player");
+        for (GameProfile player : players) {
+            // Also applies the SCT penalty if the player is online
+            BankruptcyManager.setCount(ctx.getSource().getServer(), player.getId(), count);
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.stonkstimecore.update_bankruptcies", player.getName(), count), false);
+        }
+        return players.size();
     }
 
     public static ServerPlayer tryGettingPlayer(MinecraftServer server, UUID uuid) {

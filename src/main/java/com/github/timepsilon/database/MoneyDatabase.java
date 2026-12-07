@@ -55,6 +55,13 @@ public class MoneyDatabase {
         return dao.fetchBucketedBalanceHistory(since, bucketSeconds);
     }
 
+    /** @see BankDao#fetchSnapshotsSinceLastPositive(UUID) */
+    public List<Instant> fetchSnapshotsSinceLastPositive(UUID player) {
+        if (!SqlStatsGate.isEnabled()) return List.of();
+        dao.tryFlushPending(); // the latest snapshots may still be waiting to be written
+        return dao.fetchSnapshotsSinceLastPositive(player);
+    }
+
     public void saveBanks() {
         if (!SqlStatsGate.isEnabled() || server == null) return;
 

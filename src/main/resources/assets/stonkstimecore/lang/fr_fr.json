@@ -129,5 +129,19 @@
   "gui.stonkstimecore.money_graph.now" : "maint.",
 
   "book.stonkstimecore.guide.name" : "Guide de StonksLand",
-  "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack."
+  "book.stonkstimecore.guide.landing" : "Bienvenue sur $(l)StonksLand$() ! Ici, $(l)le temps, c’est de l’argent$() : votre compte bancaire est votre temps de vie. Ce livre explique comment gagner du temps, ce qui arrive quand il s’épuise, et comment StonksTimeCore interagit avec le modpack.",
+  "commands.stonkstimecore.bankruptcies" : "%s a connu %s banqueroutes",
+  "commands.stonkstimecore.update_bankruptcies" : "%s a maintenant %s banqueroutes",
+  "debt.stonkstimecore.not_owner" : "Cet Engrenage Temporel n'est pas à vous.",
+  "debt.stonkstimecore.not_out" : "Vous n'êtes pas en banqueroute.",
+  "debt.stonkstimecore.already_running" : "Le rituel est déjà en cours.",
+  "debt.stonkstimecore.refused" : "Vos transactions SCT sont déjà à -100% : le rituel ne fonctionne plus pour vous.",
+  "debt.stonkstimecore.no_items" : "L'Engrenage Temporel ne trouve aucune combinaison d'objets à la hauteur de votre dette.",
+  "debt.stonkstimecore.started" : "L'Engrenage Temporel exige une dette : apportez les %s objets qui flottent autour de lui, d'une valeur d'environ %s, en %s. Faites un clic droit dessus avec chaque objet.",
+  "debt.stonkstimecore.item_given" : "Objet donné. Il en reste %s à apporter.",
+  "debt.stonkstimecore.paid" : "La dette est payée. Le temps s'écoule à nouveau, mais vos transactions SCT sont réduites de 10% pour toujours.",
+  "debt.stonkstimecore.failed" : "Le temps est écoulé : la dette demeure. Vous êtes toujours en banqueroute.",
+  "config.stonkstimecore.debt.flat" : "Temps fixe de la dette",
+  "config.stonkstimecore.debt.interest" : "Intérêts de la dette",
+  "config.stonkstimecore.debt.duration" : "Durée du rituel de dette"
 }

@@ -65,6 +65,15 @@ public class BankDao {
             ORDER BY bucket ASC
             """;
 
+    /** Timestamps are fixed-width ISO text, so the text order is the chronological order */
+    private static final String FETCH_SINCE_LAST_POSITIVE = """
+            SELECT time
+            FROM banks
+            WHERE player = ?
+              AND time >= COALESCE((SELECT MAX(time) FROM banks WHERE player = ? AND money > 0), '')
+            ORDER BY time ASC
+            """;
+
     private final PendingWriteQueue<BankEntry> pending = PendingWritesStore.get().banks();
 
     private @Nullable Connection connection;
@@ -179,6 +188,36 @@ public class BankDao {
             }
         } catch (SQLException | IllegalArgumentException e) {
             Core.LOGGER.error("Failed to fetch bucketed bank balance history", e);
+            if (e instanceof SQLException sql && SqliteHelper.isConnectionError(sql)) {
+                disconnect();
+            }
+            return List.of();
+        }
+    }
+
+    /**
+     * The snapshots of a player since the last one where they still had money, which is the moment they went
+     * bankrupt. Snapshots are only taken while the player is online, so holes between them are offline time.
+     *
+     * @return the times of the snapshots, oldest first, starting with the last one with money if there is one
+     */
+    public List<Instant> fetchSnapshotsSinceLastPositive(UUID player) {
+        ensureConnected();
+        if (connection == null) {
+            return List.of();
+        }
+        try (PreparedStatement statement = connection.prepareStatement(FETCH_SINCE_LAST_POSITIVE)) {
+            statement.setString(1, player.toString());
+            statement.setString(2, player.toString());
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<Instant> times = new ArrayList<>();
+                while (resultSet.next()) {
+                    times.add(Instant.parse(resultSet.getString("time")));
+                }
+                return times;
+            }
+        } catch (SQLException | RuntimeException e) {
+            Core.LOGGER.error("Failed to fetch the snapshots since the last positive balance", e);
             if (e instanceof SQLException sql && SqliteHelper.isConnectionError(sql)) {
                 disconnect();
             }
