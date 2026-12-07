@@ -60,7 +60,9 @@ public final class BankruptcyManager {
     static Terms terms(ServerPlayer player) {
         double scale = BankruptcyMath.scale(hoursPlayed(player),
                 STCConfigServer.CONFIG.BANKRUPTCY_SCALE_HOURS.getAsInt(), STCConfigServer.CONFIG.BANKRUPTCY_SCALE_MAX.get());
-        double factor = BankruptcyMath.factor(scale, STCConfigServer.CONFIG.BANKRUPTCY_NEWCOMER_FACTOR.get());
+        // Scaling disabled: the base values for everyone
+        double factor = STCConfigServer.CONFIG.BANKRUPTCY_SCALE_HOURS.getAsInt() <= 0 ? 1
+                : BankruptcyMath.factor(scale, STCConfigServer.CONFIG.BANKRUPTCY_NEWCOMER_FACTOR.get());
         long initial = BankruptcyMath.scaledInitialDebt(baseInitialDebt(), factor);
         // Never at the final bankruptcy straight away, whatever the config: at least a minute before it
         long limit = (long) STCConfigServer.CONFIG.BANKRUPTCY_LIMIT.getAsInt() * timeToMoney();
