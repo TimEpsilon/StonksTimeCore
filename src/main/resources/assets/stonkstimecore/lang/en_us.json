@@ -42,6 +42,7 @@
   "info.stonkstimecore.time_gear_found" : "A Time Gear has been discovered!",
   "info.stonkstimecore.money_lost" : "You lost %s%s",
   "info.stonkstimecore.malus_effect" : "You just got cursed by the %s effect!",
+  "info.stonkstimecore.out_of_time" : "You're almost bankrupt!!!",
 
   "sre.stonkstimecore.generic.starting" : "%s has gambled for %s!",
   "sre.stonkstimecore.generic.stopping" : "%s is ending...",
@@ -99,9 +100,10 @@
   "config.stonkstimecore.SCTReductionLimitProportion" : "SCTReductionLimitProportion",
   "config.stonkstimecore.SCTReductionCharacteristicAmount" : "SCTReductionCharacteristicAmount",
   "config.stonkstimecore.SCTReductionTime" : "SCTReductionTime",
-  "config.stonkstimecore.RandomiumLogMean" : "RandomiumLogMean",
-  "config.stonkstimecore.RandomiumLogStd" : "RandomiumLogStd",
+  "config.stonkstimecore.randomiumLogMean" : "randomiumLogMean",
+  "config.stonkstimecore.randomiumLogStd" : "randomiumLogStd",
   "config.stonkstimecore.deathCap" : "deathCap",
+  "config.stonkstimecore.malusTime" : "malusTime",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",
@@ -165,6 +167,7 @@
   "death.attack.stonkstimecore.hot_potato" : "%s didn't pass the potato in time",
   "death.attack.stonkstimecore.lifelink" : "%s died from a lifelink!",
   "death.attack.stonkstimecore.time" : "%s has succumbed to the flow of time",
+  "death.attack.stonkstimecore:eldritch_magic" : "%s got bankrupted",
 
   "school.stonkstimecore.time" : "Time",
 

@@ -63,8 +63,7 @@
               "title": "Sortir de la Banqueroute"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -187,7 +186,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",
+                "file": "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,7 +214,7 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "283bd3d0f521dbae",
+  "active": "c6ca3b036e2ae600",
   "lastOpenFiles": [
     "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
     "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",

@@ -8,14 +8,23 @@ import com.github.timepsilon.database.MoneyDatabase;
 import com.github.timepsilon.packets.server.TimerInfoPacket;
 import com.github.timepsilon.packets.server.TimerSyncPacket;
 import com.github.timepsilon.utils.GuideBook;
+import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import dev.ithundxr.createnumismatics.content.backend.Coin;
 import net.createmod.catnip.platform.CatnipServices;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -33,6 +42,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
+import static com.github.timepsilon.ironsspellbooks.ModSchoolRegistry.TIME_DAMAGE;
 import static com.github.timepsilon.time.PlayerOutHandler.setLowHp;
 
 @EventBusSubscriber(modid = Core.MODID)
@@ -83,6 +93,9 @@ public class TimerHandler {
         // Update Overlay
         sendOverlayPacket(player, seconds, account.getBalance(), timer.isOut(uuid));
 
+        // Alert player if almost out
+        if ((seconds < 30) && (seconds > 0)) noMoreTime(player, seconds);
+
         // HP logic
         if (STCConfigServer.CONFIG.DANGER_TIME.getAsInt() > seconds || seconds > STCConfigServer.CONFIG.SAFE_TIME.getAsInt()) {
             int hp = TimeUtils.howMuchHP(seconds);
@@ -100,7 +113,9 @@ public class TimerHandler {
         }
 
         // Hurt when no time
-        if (account.getBalance() <= 0) player.hurt(player.damageSources().genericKill(), 1);
+        if (account.getBalance() <= 0) player.hurt(
+                new DamageSource(player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(TIME_DAMAGE)),
+                HealthUtils.LETHAL_DAMAGE);
     }
 
     /**
@@ -190,6 +205,16 @@ public class TimerHandler {
         event.setCanPickup(TriState.FALSE);
         account.deposit(total);
         TimerHandler.sendInfoPacket(player, "+"+(total)+"\u9000");
+    }
+
+    public static void noMoreTime(ServerPlayer player, int time) {
+        player.connection.send(new ClientboundSetTitleTextPacket(
+                Component.literal("⚠ : " + time + "s").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
+        ));
+        player.connection.send(new ClientboundSetSubtitleTextPacket(
+                Component.translatable("info.stonkstimecore.out_of_time").withStyle(ChatFormatting.RED)
+        ));
+        player.playNotifySound(SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 3f, 1.5f - 1.0f/29f * (time-1));
     }
 
     public static void sendOverlayPacket(ServerPlayer player, int time, int money,  boolean isOut) {

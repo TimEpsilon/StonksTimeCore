@@ -41,6 +41,7 @@
   "info.stonkstimecore.time_gear_found" : "Un Rouage Temporel a été découvert!",
   "info.stonkstimecore.money_lost" : "Tu as perdu %s%s",
   "info.stonkstimecore.malus_effect" : "Tu viens d'être maudit par l'effet %s!",
+  "info.stonkstimecore.out_of_time" : "Tu es presque banqueroute!!!",
 
   "sre.stonkstimecore.generic.starting" : "%s a parrié pour %s!",
   "sre.stonkstimecore.generic.stopping" : "%s prend fin...",
@@ -111,6 +112,7 @@
   "death.attack.stonkstimecore.hot_potato" : "%s a perdu à chat!",
   "death.attack.stonkstimecore.lifelink" : "%s est mort par lien de vie!",
   "death.attack.stonkstimecore.time" : "%s a succombé au fleuve du temps",
+  "death.attack.stonkstimecore:eldritch_magic" : "%s est banqueroute",
 
   "school.stonkstimecore.time" : "Temps",
 

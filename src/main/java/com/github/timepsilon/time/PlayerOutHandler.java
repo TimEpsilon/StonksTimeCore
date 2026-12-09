@@ -172,7 +172,7 @@ public class PlayerOutHandler {
 
         BlockPos pos = event.getPos();
         Block block = level.getBlockState(pos).getBlock();
-        if (block.equals(NumismaticsBlocks.BANK_TERMINAL.get()) || block.equals(ModBlocks.STONKS_TEMPORAL_CHRONOSCOPE.get())) {
+        if (block.equals(NumismaticsBlocks.BANK_TERMINAL.get())) {
             event.setCancellationResult(InteractionResult.FAIL);
             event.setCanceled(true);
             if (player.isLocalPlayer()) {

@@ -116,15 +116,15 @@ public class STCConfigServer {
         RANDOMIUM_LOG_MEAN = builder
                 .comment("When converting randomium, what is the average of the conversion value, in log scale. A value of 2 means that 50% of values lie under 10^2 = 100.")
                 .translation("config.stonkstimecore.RandomiumLogMean")
-                .defineInRange("RandomiumLogMean",2f, -3,5);
+                .defineInRange("randomiumLogMean",2f, -3,5);
         RANDOMIUM_LOG_ERROR = builder
                 .comment("When converting randomium, what is the standard deviation of the conversion value, in log scale.")
                 .translation("config.stonkstimecore.RandomiumLogStd")
-                .defineInRange("RandomiumLogStd",0.8f, 0.00001f,3.5f);
+                .defineInRange("randomiumLogStd",0.8f, 0.00001f,3.5f);
         MALUS_AVERAGE_TIME = builder
                 .comment("How long, in seconds, should a malus apply to a bankrupt player on average.")
                 .translation("config.stonkstimecore.malusTime")
-                .defineInRange("malusTime", 1800, 1, Integer.MAX_VALUE);
+                .defineInRange("malusTime", 600, 1, Integer.MAX_VALUE);
 
         builder.pop();
         builder.translation("config.stonkstimecore.sre").push("SRE");
