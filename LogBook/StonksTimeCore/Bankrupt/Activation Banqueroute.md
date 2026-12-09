@@ -1,0 +1,2 @@
+
+Lorsque le timer atteint 0, le joueur prend des dégâts en continu jusqu'à mourir, ce qui déclenche la banqueroute. Un visuel et un son indique qu'il est à court de temps. Une fois mort, ces items sont lock dans une vault. Le joueur peut récupérer sa tombe mais ne peut pas sortir les items de la vault.

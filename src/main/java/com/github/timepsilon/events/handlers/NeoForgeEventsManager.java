@@ -8,7 +8,9 @@ import com.github.timepsilon.database.GrafanaSnapshotScheduler;
 import com.github.timepsilon.database.MoneyDatabase;
 import com.github.timepsilon.database.SCTTransactionDatabase;
 import com.github.timepsilon.database.pending.PendingWritesStore;
+import com.github.timepsilon.datamaps.DataMaps;
 import com.github.timepsilon.datamaps.SCTManager;
+import com.github.timepsilon.datamaps.SCTMap;
 import com.github.timepsilon.utils.TimeUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -28,11 +30,15 @@ public class NeoForgeEventsManager {
 
     public static final Color COLOR = Color.decode("#4f913f");
     public static final Color COLOR_TIME = Color.decode("#4a5c46");
+    public static final Color COLOR_PERCENT = Color.decode("#5a5e59");
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         Float sct = SCTManager.SCT_MAP.get(stack.getItem());
+        SCTMap sctMap = stack.getItem().builtInRegistryHolder().getData(DataMaps.SCT_MAP);
+        float original = sctMap.SCT();
+
         if (sct != null) {
             if (sct < 0) {
                 event.getToolTip()
@@ -46,7 +52,9 @@ public class NeoForgeEventsManager {
                         .add(Component.literal("SCT : ")
                                 .append(Float.toString(Math.round(sct*1000)/1000f))
                                 .withStyle(Style.EMPTY.withColor(COLOR.getRGB()))
-                                .append(Component.literal(" (" + TimeUtils.SCTToTime(sct) + ")").withStyle(Style.EMPTY.withColor(COLOR_TIME.getRGB()))));
+                                .append(Component.literal(" (" + TimeUtils.SCTToTime(sct) + ")").withStyle(Style.EMPTY.withColor(COLOR_TIME.getRGB())))
+                                .append(Component.literal(" (" + Math.round(sct/original*100) + "%)").withStyle(Style.EMPTY.withColor(COLOR_PERCENT.getRGB())))
+                        );
             }
         }
     }
