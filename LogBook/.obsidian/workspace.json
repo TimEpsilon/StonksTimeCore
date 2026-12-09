@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
+                "file": "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Sortir de la Banqueroute"
+              "title": "Activation Banqueroute"
             }
           }
         ]
@@ -144,7 +144,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
+                "file": "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -172,11 +172,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "9d65344236c0957d",
+  "active": "c6ca3b036e2ae600",
   "lastOpenFiles": [
+    "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
     "StonksTimeCore/Bankrupt/Activation Banqueroute.md",
     "StonksTimeCore/Bankrupt/Comment Rendre la banqueroute plus dangereuse.md",
-    "StonksTimeCore/Bankrupt/Sortir de la Banqueroute.md",
     "StonksTimeCore/Bankrupt/Pendant la Banqueroute.md",
     "StonksTimeCore/SCT.md",
     "StonksTimeCore/Bankrupt",

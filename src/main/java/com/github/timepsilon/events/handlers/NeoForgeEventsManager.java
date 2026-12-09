@@ -37,9 +37,10 @@ public class NeoForgeEventsManager {
         ItemStack stack = event.getItemStack();
         Float sct = SCTManager.SCT_MAP.get(stack.getItem());
         SCTMap sctMap = stack.getItem().builtInRegistryHolder().getData(DataMaps.SCT_MAP);
-        float original = sctMap.SCT();
 
         if (sct != null) {
+            float original = sctMap.SCT();
+            System.out.println(stack.getItem());
             if (sct < 0) {
                 event.getToolTip()
                         .add(Component.literal("SCT : ")
