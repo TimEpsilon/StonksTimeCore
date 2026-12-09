@@ -40,7 +40,6 @@ public class NeoForgeEventsManager {
 
         if (sct != null) {
             float original = sctMap.SCT();
-            System.out.println(stack.getItem());
             if (sct < 0) {
                 event.getToolTip()
                         .add(Component.literal("SCT : ")

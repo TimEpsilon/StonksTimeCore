@@ -1,11 +1,9 @@
 package com.github.timepsilon.ironsspellbooks.spells;
 
 import com.github.timepsilon.Core;
-import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.ironsspellbooks.ModSchoolRegistry;
 import com.github.timepsilon.mobeffect.ModMobEffects;
 import com.github.timepsilon.particle.ModParticles;
-import com.github.timepsilon.stonksevent.StonksEventType;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -18,7 +16,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;

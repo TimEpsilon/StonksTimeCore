@@ -3,8 +3,8 @@ package com.github.timepsilon.stonksevent.hotpotato;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
-import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
+import com.github.timepsilon.utils.HealthUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -15,7 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
-import static com.github.timepsilon.stonksevent.hotpotato.HotPotatoEffect.HOT_POTATO_DAMAGE;
+import static com.github.timepsilon.mobeffect.effects.HotPotatoEffect.HOT_POTATO_DAMAGE;
 
 @EventBusSubscriber(modid = Core.MODID)
 public class SREHotPotato extends AbstractRandomStonksEvent {

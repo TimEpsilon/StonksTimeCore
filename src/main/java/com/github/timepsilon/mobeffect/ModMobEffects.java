@@ -1,20 +1,11 @@
 package com.github.timepsilon.mobeffect;
 
 import com.github.timepsilon.Core;
-import com.github.timepsilon.attributes.ModAttributes;
-import com.github.timepsilon.stonksevent.growthspurt.GrowthSpurtEffect;
-import com.github.timepsilon.stonksevent.hotpotato.HotPotatoEffect;
-import com.github.timepsilon.stonksevent.lifelink.LifeLinkEffect;
-import com.github.timepsilon.stonksevent.luckysct.LuckySCTEffect;
-import com.github.timepsilon.stonksevent.mirror.MirrorEffect;
-import com.github.timepsilon.stonksevent.shrinkflation.ShrinkflationEffect;
-import com.github.timepsilon.stonksevent.timeless.TimelessEffect;
+import com.github.timepsilon.mobeffect.effects.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -51,11 +42,6 @@ public class ModMobEffects {
                     "lucky_sct", () -> new LuckySCTEffect(
                             MobEffectCategory.BENEFICIAL,
                             Color.decode("#3bde09").getRGB()
-                    ).addAttributeModifier(
-                            ModAttributes.SCT_FACTOR,
-                            ResourceLocation.fromNamespaceAndPath(Core.MODID, "effect.lucky_sct"),
-                            0.5,
-                            AttributeModifier.Operation.ADD_VALUE
                     )
             );
 
@@ -88,6 +74,30 @@ public class ModMobEffects {
                     "mirror", () -> new MirrorEffect(
                             MobEffectCategory.HARMFUL,
                             Color.decode("#b6e3e0").getRGB()
+                    )
+            );
+
+    public static final Holder<MobEffect> SHORT_HANDS =
+            MOB_EFFECTS.register(
+                    "short_hands", () -> new ShortHands(
+                            MobEffectCategory.HARMFUL,
+                            Color.decode("#945712").getRGB()
+                    )
+            );
+
+    public static final Holder<MobEffect> ULTRA_HARDCORE =
+            MOB_EFFECTS.register(
+                    "no_food_regen", () -> new UltraHardcore(
+                            MobEffectCategory.HARMFUL,
+                            Color.decode("#9c1d11").getRGB()
+                    )
+            );
+
+    public static final Holder<MobEffect> UNLUCKY_SCT =
+            MOB_EFFECTS.register(
+                    "unlucky_sct", () -> new UnluckySCTEffect(
+                            MobEffectCategory.HARMFUL,
+                            Color.decode("#424d28").getRGB()
                     )
             );
 

@@ -5,7 +5,6 @@ import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.ironsspellbooks.ModSchoolRegistry;
 import com.github.timepsilon.particle.ModParticles;
 import com.github.timepsilon.time.TimerHandler;
-import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;

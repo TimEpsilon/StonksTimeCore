@@ -1,4 +1,4 @@
-package com.github.timepsilon.stonksevent.hotpotato;
+package com.github.timepsilon.mobeffect.effects;
 
 import com.github.timepsilon.Core;
 import net.minecraft.core.registries.Registries;

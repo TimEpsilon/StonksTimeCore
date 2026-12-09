@@ -11,8 +11,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
 
 public record SCTSyncPacket(Map<ResourceLocation, Float> values) implements ClientboundPacketPayload {
 

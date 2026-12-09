@@ -3,11 +3,11 @@ package com.github.timepsilon.stonksevent.lifelink;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
-import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.stonksevent.AbstractRandomStonksEvent;
 import com.github.timepsilon.stonksevent.StonksEventManager;
 import com.github.timepsilon.stonksevent.StonksEventType;
 import com.github.timepsilon.time.PlayerOutData;
+import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
@@ -31,10 +31,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
 
-import javax.annotation.Nullable;
-
 import static com.github.timepsilon.enumextensions.ModHeartTypes.LIFELINK_HEART;
-import static com.github.timepsilon.stonksevent.lifelink.LifeLinkEffect.LIFELINK_DAMAGE;
+import static com.github.timepsilon.mobeffect.effects.LifeLinkEffect.LIFELINK_DAMAGE;
 
 @EventBusSubscriber(modid = Core.MODID)
 public class SRELifeLink extends AbstractRandomStonksEvent {

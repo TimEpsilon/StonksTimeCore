@@ -4,7 +4,7 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.ironsspellbooks.ModSchoolRegistry;
 import com.github.timepsilon.mobeffect.ModMobEffects;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
-import io.redspace.ironsspellbooks.api.spells.*;
+import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

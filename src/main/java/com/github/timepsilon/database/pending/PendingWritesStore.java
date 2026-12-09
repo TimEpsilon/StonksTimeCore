@@ -3,13 +3,11 @@ package com.github.timepsilon.database.pending;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.database.entity.BankEntry;
 import com.github.timepsilon.database.entity.SctTransactionEntry;
-import com.github.timepsilon.utils.TimeCore;
 import com.github.timepsilon.utils.FileManager;
+import com.github.timepsilon.utils.TimeCore;
 import net.minecraft.server.MinecraftServer;
 
 import javax.annotation.Nullable;
-import java.nio.file.Path;
-import java.util.List;
 
 public final class PendingWritesStore {
 

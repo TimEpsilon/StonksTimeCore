@@ -6,7 +6,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -96,7 +95,10 @@ public class MalusManager {
         ANTIGRAVITY("irons_spellbooks:antigravity", 90, 0),
         SLOWED("irons_spellbooks:slowed", 240, 3),
         REND("irons_spellbooks:rend", 300, 3),
-        CONFUSION("relics:confusion", 180, 0)
+        CONFUSION("relics:confusion", 180, 0),
+        ULTRA_HARDCORE("stonkstimecore:no_food_regen",240,0),
+        SHORT_HANDS("stonkstimecore:short_hands",120,1),
+        UNLUCKY_SCT("stonkstimecore:unlucky_sct",300,4),
         ;
 
 

@@ -1,6 +1,5 @@
 package com.github.timepsilon.utils;
 
-import com.github.timepsilon.utils.TimeCore;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

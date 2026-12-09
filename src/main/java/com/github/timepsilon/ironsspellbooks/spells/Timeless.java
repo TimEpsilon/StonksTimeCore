@@ -4,7 +4,6 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.ironsspellbooks.ModSchoolRegistry;
 import com.github.timepsilon.mobeffect.ModMobEffects;
-import com.github.timepsilon.utils.TimeUtils;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;

@@ -1,7 +1,6 @@
 package com.github.timepsilon.ironsspellbooks.spells;
 
 import com.github.timepsilon.entity.custom.PotionMagicProjectile;
-import com.github.timepsilon.mobeffect.ModMobEffects;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;

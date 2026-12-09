@@ -1,11 +1,9 @@
 package com.github.timepsilon.ironsspellbooks.spells;
 
 import com.github.timepsilon.Core;
-import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.ironsspellbooks.ModSchoolRegistry;
 import com.github.timepsilon.mobeffect.ModMobEffects;
 import com.github.timepsilon.particle.ModParticles;
-import com.github.timepsilon.stonksevent.StonksEventType;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;

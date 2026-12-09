@@ -1,13 +1,13 @@
-package com.github.timepsilon.stonksevent.mirror;
+package com.github.timepsilon.mobeffect.effects;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
-public class MirrorEffect extends MobEffect {
+public class UltraHardcore extends MobEffect {
 
-    public MirrorEffect(MobEffectCategory category, int color) {
+    public UltraHardcore(MobEffectCategory category, int color) {
         super(category, color);
     }
 
