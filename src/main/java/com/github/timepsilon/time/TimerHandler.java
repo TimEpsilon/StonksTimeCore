@@ -5,6 +5,8 @@ import com.github.timepsilon.commands.timer.TimerLogic;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.config.SqlStatsGate;
 import com.github.timepsilon.database.MoneyDatabase;
+import com.github.timepsilon.debt.DebtData;
+import com.github.timepsilon.debt.DebtHandler;
 import com.github.timepsilon.packets.server.TimerInfoPacket;
 import com.github.timepsilon.packets.server.TimerSyncPacket;
 import com.github.timepsilon.utils.GuideBook;
@@ -76,11 +78,16 @@ public class TimerHandler {
         MinecraftServer level = player.server;
         PlayerOutData timer = PlayerOutData.getPlayerOutData(level);
         BankAccount account = Numismatics.BANK.getOrCreateAccount(uuid, BankAccount.Type.PLAYER);
+        DebtData debtData = DebtData.getPlayerDebtData(level);
 
         if (timer.isOut(uuid)) {
-            sendOverlayPacket(player, 0, 0, true);
+            sendOverlayPacket(player,
+                    (int) Math.ceil(debtData.getDebt(uuid)),
+                    (int) Math.ceil(debtData.getDebt(uuid)) / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt(),
+                    true);
             setLowHp(player);
             MalusManager.drawRandomMalus(player);
+            DebtHandler.tickDebt(player, account);
             return; // Time stops for out people
         }
 
@@ -97,20 +104,7 @@ public class TimerHandler {
         if ((seconds < 30) && (seconds > 0)) noMoreTime(player, seconds);
 
         // HP logic
-        if (STCConfigServer.CONFIG.DANGER_TIME.getAsInt() > seconds || seconds > STCConfigServer.CONFIG.SAFE_TIME.getAsInt()) {
-            int hp = TimeUtils.howMuchHP(seconds);
-            if (!player.getAttribute(Attributes.MAX_HEALTH).hasModifier(TIME_HP)) {
-                AttributeModifier timeHPModifier = new AttributeModifier(TIME_HP, 0, AttributeModifier.Operation.ADD_VALUE);
-                player.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(timeHPModifier);
-            }
-
-            if ((hp != player.getAttribute(Attributes.MAX_HEALTH).getModifier(TIME_HP).amount())) {
-                AttributeModifier timeHPModifier = new AttributeModifier(TIME_HP, hp, AttributeModifier.Operation.ADD_VALUE);
-                player.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(timeHPModifier);
-            }
-        } else if (player.getAttribute(Attributes.MAX_HEALTH).hasModifier(TIME_HP)) {
-            player.getAttribute(Attributes.MAX_HEALTH).removeModifier(TIME_HP);
-        }
+        HPLogic(seconds,player);
 
         // Hurt when no time
         if (account.getBalance() <= 0) player.hurt(
@@ -205,6 +199,23 @@ public class TimerHandler {
         event.setCanPickup(TriState.FALSE);
         account.deposit(total);
         TimerHandler.sendInfoPacket(player, "+"+(total)+"\u9000");
+    }
+
+    public static void HPLogic(int seconds, ServerPlayer player) {
+        if (STCConfigServer.CONFIG.DANGER_TIME.getAsInt() > seconds || seconds > STCConfigServer.CONFIG.SAFE_TIME.getAsInt()) {
+            int hp = TimeUtils.howMuchHP(seconds);
+            if (!player.getAttribute(Attributes.MAX_HEALTH).hasModifier(TIME_HP)) {
+                AttributeModifier timeHPModifier = new AttributeModifier(TIME_HP, 0, AttributeModifier.Operation.ADD_VALUE);
+                player.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(timeHPModifier);
+            }
+
+            if ((hp != player.getAttribute(Attributes.MAX_HEALTH).getModifier(TIME_HP).amount())) {
+                AttributeModifier timeHPModifier = new AttributeModifier(TIME_HP, hp, AttributeModifier.Operation.ADD_VALUE);
+                player.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(timeHPModifier);
+            }
+        } else if (player.getAttribute(Attributes.MAX_HEALTH).hasModifier(TIME_HP)) {
+            player.getAttribute(Attributes.MAX_HEALTH).removeModifier(TIME_HP);
+        }
     }
 
     public static void noMoreTime(ServerPlayer player, int time) {

@@ -9,7 +9,7 @@ public class STCConfigServer {
     public static final ModConfigSpec CONFIG_SPEC;
 
     public final ModConfigSpec.IntValue BASE_TIME;
-    public final ModConfigSpec.IntValue TIME_TO_MONEY;
+    public final ModConfigSpec.IntValue TIME_TO_MONEY; // mcoin/s
     public final ModConfigSpec.IntValue SAFE_TIME;
     public final ModConfigSpec.IntValue DANGER_TIME;
     public final ModConfigSpec.IntValue DT_FOR_GAIN_1HP;
@@ -23,6 +23,13 @@ public class STCConfigServer {
     public final ModConfigSpec.DoubleValue RANDOMIUM_LOG_ERROR;
     public final ModConfigSpec.IntValue MALUS_AVERAGE_TIME;
     public final ModConfigSpec.IntValue DEATH_CAP;
+    public final ModConfigSpec.DoubleValue TIME_PLAYED_DEBT_TIME;
+    public final ModConfigSpec.DoubleValue TIME_PLAYED_DEBT_COEFFICIENT;
+    public final ModConfigSpec.DoubleValue BANKRUPT_DEBT_COEFFICIENT;
+    public final ModConfigSpec.DoubleValue DEBT_INTEREST;
+    public final ModConfigSpec.IntValue FREE_MONEY_GRACE;
+    public final ModConfigSpec.IntValue DURATION_GRACE;
+    public final ModConfigSpec.DoubleValue SELL_MALUS_GRACE;
 
     public final ModConfigSpec.DoubleValue DEATH_LOSS;
     public final ModConfigSpec.DoubleValue SRE_GAIN_AMOUNT;
@@ -125,6 +132,36 @@ public class STCConfigServer {
                 .comment("How long, in seconds, should a malus apply to a bankrupt player on average.")
                 .translation("config.stonkstimecore.malusTime")
                 .defineInRange("malusTime", 600, 1, Integer.MAX_VALUE);
+        TIME_PLAYED_DEBT_TIME = builder
+                .comment("How long should the player have played to get an additional debt of timePlayedDebtFactor, in hours? The formula is debt = D * ln_2(1 + h/H), where this is H.")
+                .translation("config.stonkstimecore.timePlayedDebtTime")
+                .defineInRange("timePlayedDebtTime", 6f, Double.MIN_VALUE, Double.MAX_VALUE);
+        TIME_PLAYED_DEBT_COEFFICIENT = builder
+                .comment("The amount of additional debt that should be obtained after playing of timePlayedDebtTime, in hours? The formula is debt = D * ln_2(1 + h/H), where this is D.")
+                .translation("config.stonkstimecore.timePlayedDebtFactor")
+                .defineInRange("timePlayedDebtFactor", 3f, 0, Double.MAX_VALUE);
+        DEBT_INTEREST = builder
+                .comment("How much interest is added onto the accumulated debt. A value of 0.5 means every second, 1.5s are added to the player's debt.")
+                .translation("config.stonkstimecore.debtInterest")
+                .defineInRange("debtInterest",0.5f, 0, Float.MAX_VALUE);
+        BANKRUPT_DEBT_COEFFICIENT = builder
+                .comment("How much additional debt should be added with the amount of bankrupts, in hours. If a player has N bankrupts, the debt is bankruptDebtCoefficient x N")
+                .translation("config.stonkstimecore.bankruptDebtCoefficient")
+                .defineInRange("bankruptDebtCoefficient",1, 0, Float.MAX_VALUE);
+        FREE_MONEY_GRACE = builder
+                .comment("How much free additional time should a player out of bankruptcy gain, in order to not immediately fall in bankruptcy again, in seconds.")
+                .translation("config.stonkstimecore.gracePeriodFreeMoney")
+                .defineInRange("gracePeriodFreeMoney", 1800, 0, Integer.MAX_VALUE);
+        DURATION_GRACE = builder
+                .comment("Duration of the grace period, during which SCT transactions are lowered, in seconds.")
+                .translation("config.stonkstimecore.graceDuration")
+                .defineInRange("graceDuration", 14400, 0, Integer.MAX_VALUE);
+        SELL_MALUS_GRACE = builder
+                .comment("How much less should a SCT transaction give, where 1 means 100% of the money is lost and 0 means 0%.")
+                .translation("config.stonkstimecore.graceSellMalus")
+                .defineInRange("graceSellMalus", 0.2f, 0, 1);
+
+
 
         builder.pop();
         builder.translation("config.stonkstimecore.sre").push("SRE");

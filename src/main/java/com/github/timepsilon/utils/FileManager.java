@@ -3,14 +3,18 @@ package com.github.timepsilon.utils;
 import com.github.timepsilon.Core;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
 import javax.annotation.Nullable;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.UUID;
 
 public class FileManager {
 
@@ -60,5 +64,21 @@ public class FileManager {
             throw new RuntimeException("Could not create config folder", e);
         }
         return dir;
+    }
+
+    public static int readPlaytimeFromFile(MinecraftServer server, UUID uuid) {
+        Path file = server.getWorldPath(LevelResource.PLAYER_STATS_DIR).resolve(uuid + ".json");
+        if (!Files.isRegularFile(file)) return 0;
+
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+            JsonObject custom = root.getAsJsonObject("stats").getAsJsonObject("minecraft:custom");
+            if (custom == null) return 0;
+
+            if (custom.has("minecraft:play_time")) return custom.get("minecraft:play_time").getAsInt();
+        } catch (Exception e) {
+            Core.LOGGER.error("Error reading playtime from file", e);
+        }
+        return 0;
     }
 }

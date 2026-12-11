@@ -38,6 +38,8 @@
 
   "info.stonkstimecore.player_is_out" : "[!] %s est arrivé à court de temps!",
   "info.stonkstimecore.self_is_out" : "Tu es désormais en banqueroute . Tu ne pourras plus interagir avec tes comptes bancaires.",
+  "info.stonkstimecore.player_is_graced" : "[!] %s a payé ses dettes!",
+  "info.stonkstimecore.self_is_graced" : "Tu n'es plus en banqueroute. Ta banque est à nouveau accessible et tes malus ont été levés.",
   "info.stonkstimecore.time_gear_found" : "Un Rouage Temporel a été découvert!",
   "info.stonkstimecore.money_lost" : "Tu as perdu %s%s",
   "info.stonkstimecore.malus_effect" : "Tu viens d'être maudit par l'effet %s!",

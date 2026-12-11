@@ -3,7 +3,6 @@ package com.github.timepsilon.packets.client;
 import com.github.timepsilon.block.entity.server.StonksTemporalChronoscopeEntity;
 import com.github.timepsilon.client.gui.StonksTemporalChronoscopeMenu;
 import com.github.timepsilon.packets.ModPackets;
-import com.github.timepsilon.time.PlayerOutData;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.core.BlockPos;
@@ -35,7 +34,6 @@ public record StonksTemporalChronoscopeMoneyPacket(BlockPos STCPos) implements S
         if (stcBE == null || stcBE.isRemoved() || !stcBE.getBlockPos().equals(STCPos)) return;
         if (stcBE.getLevel() != player.level() || !menu.stillValid(player)) return;
         if (player.distanceToSqr(Vec3.atCenterOf(STCPos)) > MAX_DISTANCE_SQR) return;
-        if (PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID())) return;
 
         stcBE.computeSCTAmount(player);
     }

@@ -35,28 +35,38 @@ public class TimerOverlay implements LayeredDraw.Layer {
 
     private static final ItemStack TIME_ICON = new ItemStack(Items.CLOCK);
     private static final ItemStack MONEY_ICON = Coin.SUN.asStack();
+    private static final int DEBT_COLOR = Color.decode("#ad0712").getRGB();
 
     @Override
     public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) return;
         if (minecraft.options.hideGui || minecraft.player.isSpectator()) return; // Hide timer if F1 or spectator
-        if (isOut) return ; // Being out =>  no more render
 
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
 
         String timeText = TimeUtils.secondsToTime(seconds);
         String moneyText = TimeUtils.formatMoney(money);
+        int timeColor = getColor();
+        int moneyColor = Color.WHITE.getRGB();
         Font font = minecraft.font;
+
+        if (isOut) {
+            // Bankrupt : debt in red and negative
+            timeText = negative(timeText, seconds);
+            moneyText = negative(moneyText, seconds);
+            timeColor = DEBT_COLOR;
+            moneyColor = DEBT_COLOR;
+        }
 
         int panelWidth = computePanelWidth(font, timeText, moneyText);
         int panelX = width - EDGE_MARGIN - panelWidth;
         int moneyRowY = height - EDGE_MARGIN - ROW_HEIGHT;
         int timeRowY = moneyRowY - ROW_SPACING - ROW_HEIGHT;
 
-        drawStatusRow(guiGraphics, minecraft, panelX, timeRowY, TIME_ICON, timeText, getColor());
-        drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, Color.WHITE.getRGB());
+        drawStatusRow(guiGraphics, minecraft, panelX, timeRowY, TIME_ICON, timeText, timeColor);
+        drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, moneyColor);
 
 
         if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, timeRowY, panelWidth, font, minecraft);
@@ -65,6 +75,10 @@ public class TimerOverlay implements LayeredDraw.Layer {
     private static int computePanelWidth(Font font, String timeText, String moneyText) {
         int contentWidth = Math.max(font.width(timeText), font.width(moneyText));
         return ROW_HEIGHT + TEXT_PADDING + contentWidth + TEXT_PADDING;
+    }
+
+    private static String negative(String text, int value) {
+        return value > 0 ? "-" + text : text;
     }
 
     public void setSeconds(int seconds) {

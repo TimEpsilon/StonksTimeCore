@@ -4,6 +4,8 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.block.ModBlocks;
 import com.github.timepsilon.config.STCConfigClient;
 import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.debt.DebtData;
+import com.github.timepsilon.debt.DebtHandler;
 import com.github.timepsilon.packets.server.IsOutPacket;
 import com.github.timepsilon.packets.server.PlayersAreOutPacket;
 import com.github.timepsilon.sounds.ModSounds;
@@ -72,6 +74,9 @@ public class PlayerOutHandler {
                 // Global sound
                 server.overworld().playSound(null, 0,0,0, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 10000.0f, 0.6f);
                 server.overworld().playSound(null, 0,0,0, ModSounds.TIME_OUT.value(), SoundSource.PLAYERS, 10000.0f, 0.8f);
+
+                // Add debt to player (works both online and offline)
+                DebtHandler.startDebt(server, uuid);
             }
         } else {
             Core.LOGGER.error("Player status couldn't be set to out : server is null");
@@ -98,7 +103,9 @@ public class PlayerOutHandler {
             // outPlayer desaturated visual
             CatnipServices.NETWORK.sendToClient(player, new IsOutPacket(true));
             // Player chat message
-            player.sendSystemMessage(Component.translatable("info.stonkstimecore.self_is_out", player.getName()).withColor(Color.GRAY.getRGB()).withStyle(ChatFormatting.ITALIC));
+            player.sendSystemMessage(Component.translatable("info.stonkstimecore.self_is_out", player.getName())
+                    .withColor(Color.GRAY.getRGB())
+                    .withStyle(ChatFormatting.ITALIC));
             // Low HP
             setLowHp(player);
 

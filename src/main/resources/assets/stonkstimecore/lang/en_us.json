@@ -39,6 +39,8 @@
 
   "info.stonkstimecore.player_is_out" : "[!] %s has run out of time!",
   "info.stonkstimecore.self_is_out" : "You are now bankrupt. You will no longer be able to interact with your bank account.",
+  "info.stonkstimecore.player_is_graced" : "[!] %s has paid off their debt!",
+  "info.stonkstimecore.self_is_graced" : "You are no longer bankrupt. Your bank account is now available and your maluses have been lifted.",
   "info.stonkstimecore.time_gear_found" : "A Time Gear has been discovered!",
   "info.stonkstimecore.money_lost" : "You lost %s%s",
   "info.stonkstimecore.malus_effect" : "You just got cursed by the %s effect!",
@@ -104,6 +106,13 @@
   "config.stonkstimecore.randomiumLogStd" : "randomiumLogStd",
   "config.stonkstimecore.deathCap" : "deathCap",
   "config.stonkstimecore.malusTime" : "malusTime",
+  "config.stonkstimecore.timePlayedDebtTime" : "timePlayedDebtTime",
+  "config.stonkstimecore.timePlayedDebtFactor" : "timePlayedDebtFactor",
+  "config.stonkstimecore.debtInterest" : "debtInterest",
+  "config.stonkstimecore.bankruptDebtCoefficient": "bankruptDebtCoefficient",
+  "config.stonkstimecore.gracePeriodFreeMoney" : "gracePeriodFreeMoney",
+  "config.stonkstimecore.graceDuration" : "graceDuration",
+  "config.stonkstimecore.graceSellMalus" : "graceSellMalus",
 
   "config.stonkstimecore.sre" : "Stonks Random Events",
   "config.stonkstimecore.sre.gainAmount" : "gainAmount",

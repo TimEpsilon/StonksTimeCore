@@ -16,7 +16,6 @@ public class PlayerOutData extends SavedData {
     private static final String DATA_ID = "player_out";
 
     public static PlayerOutData getPlayerOutData(MinecraftServer level) {
-
         return level.overworld().getDataStorage().computeIfAbsent(
                 new Factory<>(PlayerOutData::create, PlayerOutData::load),
                 DATA_ID
