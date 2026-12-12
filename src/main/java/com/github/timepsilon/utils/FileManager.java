@@ -75,7 +75,8 @@ public class FileManager {
             JsonObject custom = root.getAsJsonObject("stats").getAsJsonObject("minecraft:custom");
             if (custom == null) return 0;
 
-            if (custom.has("minecraft:play_time")) return custom.get("minecraft:play_time").getAsInt();
+            // Stored in ticks, like the online statistic: converted to seconds
+            if (custom.has("minecraft:play_time")) return custom.get("minecraft:play_time").getAsInt() / 20;
         } catch (Exception e) {
             Core.LOGGER.error("Error reading playtime from file", e);
         }

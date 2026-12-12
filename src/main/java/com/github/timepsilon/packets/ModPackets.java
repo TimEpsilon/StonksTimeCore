@@ -25,7 +25,9 @@ public enum ModPackets implements BasePacketPayload.PacketTypeProvider {
     SLOW_DOWN_SRE(SlowDownSREPacket.class, SlowDownSREPacket.STREAM_CODEC),
     SPEED_UP_SRE(SpeedUpSREPacket.class, SpeedUpSREPacket.STREAM_CODEC),
     SCT_SYNC(SCTSyncPacket.class, SCTSyncPacket.STREAM_CODEC),
-    MONEY_GRAPH(MoneyGraphPacket.class, MoneyGraphPacket.STREAM_CODEC)
+    MONEY_GRAPH(MoneyGraphPacket.class, MoneyGraphPacket.STREAM_CODEC),
+    BANKRUPTCY_AD(BankruptcyAdPacket.class, BankruptcyAdPacket.STREAM_CODEC),
+    DEBT_COLLECTOR_SCREAMER(DebtCollectorScreamerPacket.class, DebtCollectorScreamerPacket.STREAM_CODEC)
     ;
 
 

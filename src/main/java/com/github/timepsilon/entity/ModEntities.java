@@ -1,6 +1,7 @@
 package com.github.timepsilon.entity;
 
 import com.github.timepsilon.Core;
+import com.github.timepsilon.entity.custom.DebtCollectorEntity;
 import com.github.timepsilon.entity.custom.PotionMagicProjectile;
 import com.github.timepsilon.entity.custom.TimeGearEntity;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +29,15 @@ public class ModEntities {
                     .sized(1f, 1f)
                     .clientTrackingRange(4)
                     .build("potion_magic_projectile"));
+
+    public static final Supplier<EntityType<DebtCollectorEntity>> DEBT_COLLECTOR =
+            ENTITY_TYPES.register("debt_collector", () -> EntityType.Builder.<DebtCollectorEntity>of(DebtCollectorEntity::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f)
+                    .eyeHeight(1.74f)
+                    .clientTrackingRange(8)
+                    .fireImmune()
+                    .noSummon()
+                    .build("debt_collector"));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);

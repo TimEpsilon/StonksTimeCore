@@ -2,11 +2,16 @@ package com.github.timepsilon.debt;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public class DebtData extends SavedData {
@@ -14,10 +19,12 @@ public class DebtData extends SavedData {
     private final Map<UUID,Float> debts = new HashMap<>(); // Debt is stored in money
     private final Map<UUID,Integer> bankruptAmount = new HashMap<>();
     private final Map<UUID,Integer> gracePeriod = new HashMap<>();
+    private final Set<UUID> pendingConfiscation = new HashSet<>();
 
     private static final String KEY_DEBT = "debts";
     private static final String KEY_BANKRUPT_NUMBER = "bankrupt_amounts";
     private static final String KEY_GRACE_PERIOD = "grace_period";
+    private static final String KEY_PENDING_CONFISCATION = "pending_confiscation";
     private static final String DATA_ID = "player_debts";
 
     public DebtData() {}
@@ -50,6 +57,11 @@ public class DebtData extends SavedData {
         for (String s : outGrace.getAllKeys()) {
             t.gracePeriod.put(UUID.fromString(s), outGrace.getInt(s));
         }
+
+        ListTag pending = tag.getList(KEY_PENDING_CONFISCATION, Tag.TAG_STRING);
+        for (int i = 0; i < pending.size(); i++) {
+            t.pendingConfiscation.add(UUID.fromString(pending.getString(i)));
+        }
         return t;
     }
 
@@ -73,11 +85,29 @@ public class DebtData extends SavedData {
         }
         tag.put(KEY_GRACE_PERIOD, outGrace);
 
+        ListTag pending = new ListTag();
+        for (UUID uuid : pendingConfiscation) pending.add(StringTag.valueOf(uuid.toString()));
+        tag.put(KEY_PENDING_CONFISCATION, pending);
+
         return tag;
     }
 
     public Map<UUID, Float> getDebts() {
         return debts;
+    }
+
+    /** Whether a debt was ever recorded for the player (a paid back debt is recorded as 0) */
+    public boolean hasDebt(UUID uuid) {
+        return debts.containsKey(uuid);
+    }
+
+    /** Whether the player went bankrupt while offline, and their items are still to be pawned */
+    public boolean isPendingConfiscation(UUID uuid) {
+        return pendingConfiscation.contains(uuid);
+    }
+
+    public void setPendingConfiscation(UUID uuid, boolean pending) {
+        if (pending ? pendingConfiscation.add(uuid) : pendingConfiscation.remove(uuid)) setDirty();
     }
 
     public float getDebt(UUID uuid) {

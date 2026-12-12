@@ -7,12 +7,27 @@
     {
       "type": "patchouli:text",
       "title": "Mort",
-      "text": "Chaque mort coûte $(l)10 %%$() de votre argent, qui drop sous forme de pièces autour de vous. Pour une mort normale, seuls $(l)25 %%$() de l'argent perdu drop au sol, mais chaque niveau de looting ajoute $(l)+25 %%$()."
+      "text": "Chaque mort coûte $(l)10 %%$() de votre argent (1 h au plus), qui drop sous forme de pièces autour de vous. Pour une mort normale, seuls $(l)25 %%$() de l'argent perdu drop au sol, mais chaque niveau de looting ajoute $(l)+25 %%$()."
     },
     {
       "type": "patchouli:text",
       "title": "Banqueroute",
-      "text": "Mourir à $(4)0s$() vous rend $(4)banqueroute() :$(li)votre minuteur s'arrête et votre santé max baisse ;$(li)le Bank Terminal et le Chronoscope sont bloqués ;$(li)votre écran passe en noir et blanc.$(br2)Seul un admin peut lever ce statut."
+      "text": "Mourir à $(4)0s$() vous rend $(4)banqueroute$() :$(li)une $(l)dette$() démarre, selon votre temps de jeu et vos faillites passées ;$(li)elle grossit avec des intérêts tant que vous jouez ;$(li)tout votre inventaire est mis en gage dans un $(l)Vault$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pendant la dette",
+      "text": "Le Bank Terminal est fermé et les pièces au sol ne se ramassent plus. Seules les $(l)ventes au Chronoscope$() remboursent la dette. Plus d'élytres, des malus aléatoires impossibles à soigner, et des $(l)pubs$() qui s'ouvrent sur votre écran."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Le Collecteur",
+      "text": "Un homme en costume apparaît parfois à l'horizon et marche vers vous. Vous seul le voyez. Il ne meurt pas, et les murs ne l'arrêtent pas. S'il vous attrape, vous mourez et votre dette augmente de $(4)2 h$(). Quand vous lisez $(4)COURS$(), il est trop tard pour réfléchir.$(br2)Certaines nuits, il vient aussi pour ceux qui ne sont pas encore en faillite."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sortir de la dette",
+      "text": "Une fois la dette remboursée, vous recevez $(l)30 min$() offertes, le Vault se déverrouille (clic droit pour tout récupérer) et les malus disparaissent. Pendant $(l)4 h$(), la banque se méfie : vos ventes rapportent $(4)20 %%$() de moins."
     },
     {
       "type": "patchouli:text",

@@ -5,6 +5,7 @@ import com.github.timepsilon.commands.timer.TimerLogic;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.config.SqlStatsGate;
 import com.github.timepsilon.database.MoneyDatabase;
+import com.github.timepsilon.debt.BankruptcyAds;
 import com.github.timepsilon.debt.DebtData;
 import com.github.timepsilon.debt.DebtHandler;
 import com.github.timepsilon.packets.server.TimerInfoPacket;
@@ -21,12 +22,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -44,13 +47,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-import static com.github.timepsilon.ironsspellbooks.ModSchoolRegistry.TIME_DAMAGE;
 import static com.github.timepsilon.time.PlayerOutHandler.setLowHp;
 
 @EventBusSubscriber(modid = Core.MODID)
 public class TimerHandler {
 
     public static final ResourceLocation TIME_HP = ResourceLocation.fromNamespaceAndPath(Core.MODID, "time_hp");
+    public static final ResourceKey<DamageType> OUT_OF_TIME_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(Core.MODID, "out_of_time"));
     private static List<Item> coinList;
 
     private static List<Item> getCoinList() {
@@ -81,15 +85,22 @@ public class TimerHandler {
         DebtData debtData = DebtData.getPlayerDebtData(level);
 
         if (timer.isOut(uuid)) {
+            DebtHandler.tickDebt(player, account);
+            // The debt may have just been paid back
+            if (!timer.isOut(uuid)) return;
+
+            // The debt is stored in money: the timer shows it in seconds, the money row in M-Cents
+            int debtMoney = (int) Math.ceil(debtData.getDebt(uuid));
             sendOverlayPacket(player,
-                    (int) Math.ceil(debtData.getDebt(uuid)),
-                    (int) Math.ceil(debtData.getDebt(uuid)) / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt(),
+                    (int) Math.ceil(debtData.getDebt(uuid) / STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt()),
+                    debtMoney,
                     true);
             setLowHp(player);
             MalusManager.drawRandomMalus(player);
-            DebtHandler.tickDebt(player, account);
+            BankruptcyAds.tick(player);
             return; // Time stops for out people
         }
+        BankruptcyAds.forget(uuid);
 
         // Tick for just out of bankruptcy players
         DebtHandler.tickSctGrace(player);
@@ -109,9 +120,10 @@ public class TimerHandler {
         // HP logic
         HPLogic(seconds,player);
 
-        // Hurt when no time
+        // Hurt when no time. Its own damage type, which bypasses the armor: a lethal hit would break every
+        // worn piece before it could be pawned in the vault
         if (account.getBalance() <= 0) player.hurt(
-                new DamageSource(player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(TIME_DAMAGE)),
+                new DamageSource(player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(OUT_OF_TIME_DAMAGE)),
                 HealthUtils.LETHAL_DAMAGE);
     }
 
@@ -149,16 +161,16 @@ public class TimerHandler {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
         BankAccount account = Numismatics.BANK.getOrCreateAccount(player.getUUID(), BankAccount.Type.PLAYER);
+        PlayerOutData timer = PlayerOutData.getPlayerOutData(player.getServer());
+
+        // Dying while bankrupt changes nothing: no new debt, no new confiscation
+        if (timer.isOut(player.getUUID())) return;
 
         // If time is now 0 -> set as out, preventing timer to update
         if (account.getBalance() <= 0) {
             PlayerOutHandler.setOut(player, true);
+            return; // no money left to lose
         }
-
-        // Nothing happens if player is out (no money to lose)
-        PlayerOutData timer = PlayerOutData.getPlayerOutData(player.getServer());
-        boolean isOut = timer.isOut(player.getUUID());
-        if (isOut) return;
 
         // Lose 10% of player money (leaving a minimum of 10 remaining seconds)
         TimeUtils.loseAndExplodeOnDeath(account, player, event.getSource().getWeaponItem());
@@ -166,6 +178,7 @@ public class TimerHandler {
 
     @SubscribeEvent
     public static void onPlayerLeave(PlayerEvent.PlayerLoggedOutEvent event) {
+        BankruptcyAds.forget(event.getEntity().getUUID());
         if (SqlStatsGate.isEnabled()) {
             MoneyDatabase.getDatabase().saveBanks();
         }

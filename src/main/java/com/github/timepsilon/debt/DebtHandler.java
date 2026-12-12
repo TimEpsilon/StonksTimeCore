@@ -65,8 +65,8 @@ public class DebtHandler {
         // Always active no elytra
         player.addEffect(new MobEffectInstance(ModMobEffects.NO_ELYTRA,300));
 
-        if (debtData.getDebt(player.getUUID()) < 0) {
-            // The debt has been paid
+        if (debtData.getDebt(player.getUUID()) <= 0) {
+            // The debt has been paid (a debt paid to the last coin counts too)
             recoverFromDebt(player, account, debtData);
         }
     }
