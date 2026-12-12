@@ -5,9 +5,9 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
-public class UltraHardcore extends MobEffect {
+public class UltraHardcoreEffect extends MobEffect {
 
-    public UltraHardcore(MobEffectCategory category, int color) {
+    public UltraHardcoreEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 

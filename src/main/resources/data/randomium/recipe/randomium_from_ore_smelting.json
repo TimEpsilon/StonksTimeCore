@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "group": "randomium",
+  "ingredient": {
+    "tag": "c:ores/randomium"
+  },
+  "result": {
+    "id": "randomium:randomium",
+    "count": 1
+  },
+  "experience": 10,
+  "cookingtime": 1600
+}

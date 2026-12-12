@@ -87,7 +87,7 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> ULTRA_HARDCORE =
             MOB_EFFECTS.register(
-                    "no_food_regen", () -> new UltraHardcore(
+                    "no_food_regen", () -> new UltraHardcoreEffect(
                             MobEffectCategory.HARMFUL,
                             Color.decode("#9c1d11").getRGB()
                     )
@@ -98,6 +98,14 @@ public class ModMobEffects {
                     "unlucky_sct", () -> new UnluckySCTEffect(
                             MobEffectCategory.HARMFUL,
                             Color.decode("#424d28").getRGB()
+                    )
+            );
+
+    public static final Holder<MobEffect> NO_ELYTRA =
+            MOB_EFFECTS.register(
+                    "grounded", () -> new NoElytraEffect(
+                            MobEffectCategory.HARMFUL,
+                            Color.decode("#918c96").getRGB()
                     )
             );
 

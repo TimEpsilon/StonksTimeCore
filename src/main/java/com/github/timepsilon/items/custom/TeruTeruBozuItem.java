@@ -51,6 +51,7 @@ public class TeruTeruBozuItem extends Item {
         }
 
         player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+        stack.consume(1, player);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 

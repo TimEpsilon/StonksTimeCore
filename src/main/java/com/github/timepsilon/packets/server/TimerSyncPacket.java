@@ -8,12 +8,13 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
-public record TimerSyncPacket(int seconds, int money, boolean isOut) implements ClientboundPacketPayload {
+public record TimerSyncPacket(int seconds, int money, boolean isOut, int graceSeconds) implements ClientboundPacketPayload {
 
     public static final StreamCodec<ByteBuf, TimerSyncPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, TimerSyncPacket::seconds,
             ByteBufCodecs.INT, TimerSyncPacket::money,
             ByteBufCodecs.BOOL,TimerSyncPacket::isOut,
+            ByteBufCodecs.INT, TimerSyncPacket::graceSeconds,
             TimerSyncPacket::new
     );
 
@@ -27,6 +28,7 @@ public record TimerSyncPacket(int seconds, int money, boolean isOut) implements 
         if (seconds >= 0) TimerOverlay.instance.setSeconds(seconds); // allows for a purely "out" packet
         if (money >= 0) TimerOverlay.instance.setMoney(money);
         TimerOverlay.instance.setOut(isOut);
+        TimerOverlay.instance.setGraceSeconds(graceSeconds);
     }
 
 }

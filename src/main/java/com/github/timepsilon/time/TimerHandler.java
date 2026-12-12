@@ -91,6 +91,9 @@ public class TimerHandler {
             return; // Time stops for out people
         }
 
+        // Tick for just out of bankruptcy players
+        DebtHandler.tickSctGrace(player);
+
         // Decrease account by 1s
         account.deduct(STCConfigServer.CONFIG.TIME_TO_MONEY.getAsInt(), true);
 
@@ -228,8 +231,9 @@ public class TimerHandler {
         player.playNotifySound(SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 3f, 1.5f - 1.0f/29f * (time-1));
     }
 
-    public static void sendOverlayPacket(ServerPlayer player, int time, int money,  boolean isOut) {
-        CatnipServices.NETWORK.sendToClient(player, new TimerSyncPacket(time, money, isOut));
+    public static void sendOverlayPacket(ServerPlayer player, int time, int money, boolean isOut) {
+        int graceSeconds = DebtData.getPlayerDebtData(player.server).getGracePeriod(player.getUUID());
+        CatnipServices.NETWORK.sendToClient(player, new TimerSyncPacket(time, money, isOut, graceSeconds));
     }
 
     public static void sendInfoPacket(ServerPlayer player, String message) {

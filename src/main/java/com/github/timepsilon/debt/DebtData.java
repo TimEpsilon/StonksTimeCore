@@ -13,9 +13,11 @@ public class DebtData extends SavedData {
 
     private final Map<UUID,Float> debts = new HashMap<>(); // Debt is stored in money
     private final Map<UUID,Integer> bankruptAmount = new HashMap<>();
+    private final Map<UUID,Integer> gracePeriod = new HashMap<>();
 
     private static final String KEY_DEBT = "debts";
     private static final String KEY_BANKRUPT_NUMBER = "bankrupt_amounts";
+    private static final String KEY_GRACE_PERIOD = "grace_period";
     private static final String DATA_ID = "player_debts";
 
     public DebtData() {}
@@ -43,6 +45,11 @@ public class DebtData extends SavedData {
         for (String s : outBankrupt.getAllKeys()) {
             t.bankruptAmount.put(UUID.fromString(s), outBankrupt.getInt(s));
         }
+
+        CompoundTag outGrace = tag.getCompound(KEY_GRACE_PERIOD);
+        for (String s : outGrace.getAllKeys()) {
+            t.gracePeriod.put(UUID.fromString(s), outGrace.getInt(s));
+        }
         return t;
     }
 
@@ -59,6 +66,12 @@ public class DebtData extends SavedData {
             outBankrupt.putInt(entry.getKey().toString(), entry.getValue());
         }
         tag.put(KEY_BANKRUPT_NUMBER, outBankrupt);
+
+        CompoundTag outGrace = new CompoundTag();
+        for (Map.Entry<UUID, Integer> entry : gracePeriod.entrySet()) {
+            outGrace.putInt(entry.getKey().toString(), entry.getValue());
+        }
+        tag.put(KEY_GRACE_PERIOD, outGrace);
 
         return tag;
     }
@@ -92,6 +105,20 @@ public class DebtData extends SavedData {
 
     public void addBankruptAmount(UUID uuid, int amount) {
         bankruptAmount.put(uuid,getBankruptAmount(uuid) + amount);
+        setDirty();
+    }
+
+    public int getGracePeriod(UUID uuid) {
+        return gracePeriod.getOrDefault(uuid,0);
+    }
+
+    public void setGracePeriod(UUID uuid, int amount) {
+        gracePeriod.put(uuid, amount);
+        setDirty();
+    }
+
+    public void addGracePeriod(UUID uuid, int amount) {
+        gracePeriod.put(uuid,getGracePeriod(uuid) + amount);
         setDirty();
     }
 }

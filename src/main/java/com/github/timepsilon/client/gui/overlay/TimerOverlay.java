@@ -1,6 +1,7 @@
 package com.github.timepsilon.client.gui.overlay;
 
 import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.mobeffect.ModMobEffects;
 import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.content.backend.Coin;
 import net.minecraft.client.DeltaTracker;
@@ -8,6 +9,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.TimeUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -32,10 +35,13 @@ public class TimerOverlay implements LayeredDraw.Layer {
     private int seconds = 0;
     private int money = 0;
     private boolean isOut = false;
+    private int graceSeconds = 0;
 
     private static final ItemStack TIME_ICON = new ItemStack(Items.CLOCK);
     private static final ItemStack MONEY_ICON = Coin.SUN.asStack();
     private static final int DEBT_COLOR = Color.decode("#ad0712").getRGB();
+    private static final int GRACE_COLOR = Color.decode("#972aa3").getRGB();
+    private static final int GRACE_ICON_SIZE = 18;
 
     @Override
     public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
@@ -51,6 +57,8 @@ public class TimerOverlay implements LayeredDraw.Layer {
         int timeColor = getColor();
         int moneyColor = Color.WHITE.getRGB();
         Font font = minecraft.font;
+        boolean showGrace = graceSeconds > 0 && !isOut;
+        String graceText = showGrace ? TimeUtils.secondsToTime(graceSeconds) : "";
 
         if (isOut) {
             // Bankrupt : debt in red and negative
@@ -60,20 +68,24 @@ public class TimerOverlay implements LayeredDraw.Layer {
             moneyColor = DEBT_COLOR;
         }
 
-        int panelWidth = computePanelWidth(font, timeText, moneyText);
+        int panelWidth = computePanelWidth(font, timeText, moneyText, graceText);
         int panelX = width - EDGE_MARGIN - panelWidth;
         int moneyRowY = height - EDGE_MARGIN - ROW_HEIGHT;
         int timeRowY = moneyRowY - ROW_SPACING - ROW_HEIGHT;
+        int graceRowY = timeRowY - ROW_SPACING - ROW_HEIGHT;
+
+
+        if (showGrace) drawGraceRow(guiGraphics, minecraft, panelX, graceRowY, graceText);
 
         drawStatusRow(guiGraphics, minecraft, panelX, timeRowY, TIME_ICON, timeText, timeColor);
         drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, moneyColor);
 
-
-        if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, timeRowY, panelWidth, font, minecraft);
+        int topRowY = showGrace ? graceRowY : timeRowY;
+        if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, topRowY, panelWidth, font, minecraft);
     }
 
-    private static int computePanelWidth(Font font, String timeText, String moneyText) {
-        int contentWidth = Math.max(font.width(timeText), font.width(moneyText));
+    private static int computePanelWidth(Font font, String timeText, String moneyText, String graceText) {
+        int contentWidth = Math.max(font.width(timeText), Math.max(font.width(moneyText), font.width(graceText)));
         return ROW_HEIGHT + TEXT_PADDING + contentWidth + TEXT_PADDING;
     }
 
@@ -131,6 +143,17 @@ public class TimerOverlay implements LayeredDraw.Layer {
         }
     }
 
+    private void drawGraceRow(GuiGraphics guiGraphics, Minecraft minecraft, int x, int y, String text) {
+        TextureAtlasSprite sprite = minecraft.getMobEffectTextures().get(ModMobEffects.UNLUCKY_SCT);
+        int iconX = x + ICON_PADDING - 1;
+        int iconY = y + (ROW_HEIGHT - GRACE_ICON_SIZE) / 2;
+        guiGraphics.blit(iconX, iconY, 0, GRACE_ICON_SIZE, GRACE_ICON_SIZE, sprite);
+
+        int textX = x + ROW_HEIGHT + TEXT_PADDING;
+        int textY = y + (ROW_HEIGHT - minecraft.font.lineHeight) / 2;
+        guiGraphics.drawString(minecraft.font, text, textX, textY, GRACE_COLOR, true);
+    }
+
     private static void drawNotificationRow(GuiGraphics guiGraphics, Minecraft minecraft, int x, int y, int width,
                                             String text, int textColor) {
         int textX = x + TEXT_PADDING;
@@ -152,6 +175,10 @@ public class TimerOverlay implements LayeredDraw.Layer {
         }
 
         guiGraphics.drawString(minecraft.font, text, textX, textY, textColor, true);
+    }
+
+    public void setGraceSeconds(int graceSeconds) {
+        this.graceSeconds = graceSeconds;
     }
 
     private float interpolateCubic(float x, float x0, float dx) {
