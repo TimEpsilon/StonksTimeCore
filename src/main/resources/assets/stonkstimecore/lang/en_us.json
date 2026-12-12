@@ -7,6 +7,13 @@
   "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "A little paper doll that wishes for good weather. _Right click_ to clear the rain or snow. Rests for _5 minutes_ after use.",
   "item.stonkstimecore.teru_teru_bozu.already_clear" : "The sky is already clear.",
   "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s hung a Teru Teru Bozu: the sky clears up!",
+  "item.stonkstimecore.vault" : "Vault",
+  "item.stonkstimecore.vault.tooltip" : "Pawned items. Right click to get them back once out of bankruptcy.",
+  "item.stonkstimecore.vault.more" : "...and %s more",
+  "item.stonkstimecore.vault.empty" : "Empty",
+  "item.stronkstimecore.vault.not_owner" : "You are not the owner of this vault",
+  "item.stonkstimecore.vault.locked" : "This vault is locked : Pay your debts",
+  "item.stonkstimecore.vault.opened" : "%s items were retrieved",
 
   "block.stonkstimecore.slot_machine" : "Slot Machine",
   "block.stonkstimecore.slot_machine.tooltip.summary" : "Use a _Golden Ticket_ and try to win a price!",
@@ -53,6 +60,7 @@
   "info.stonkstimecore.money_lost" : "You lost %s%s",
   "info.stonkstimecore.malus_effect" : "You just got cursed by the %s effect!",
   "info.stonkstimecore.out_of_time" : "You're almost bankrupt!!!",
+  "info.stonkstimecore.confiscated" : "Your items have been vaulted! Pay your debts to get them back.",
 
   "sre.stonkstimecore.generic.starting" : "%s has gambled for %s!",
   "sre.stonkstimecore.generic.stopping" : "%s is ending...",

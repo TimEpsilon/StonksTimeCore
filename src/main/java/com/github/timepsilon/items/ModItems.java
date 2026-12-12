@@ -3,6 +3,7 @@ package com.github.timepsilon.items;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.items.custom.TeruTeruBozuItem;
 import com.github.timepsilon.items.custom.TimeGearItem;
+import com.github.timepsilon.items.custom.VaultItem;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import dev.ithundxr.createnumismatics.registry.NumismaticsCreativeModeTabs;
@@ -32,8 +33,15 @@ public class ModItems {
             .register();
 
     public static final ItemEntry<TeruTeruBozuItem> TERU_TERU_BOZU = Core.REGISTRATE.item("teru_teru_bozu", TeruTeruBozuItem::new)
+            .properties(p -> p.stacksTo(8))
+            .properties(p -> p.rarity(Rarity.UNCOMMON))
+            .tab(NumismaticsCreativeModeTabs.getBaseTabKey())
+            .register();
+
+    public static final ItemEntry<VaultItem> VAULT = Core.REGISTRATE.item("vault", VaultItem::new)
             .properties(p -> p.stacksTo(1))
-            .properties(p -> p.rarity(Rarity.RARE))
+            .properties(p -> p.rarity(Rarity.EPIC))
+            .properties(Item.Properties::fireResistant)
             .tab(NumismaticsCreativeModeTabs.getBaseTabKey())
             .register();
 

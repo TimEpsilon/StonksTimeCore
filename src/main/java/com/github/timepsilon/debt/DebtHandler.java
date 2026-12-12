@@ -3,9 +3,9 @@ package com.github.timepsilon.debt;
 import com.github.timepsilon.Core;
 import com.github.timepsilon.attributes.ModAttributes;
 import com.github.timepsilon.config.STCConfigServer;
+import com.github.timepsilon.items.ModItems;
+import com.github.timepsilon.items.custom.VaultItem;
 import com.github.timepsilon.mobeffect.ModMobEffects;
-import com.github.timepsilon.mobeffect.effects.NoElytraEffect;
-import com.github.timepsilon.sounds.ModSounds;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.time.PlayerOutHandler;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
@@ -21,14 +21,18 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.EffectCure;
 import net.neoforged.neoforge.common.UsernameCache;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import static com.github.timepsilon.debt.DebtData.getPlayerDebtData;
@@ -149,6 +153,34 @@ public class DebtHandler {
         int N = debtData.getBankruptAmount(uuid) - 1; // Do not count current bankrupt
         Core.LOGGER.info("{} got bankrupted a total of {} times", username, N+1);
         return (float) (N * STCConfigServer.CONFIG.BANKRUPT_DEBT_COEFFICIENT.getAsDouble()) * 3600;
+    }
+
+    public static void confiscate(ServerPlayer player) {
+        // Gives back the items held by the cursor or left in the crafting grid, so they are pawned too
+        player.closeContainer();
+
+        List<ItemStack> pawned = new ArrayList<>();
+        Inventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.isEmpty() || stack.is(ModItems.VAULT.get())) continue; // an older vault stays with its owner
+            pawned.add(stack.copy());
+            inventory.setItem(slot, ItemStack.EMPTY);
+        }
+        if (ModList.get().isLoaded("curios")) CuriosConfiscation.takeAll(player, pawned);
+        if (pawned.isEmpty()) return;
+
+        int vaults = 0;
+        for (int from = 0; from < pawned.size(); from += VaultItem.CAPACITY) {
+            List<ItemStack> part = pawned.subList(from, Math.min(pawned.size(), from + VaultItem.CAPACITY));
+            inventory.placeItemBackInInventory(VaultItem.create(new ArrayList<>(part), player.getUUID()));
+            vaults++;
+        }
+
+        player.level().playSound(null, player.blockPosition(), SoundEvents.VAULT_CLOSE_SHUTTER, SoundSource.PLAYERS, 1, 0.8f);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1, 0.6f);
+        player.sendSystemMessage(Component.translatable("info.stonkstimecore.confiscated", pawned.size(), vaults)
+                .withStyle(ChatFormatting.DARK_RED));
     }
 
     @SubscribeEvent

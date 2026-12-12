@@ -40,6 +40,7 @@ import java.awt.*;
 import java.util.Set;
 import java.util.UUID;
 
+import static com.github.timepsilon.debt.DebtHandler.confiscate;
 import static com.github.timepsilon.time.TimerHandler.TIME_HP;
 
 @EventBusSubscriber(modid = Core.MODID)
@@ -92,6 +93,9 @@ public class PlayerOutHandler {
      */
     public static void setOut(ServerPlayer player, boolean out) {
         setOut(player.getUUID(), out);
+
+        // Vault items
+        confiscate(player);
 
         // Updates the "semi-transparent" list to every player
         Set<UUID> playerOutSet = PlayersAreOutPacket.getOutPlayers(player.server);

@@ -7,6 +7,13 @@
   "item.stonkstimecore.teru_teru_bozu.tooltip.summary" : "Une petite poupée de papier qui appelle le beau temps. _Clic droit_ pour chasser la pluie ou la neige. Se repose _5 minutes_ après usage.",
   "item.stonkstimecore.teru_teru_bozu.already_clear" : "Le ciel est déjà dégagé.",
   "item.stonkstimecore.teru_teru_bozu.cleared" : "☀ %s a suspendu un Teru Teru Bozu : le ciel s'éclaircit !",
+  "item.stonkstimecore.vault" : "Vault",
+  "item.stonkstimecore.vault.tooltip" : "Objets mis en gage. Clic droit pour les récupérer une fois sorti de banqueroute.",
+  "item.stonkstimecore.vault.more" : "...et %s autres",
+  "item.stonkstimecore.vault.empty" : "Vide",
+  "item.stronkstimecore.vault.not_owner" : "Tu n'es pas le propriétaire de ce vault",
+  "item.stonkstimecore.vault.locked" : "Cette vault est fermée : Rembourses tes dettes",
+  "item.stonkstimecore.vault.opened" : "%s objets rendus",
 
   "block.stonkstimecore.slot_machine" : "Machine à Sous",
   "block.stonkstimecore.slot_machine.tooltip.summary" : "Utilises un _Ticket d'Or_ et tentes de gagner un prix!",
@@ -52,6 +59,7 @@
   "info.stonkstimecore.money_lost" : "Tu as perdu %s%s",
   "info.stonkstimecore.malus_effect" : "Tu viens d'être maudit par l'effet %s!",
   "info.stonkstimecore.out_of_time" : "Tu es presque banqueroute!!!",
+  "info.stonkstimecore.confiscated" : "Tes items sont verrouillés! Rembourses tes dettes pour les récupérer.",
 
   "sre.stonkstimecore.generic.starting" : "%s a parrié pour %s!",
   "sre.stonkstimecore.generic.stopping" : "%s prend fin...",
