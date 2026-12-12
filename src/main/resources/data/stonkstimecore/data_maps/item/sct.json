@@ -952,10 +952,10 @@
             "SCT": 4000.0
         },
         "irons_spellbooks:mithril_scrap": {
-            "SCT": 43.5
+            "SCT": 97.5
         },
         "irons_spellbooks:raw_mithril": {
-            "SCT": 43.5
+            "SCT": 97.5
         },
         "irons_spellbooks:decrepit_scythe": {
             "SCT": 6670.0
@@ -1381,7 +1381,7 @@
             "SCT": 18.0
         },
         "#c:ores/mithril": {
-            "SCT": 58.0
+            "SCT": 130.0
         },
         "#c:music_discs": {
             "SCT": 1980.0
@@ -6250,7 +6250,7 @@
             "SCT": 58.5
         },
         "born_in_chaos_v1:dark_ritual_dagger": {
-            "SCT": 383.5
+            "SCT": 523.5
         },
         "born_in_chaos_v1:dark_rod": {
             "SCT": 58.0
@@ -6397,7 +6397,7 @@
             "SCT": 7.933
         },
         "born_in_chaos_v1:nightmare_claw": {
-            "SCT": 120.0
+            "SCT": 260.0
         },
         "born_in_chaos_v1:nightmare_mantleofthe_night_boots": {
             "SCT": 141.0
@@ -6406,16 +6406,16 @@
             "SCT": 1125.0
         },
         "born_in_chaos_v1:nightmare_mantleofthe_night_helmet": {
-            "SCT": 867.0
+            "SCT": 1137.0
         },
         "born_in_chaos_v1:nightmare_mantleofthe_night_leggings": {
             "SCT": 598.5
         },
         "born_in_chaos_v1:nightmare_scythe": {
-            "SCT": 1011.5
+            "SCT": 1291.5
         },
         "born_in_chaos_v1:nightmare_stalker_skull": {
-            "SCT": 690.0
+            "SCT": 960.0
         },
         "born_in_chaos_v1:nut_hammer": {
             "SCT": 63.4
@@ -6550,7 +6550,7 @@
             "SCT": 33.5
         },
         "born_in_chaos_v1:soul_cutlass": {
-            "SCT": 947.5
+            "SCT": 1227.5
         },
         "born_in_chaos_v1:soulbane": {
             "SCT": 600.0
@@ -8446,7 +8446,7 @@
             "SCT": 253.867
         },
         "create_wizardry:crushed_mithril": {
-            "SCT": 29.0
+            "SCT": 65.0
         },
         "create_wizardry:lightning_bucket": {
             "SCT": 70.0
@@ -8458,10 +8458,13 @@
             "SCT": 295.192
         },
         "create_wizardry:mithril_nugget": {
-            "SCT": 3.222
+            "SCT": 7.222
         },
         "create_wizardry:smart_arcane_pipe": {
             "SCT": 302.059
+        },
+        "createcobblestone:mechanical_generator": {
+            "SCT": 368.058
         },
         "createdeco:andesite_bars": {
             "SCT": 0.467
@@ -9850,7 +9853,7 @@
             "SCT": 0.025
         },
         "crystal_chronicles:diffraction_ring": {
-            "SCT": 8400.0
+            "SCT": 8700.0
         },
         "crystal_chronicles:divinite_shard": {
             "SCT": 1986.536
@@ -9901,7 +9904,7 @@
             "SCT": 12.0
         },
         "crystal_chronicles:fire_chakram": {
-            "SCT": 5607.423
+            "SCT": 6207.423
         },
         "crystal_chronicles:fire_knight_boots": {
             "SCT": 2583.4
@@ -9967,16 +9970,16 @@
             "SCT": 4707.705
         },
         "crystal_chronicles:ice_knight_boots": {
-            "SCT": 2278.9
+            "SCT": 2463.4
         },
         "crystal_chronicles:ice_knight_chestplate": {
-            "SCT": 2386.9
+            "SCT": 2571.4
         },
         "crystal_chronicles:ice_knight_helmet": {
-            "SCT": 2305.9
+            "SCT": 2490.4
         },
         "crystal_chronicles:ice_knight_leggings": {
-            "SCT": 2359.9
+            "SCT": 2544.4
         },
         "crystal_chronicles:ice_shard": {
             "SCT": 1980.0
@@ -10090,19 +10093,19 @@
             "SCT": 0.2
         },
         "crystal_chronicles:portal_frame_block": {
-            "SCT": 150.225
+            "SCT": 225.225
         },
         "crystal_chronicles:prismatic_knight_boots": {
-            "SCT": 10169.1
+            "SCT": 10191.6
         },
         "crystal_chronicles:prismatic_knight_chestplate": {
-            "SCT": 10277.1
+            "SCT": 10299.6
         },
         "crystal_chronicles:prismatic_knight_helmet": {
-            "SCT": 10196.1
+            "SCT": 10218.6
         },
         "crystal_chronicles:prismatic_knight_leggings": {
-            "SCT": 10250.1
+            "SCT": 10272.6
         },
         "crystal_chronicles:pumice_brick_slab": {
             "SCT": 0.1
@@ -11194,7 +11197,7 @@
             "SCT": 249.472
         },
         "eclipse_arcana:atomic_upgrade_orb": {
-            "SCT": 917.0
+            "SCT": 1133.0
         },
         "eclipse_arcana:card_ring": {
             "SCT": 100.868
@@ -11206,7 +11209,7 @@
             "SCT": 259.472
         },
         "eclipse_arcana:card_upgrade_orb": {
-            "SCT": 1077.0
+            "SCT": 1293.0
         },
         "eclipse_arcana:cardmaster_boots": {
             "SCT": 251.0
@@ -11230,7 +11233,7 @@
             "SCT": 515.272
         },
         "eclipse_arcana:chrono_upgrade_orb": {
-            "SCT": 5169.8
+            "SCT": 5385.8
         },
         "eclipse_arcana:chronomancer_boots": {
             "SCT": 1274.2
@@ -11278,7 +11281,7 @@
             "SCT": 370.044
         },
         "eclipse_arcana:crystal_upgrade_orb": {
-            "SCT": 2846.152
+            "SCT": 3062.152
         },
         "eclipse_arcana:dealers_edge": {
             "SCT": 422.8
@@ -11293,7 +11296,7 @@
             "SCT": 352.872
         },
         "eclipse_arcana:dream_upgrade_orb": {
-            "SCT": 2571.4
+            "SCT": 2787.4
         },
         "eclipse_arcana:dreamdust": {
             "SCT": 27.2
@@ -11332,7 +11335,7 @@
             "SCT": 379.072
         },
         "eclipse_arcana:lunar_upgrade_orb": {
-            "SCT": 2990.6
+            "SCT": 3206.6
         },
         "eclipse_arcana:moonseer_boots": {
             "SCT": 729.4
@@ -11398,7 +11401,7 @@
             "SCT": 573.272
         },
         "eclipse_arcana:soul_upgrade_orb": {
-            "SCT": 6097.8
+            "SCT": 6313.8
         },
         "eclipse_arcana:soul_vessel": {
             "SCT": 273.35
@@ -11419,7 +11422,7 @@
             "SCT": 1992.2
         },
         "eclipse_arcana:spell_power_orb": {
-            "SCT": 676.072
+            "SCT": 892.072
         },
         "eclipse_arcana:temporal_sand": {
             "SCT": 67.8
@@ -11458,7 +11461,7 @@
             "SCT": 413.216
         },
         "eclipse_arcana:void_upgrade_orb": {
-            "SCT": 3536.904
+            "SCT": 3752.904
         },
         "eclipse_arcana:voidwalker_boots": {
             "SCT": 865.976
@@ -11482,7 +11485,7 @@
             "SCT": 306.072
         },
         "eclipse_arcana:water_upgrade_orb": {
-            "SCT": 1822.6
+            "SCT": 2038.6
         },
         "exposure:aged_photograph": {
             "SCT": 6.597
@@ -12034,16 +12037,16 @@
             "SCT": 13935.068
         },
         "hazennstuff:abomination": {
-            "SCT": 26367.567
+            "SCT": 27048.9
         },
         "hazennstuff:absolute": {
-            "SCT": 31020.835
+            "SCT": 31702.168
         },
         "hazennstuff:abstract": {
             "SCT": 1142.1
         },
         "hazennstuff:advanced": {
-            "SCT": 15588.3
+            "SCT": 16020.3
         },
         "hazennstuff:alchemist_supreme_boots": {
             "SCT": 3200.368
@@ -12061,16 +12064,16 @@
             "SCT": 3599.5
         },
         "hazennstuff:arbitrium_robes_boots": {
-            "SCT": 1097.436
+            "SCT": 1281.936
         },
         "hazennstuff:arbitrium_robes_chestplate": {
-            "SCT": 1205.436
+            "SCT": 1379.998
         },
         "hazennstuff:arbitrium_robes_helmet": {
-            "SCT": 1124.436
+            "SCT": 1308.936
         },
         "hazennstuff:arbitrium_robes_leggings": {
-            "SCT": 1178.436
+            "SCT": 1362.936
         },
         "hazennstuff:arbitrium_wings": {
             "SCT": 6471.536
@@ -12085,7 +12088,7 @@
             "SCT": 72.9
         },
         "hazennstuff:archery_upgrade_orb": {
-            "SCT": 872.2
+            "SCT": 1088.2
         },
         "hazennstuff:astraconic_weaver_boots": {
             "SCT": 7802.636
@@ -12208,28 +12211,28 @@
             "SCT": 83.25
         },
         "hazennstuff:cryogenic_ruler_boots": {
-            "SCT": 2587.618
+            "SCT": 2864.368
         },
         "hazennstuff:cryogenic_ruler_chestplate": {
-            "SCT": 4855.618
+            "SCT": 5132.368
         },
         "hazennstuff:cryogenic_ruler_helmet": {
-            "SCT": 3334.618
+            "SCT": 3611.368
         },
         "hazennstuff:cryogenic_ruler_leggings": {
-            "SCT": 4108.618
+            "SCT": 4385.368
         },
         "hazennstuff:crystal_arachnid_boots": {
-            "SCT": 2697.568
+            "SCT": 3931.568
         },
         "hazennstuff:crystal_arachnid_chestplate": {
-            "SCT": 4965.568
+            "SCT": 6199.568
         },
         "hazennstuff:crystal_arachnid_helmet": {
-            "SCT": 3444.568
+            "SCT": 4678.568
         },
         "hazennstuff:crystal_arachnid_leggings": {
-            "SCT": 4218.568
+            "SCT": 5452.568
         },
         "hazennstuff:dark_ritual_templar_boots": {
             "SCT": 608.462
@@ -12244,7 +12247,7 @@
             "SCT": 608.462
         },
         "hazennstuff:dawnmaker": {
-            "SCT": 3893.461
+            "SCT": 4109.461
         },
         "hazennstuff:demonite_ingot": {
             "SCT": 716.0
@@ -12262,10 +12265,10 @@
             "SCT": 753.268
         },
         "hazennstuff:divine_scepter": {
-            "SCT": 738.671
+            "SCT": 954.671
         },
         "hazennstuff:draconic_splitter": {
-            "SCT": 2500.0
+            "SCT": 2800.0
         },
         "hazennstuff:dreadsteel_ingot": {
             "SCT": 429.0
@@ -12304,7 +12307,7 @@
             "SCT": 4867.7
         },
         "hazennstuff:eldritch_upgrade_orb": {
-            "SCT": 39230.6
+            "SCT": 39446.6
         },
         "hazennstuff:ender_dragon_boots": {
             "SCT": 3200.368
@@ -12325,10 +12328,10 @@
             "SCT": 1474.673
         },
         "hazennstuff:excalibur": {
-            "SCT": 3050.449
+            "SCT": 3374.449
         },
         "hazennstuff:excalibur_divine_gold": {
-            "SCT": 3113.235
+            "SCT": 3437.235
         },
         "hazennstuff:excalibur_fragment": {
             "SCT": 2730.0
@@ -12391,7 +12394,7 @@
             "SCT": 4214.368
         },
         "hazennstuff:fried_ice_spider_egg": {
-            "SCT": 114.0
+            "SCT": 1071.0
         },
         "hazennstuff:frieren_staff": {
             "SCT": 75.911
@@ -12415,31 +12418,31 @@
             "SCT": 1.688
         },
         "hazennstuff:frostbite_hunter_boots": {
-            "SCT": 2566.812
+            "SCT": 3284.56
         },
         "hazennstuff:frostbite_hunter_chestplate": {
-            "SCT": 4834.812
+            "SCT": 5552.56
         },
         "hazennstuff:frostbite_hunter_helmet": {
-            "SCT": 3313.812
+            "SCT": 4031.56
         },
         "hazennstuff:frostbite_hunter_leggings": {
-            "SCT": 4087.812
+            "SCT": 4805.56
         },
         "hazennstuff:frostbite_knight_boots": {
-            "SCT": 7290.936
+            "SCT": 13032.936
         },
         "hazennstuff:frostbite_knight_chestplate": {
-            "SCT": 11157.936
+            "SCT": 16899.936
         },
         "hazennstuff:frostbite_knight_helmet": {
-            "SCT": 8544.936
+            "SCT": 14286.936
         },
         "hazennstuff:frostbite_knight_leggings": {
-            "SCT": 9903.936
+            "SCT": 15645.936
         },
         "hazennstuff:frostburn_dagger": {
-            "SCT": 480.92
+            "SCT": 932.044
         },
         "hazennstuff:gabriel_ultrakill_boots": {
             "SCT": 3449.238
@@ -12490,13 +12493,13 @@
             "SCT": 2242.916
         },
         "hazennstuff:grimoire_staff": {
-            "SCT": 672.841
+            "SCT": 726.841
         },
         "hazennstuff:hallowed_ingot": {
-            "SCT": 316.394
+            "SCT": 424.394
         },
         "hazennstuff:hammer_of_justice": {
-            "SCT": 2646.843
+            "SCT": 3078.843
         },
         "hazennstuff:hammush": {
             "SCT": 1247.323
@@ -12514,25 +12517,25 @@
             "SCT": 5330.636
         },
         "hazennstuff:hazens_excalibur": {
-            "SCT": 2087.127
+            "SCT": 2303.127
         },
         "hazennstuff:health_rune": {
             "SCT": 333.844
         },
         "hazennstuff:health_upgrade_orb": {
-            "SCT": 2959.752
+            "SCT": 3175.752
         },
         "hazennstuff:herta_puppet_boots": {
-            "SCT": 325.9
+            "SCT": 510.4
         },
         "hazennstuff:herta_puppet_chestplate": {
-            "SCT": 433.9
+            "SCT": 618.4
         },
         "hazennstuff:herta_puppet_helmet": {
-            "SCT": 352.9
+            "SCT": 537.4
         },
         "hazennstuff:herta_puppet_leggings": {
-            "SCT": 406.9
+            "SCT": 591.4
         },
         "hazennstuff:how_did_you_find_the_hazel_chestplate": {
             "SCT": 6107.636
@@ -12544,7 +12547,7 @@
             "SCT": 5427.7
         },
         "hazennstuff:ice_pike": {
-            "SCT": 3900.158
+            "SCT": 7488.906
         },
         "hazennstuff:infestation_boots": {
             "SCT": 12023.368
@@ -12562,40 +12565,40 @@
             "SCT": 10530.061
         },
         "hazennstuff:iron431_boots": {
-            "SCT": 1097.168
+            "SCT": 1281.668
         },
         "hazennstuff:iron431_chestplate": {
-            "SCT": 1205.168
+            "SCT": 1379.73
         },
         "hazennstuff:iron431_helmet": {
-            "SCT": 1124.168
+            "SCT": 1308.668
         },
         "hazennstuff:iron431_leggings": {
-            "SCT": 1178.168
+            "SCT": 1362.668
         },
         "hazennstuff:legionnaire_commander_boots": {
-            "SCT": 3721.067
+            "SCT": 4054.4
         },
         "hazennstuff:legionnaire_commander_chestplate": {
-            "SCT": 4141.067
+            "SCT": 4474.4
         },
         "hazennstuff:legionnaire_commander_helmet": {
-            "SCT": 3826.067
+            "SCT": 4159.4
         },
         "hazennstuff:legionnaire_commander_leggings": {
-            "SCT": 4036.067
+            "SCT": 4369.4
         },
         "hazennstuff:legionnaire_ruler_boots": {
-            "SCT": 3704.067
+            "SCT": 4037.4
         },
         "hazennstuff:legionnaire_ruler_chestplate": {
-            "SCT": 4124.067
+            "SCT": 4457.4
         },
         "hazennstuff:legionnaire_ruler_helmet": {
-            "SCT": 3809.067
+            "SCT": 4142.4
         },
         "hazennstuff:legionnaire_ruler_leggings": {
-            "SCT": 4019.067
+            "SCT": 4352.4
         },
         "hazennstuff:legionnaire_warlock_axe": {
             "SCT": 1060.0
@@ -12604,34 +12607,34 @@
             "SCT": 13.5
         },
         "hazennstuff:lemon_god_boots": {
-            "SCT": 4992.668
+            "SCT": 5177.168
         },
         "hazennstuff:lemon_god_chestplate": {
-            "SCT": 5100.668
+            "SCT": 5275.23
         },
         "hazennstuff:lemon_god_helmet": {
-            "SCT": 5019.668
+            "SCT": 5204.168
         },
         "hazennstuff:lemon_god_leggings": {
-            "SCT": 5073.668
+            "SCT": 5258.168
         },
         "hazennstuff:lights_bane": {
             "SCT": 1879.423
         },
         "hazennstuff:mage_bane": {
-            "SCT": 1050.073
+            "SCT": 1482.073
         },
         "hazennstuff:magehunter_boots": {
-            "SCT": 364.0
+            "SCT": 580.0
         },
         "hazennstuff:magehunter_chestplate": {
-            "SCT": 472.0
+            "SCT": 688.0
         },
         "hazennstuff:magehunter_helmet": {
-            "SCT": 391.0
+            "SCT": 607.0
         },
         "hazennstuff:magehunter_leggings": {
-            "SCT": 445.0
+            "SCT": 661.0
         },
         "hazennstuff:malice": {
             "SCT": 916.0
@@ -12664,7 +12667,7 @@
             "SCT": 835.7
         },
         "hazennstuff:melee_upgrade_orb": {
-            "SCT": 6974.6
+            "SCT": 7190.6
         },
         "hazennstuff:miner_boots": {
             "SCT": 132.0
@@ -12679,19 +12682,19 @@
             "SCT": 222.0
         },
         "hazennstuff:mithril_battlemage_boots": {
-            "SCT": 358.9
+            "SCT": 574.9
         },
         "hazennstuff:mithril_battlemage_chestplate": {
-            "SCT": 358.9
+            "SCT": 574.9
         },
         "hazennstuff:mithril_battlemage_helmet": {
-            "SCT": 358.9
+            "SCT": 574.9
         },
         "hazennstuff:mithril_battlemage_leggings": {
-            "SCT": 358.9
+            "SCT": 574.9
         },
         "hazennstuff:mithril_block": {
-            "SCT": 1566.0
+            "SCT": 3510.0
         },
         "hazennstuff:mossy_mud_brick_slab": {
             "SCT": 3.225
@@ -12766,64 +12769,64 @@
             "SCT": 1830.0
         },
         "hazennstuff:permafrost_fragment": {
-            "SCT": 87.188
+            "SCT": 446.062
         },
         "hazennstuff:permafrost_prince_boots": {
-            "SCT": 3359.762
+            "SCT": 7040.76
         },
         "hazennstuff:permafrost_prince_chestplate": {
-            "SCT": 5627.762
+            "SCT": 9308.76
         },
         "hazennstuff:permafrost_prince_helmet": {
-            "SCT": 4106.762
+            "SCT": 7787.76
         },
         "hazennstuff:permafrost_prince_leggings": {
-            "SCT": 4880.762
+            "SCT": 8561.76
         },
         "hazennstuff:phantasmium": {
             "SCT": 0.6
         },
         "hazennstuff:pickaxe_axe": {
-            "SCT": 6675.026
+            "SCT": 6999.026
         },
         "hazennstuff:pickaxe_axe_divine_gold": {
-            "SCT": 6737.812
+            "SCT": 7061.812
         },
         "hazennstuff:prismatic_shard": {
             "SCT": 1.6
         },
         "hazennstuff:pyrium_battlemage_boots": {
-            "SCT": 844.9
+            "SCT": 1144.9
         },
         "hazennstuff:pyrium_battlemage_chestplate": {
-            "SCT": 844.9
+            "SCT": 1144.9
         },
         "hazennstuff:pyrium_battlemage_helmet": {
-            "SCT": 844.9
+            "SCT": 1144.9
         },
         "hazennstuff:pyrium_battlemage_leggings": {
-            "SCT": 844.9
+            "SCT": 1144.9
         },
         "hazennstuff:pyrium_block": {
-            "SCT": 5400.0
+            "SCT": 8100.0
         },
         "hazennstuff:pyrium_boots": {
-            "SCT": 3610.4
+            "SCT": 3910.4
         },
         "hazennstuff:pyrium_chestplate": {
-            "SCT": 4030.4
+            "SCT": 4330.4
         },
         "hazennstuff:pyrium_helmet": {
-            "SCT": 3715.4
+            "SCT": 4015.4
         },
         "hazennstuff:pyrium_leggings": {
-            "SCT": 3925.4
+            "SCT": 4225.4
         },
         "hazennstuff:pyrium_nugget": {
-            "SCT": 66.667
+            "SCT": 100.0
         },
         "hazennstuff:radiance": {
-            "SCT": 10699.653
+            "SCT": 11920.986
         },
         "hazennstuff:radiant_crystal_boots": {
             "SCT": 201.168
@@ -12838,19 +12841,19 @@
             "SCT": 282.168
         },
         "hazennstuff:ravens_bane": {
-            "SCT": 3318.0
+            "SCT": 4218.0
         },
         "hazennstuff:raw_zenalite": {
             "SCT": 180.0
         },
         "hazennstuff:refined": {
-            "SCT": 2101.918
+            "SCT": 2641.918
         },
         "hazennstuff:reinforced": {
-            "SCT": 6046.385
+            "SCT": 7267.718
         },
         "hazennstuff:ring_of_efficiency": {
-            "SCT": 231.008
+            "SCT": 476.444
         },
         "hazennstuff:rod_of_discord": {
             "SCT": 2730.0
@@ -12868,19 +12871,19 @@
             "SCT": 118.754
         },
         "hazennstuff:sacred": {
-            "SCT": 6730.234
+            "SCT": 7162.234
         },
         "hazennstuff:sacred_robes_boots": {
-            "SCT": 1087.63
+            "SCT": 1272.13
         },
         "hazennstuff:sacred_robes_chestplate": {
-            "SCT": 1195.63
+            "SCT": 1370.192
         },
         "hazennstuff:sacred_robes_helmet": {
-            "SCT": 1114.63
+            "SCT": 1299.13
         },
         "hazennstuff:sacred_robes_leggings": {
-            "SCT": 1168.63
+            "SCT": 1353.13
         },
         "hazennstuff:scroll_sheath": {
             "SCT": 9567.341
@@ -12934,7 +12937,7 @@
             "SCT": 82.0
         },
         "hazennstuff:singularity": {
-            "SCT": 17922.709
+            "SCT": 18820.042
         },
         "hazennstuff:skyscorcher": {
             "SCT": 11635.198
@@ -12955,25 +12958,25 @@
             "SCT": 155.0
         },
         "hazennstuff:soul_legionnaire_ruler_boots": {
-            "SCT": 3928.767
+            "SCT": 4262.1
         },
         "hazennstuff:soul_legionnaire_ruler_chestplate": {
-            "SCT": 4348.767
+            "SCT": 4682.1
         },
         "hazennstuff:soul_legionnaire_ruler_helmet": {
-            "SCT": 4033.767
+            "SCT": 4367.1
         },
         "hazennstuff:soul_legionnaire_ruler_leggings": {
-            "SCT": 4243.767
+            "SCT": 4577.1
         },
         "hazennstuff:soul_reaper": {
             "SCT": 6904.823
         },
         "hazennstuff:soulcalling_scepter": {
-            "SCT": 4927.834
+            "SCT": 5294.5
         },
         "hazennstuff:spectral_pickaxe": {
-            "SCT": 3229.7
+            "SCT": 3445.7
         },
         "hazennstuff:spectral_spelunker_boots": {
             "SCT": 629.9
@@ -13012,7 +13015,7 @@
             "SCT": 185.6
         },
         "hazennstuff:strengthened": {
-            "SCT": 13269.441
+            "SCT": 14166.774
         },
         "hazennstuff:terraprisma": {
             "SCT": 11130.423
@@ -13054,7 +13057,7 @@
             "SCT": 14137.823
         },
         "hazennstuff:tyros_loot_bag": {
-            "SCT": 18293.334
+            "SCT": 18360.0
         },
         "hazennstuff:vampire_knives": {
             "SCT": 5091.373
@@ -13066,7 +13069,7 @@
             "SCT": 237.6
         },
         "hazennstuff:war_flaming_lance": {
-            "SCT": 2515.0
+            "SCT": 2815.0
         },
         "hazennstuff:white_lily_staff": {
             "SCT": 441.1
@@ -13123,19 +13126,19 @@
             "SCT": 1827.7
         },
         "hazentouvelib:cosmic_upgrade_orb": {
-            "SCT": 14910.6
+            "SCT": 15126.6
         },
         "hazentouvelib:radiance_rune": {
             "SCT": 74.9
         },
         "hazentouvelib:radiance_upgrade_orb": {
-            "SCT": 888.2
+            "SCT": 1104.2
         },
         "hazentouvelib:shadow_rune": {
             "SCT": 427.7
         },
         "hazentouvelib:shadow_upgrade_orb": {
-            "SCT": 3710.6
+            "SCT": 3926.6
         },
         "heartstone:heart_banner_pattern": {
             "SCT": 1600.772
@@ -13150,28 +13153,31 @@
             "SCT": 65.85
         },
         "irons_restrictions:common_upgrade": {
-            "SCT": 319.8
+            "SCT": 535.8
         },
         "irons_restrictions:epic_upgrade": {
-            "SCT": 1786.8
+            "SCT": 2002.8
         },
         "irons_restrictions:fragment": {
             "SCT": 77.5
         },
         "irons_restrictions:legendary_upgrade": {
-            "SCT": 3672.8
+            "SCT": 3888.8
         },
         "irons_restrictions:manuscript": {
             "SCT": 310.0
         },
         "irons_restrictions:rare_upgrade": {
-            "SCT": 816.8
+            "SCT": 1032.8
         },
         "irons_restrictions:uncommon_upgrade": {
-            "SCT": 434.8
+            "SCT": 650.8
+        },
+        "irons_restrictions:unfinished_manuscript": {
+            "SCT": 185.5
         },
         "irons_spellbooks:affinity_ring": {
-            "SCT": 57.222
+            "SCT": 61.222
         },
         "irons_spellbooks:alchemist_cauldron": {
             "SCT": 83.0
@@ -13225,7 +13231,7 @@
             "SCT": 130.7
         },
         "irons_spellbooks:blood_upgrade_orb": {
-            "SCT": 811.8
+            "SCT": 1027.8
         },
         "irons_spellbooks:blood_vial": {
             "SCT": 15.95
@@ -13240,7 +13246,7 @@
             "SCT": 25.2
         },
         "irons_spellbooks:boreal_blade": {
-            "SCT": 203.25
+            "SCT": 658.5
         },
         "irons_spellbooks:brazier": {
             "SCT": 6.5
@@ -13249,7 +13255,7 @@
             "SCT": 2.2
         },
         "irons_spellbooks:cast_time_ring": {
-            "SCT": 53.786
+            "SCT": 79.222
         },
         "irons_spellbooks:chained_book": {
             "SCT": 1060.0
@@ -13270,37 +13276,37 @@
             "SCT": 7.7
         },
         "irons_spellbooks:concentration_amulet": {
-            "SCT": 43.5
+            "SCT": 97.5
         },
         "irons_spellbooks:conjurers_talisman": {
-            "SCT": 6.222
+            "SCT": 10.222
         },
         "irons_spellbooks:cooked_ice_spider_egg": {
-            "SCT": 131.375
+            "SCT": 1088.375
         },
         "irons_spellbooks:cooldown_ring": {
-            "SCT": 3.222
+            "SCT": 7.222
         },
         "irons_spellbooks:cooldown_rune": {
             "SCT": 187.7
         },
         "irons_spellbooks:cooldown_upgrade_orb": {
-            "SCT": 1039.8
+            "SCT": 1255.8
         },
         "irons_spellbooks:copper_spell_book": {
             "SCT": 0.4
         },
         "irons_spellbooks:cryomancer_boots": {
-            "SCT": 203.45
+            "SCT": 295.7
         },
         "irons_spellbooks:cryomancer_chestplate": {
-            "SCT": 311.45
+            "SCT": 403.7
         },
         "irons_spellbooks:cryomancer_helmet": {
-            "SCT": 230.45
+            "SCT": 322.7
         },
         "irons_spellbooks:cryomancer_leggings": {
-            "SCT": 284.45
+            "SCT": 376.7
         },
         "irons_spellbooks:cultist_boots": {
             "SCT": 238.7
@@ -13363,13 +13369,13 @@
             "SCT": 326.7
         },
         "irons_spellbooks:emerald_stoneplate_ring": {
-            "SCT": 51.222
+            "SCT": 55.222
         },
         "irons_spellbooks:ender_rune": {
             "SCT": 299.7
         },
         "irons_spellbooks:ender_upgrade_orb": {
-            "SCT": 1487.8
+            "SCT": 1703.8
         },
         "irons_spellbooks:energized_core": {
             "SCT": 96.973
@@ -13381,13 +13387,13 @@
             "SCT": 299.7
         },
         "irons_spellbooks:evocation_upgrade_orb": {
-            "SCT": 1487.8
+            "SCT": 1703.8
         },
         "irons_spellbooks:evoker_spell_book": {
             "SCT": 690.0
         },
         "irons_spellbooks:expulsion_ring": {
-            "SCT": 17.722
+            "SCT": 21.722
         },
         "irons_spellbooks:fire_ale": {
             "SCT": 25.45
@@ -13396,19 +13402,19 @@
             "SCT": 247.7
         },
         "irons_spellbooks:fire_upgrade_orb": {
-            "SCT": 1279.8
+            "SCT": 1495.8
         },
         "irons_spellbooks:firefly_jar": {
             "SCT": 16.862
         },
         "irons_spellbooks:fireward_ring": {
-            "SCT": 60.722
+            "SCT": 64.722
         },
         "irons_spellbooks:frosted_helve": {
             "SCT": 298.282
         },
         "irons_spellbooks:frostward_ring": {
-            "SCT": 700.722
+            "SCT": 3575.722
         },
         "irons_spellbooks:frozen_bone": {
             "SCT": 30.0
@@ -13435,10 +13441,10 @@
             "SCT": 133.7
         },
         "irons_spellbooks:heavy_chain_necklace": {
-            "SCT": 3.222
+            "SCT": 7.222
         },
         "irons_spellbooks:hellrazor": {
-            "SCT": 675.0
+            "SCT": 975.0
         },
         "irons_spellbooks:hither_thither_wand": {
             "SCT": 86.203
@@ -13450,31 +13456,31 @@
             "SCT": 213.844
         },
         "irons_spellbooks:holy_upgrade_orb": {
-            "SCT": 1144.376
+            "SCT": 1360.376
         },
         "irons_spellbooks:ice_rune": {
-            "SCT": 95.45
+            "SCT": 187.7
         },
         "irons_spellbooks:ice_spell_book": {
-            "SCT": 98.25
+            "SCT": 391.5
         },
         "irons_spellbooks:ice_spider_egg": {
-            "SCT": 114.0
+            "SCT": 1071.0
         },
         "irons_spellbooks:ice_staff": {
-            "SCT": 995.782
+            "SCT": 3866.782
         },
         "irons_spellbooks:ice_upgrade_orb": {
-            "SCT": 670.8
+            "SCT": 1255.8
         },
         "irons_spellbooks:ice_venom_vial": {
-            "SCT": 27.95
+            "SCT": 267.2
         },
         "irons_spellbooks:icy_fang": {
-            "SCT": 82.0
+            "SCT": 800.0
         },
         "irons_spellbooks:infernal_sorcerer_chestplate": {
-            "SCT": 8444.0
+            "SCT": 8744.0
         },
         "irons_spellbooks:inscription_table": {
             "SCT": 13.65
@@ -13492,7 +13498,7 @@
             "SCT": 845.95
         },
         "irons_spellbooks:legionnaire_flamberge": {
-            "SCT": 675.0
+            "SCT": 975.0
         },
         "irons_spellbooks:lesser_spell_slot_upgrade": {
             "SCT": 153.0
@@ -13507,7 +13513,7 @@
             "SCT": 137.7
         },
         "irons_spellbooks:lightning_upgrade_orb": {
-            "SCT": 839.8
+            "SCT": 1055.8
         },
         "irons_spellbooks:magehunter": {
             "SCT": 171.4
@@ -13519,22 +13525,22 @@
             "SCT": 105.0
         },
         "irons_spellbooks:mana_upgrade_orb": {
-            "SCT": 649.8
+            "SCT": 865.8
         },
         "irons_spellbooks:mithril_ingot": {
-            "SCT": 174.0
+            "SCT": 390.0
         },
         "irons_spellbooks:mithril_weave": {
             "SCT": 44.0
         },
         "irons_spellbooks:music_disc_flame_still_burns": {
-            "SCT": 2360.0
+            "SCT": 2660.0
         },
         "irons_spellbooks:nature_rune": {
             "SCT": 115.7
         },
         "irons_spellbooks:nature_upgrade_orb": {
-            "SCT": 751.8
+            "SCT": 967.8
         },
         "irons_spellbooks:nether_brick_pillar": {
             "SCT": 0.8
@@ -13552,7 +13558,7 @@
             "SCT": 0.2
         },
         "irons_spellbooks:permafrost_shard": {
-            "SCT": 697.5
+            "SCT": 3568.5
         },
         "irons_spellbooks:plagued_boots": {
             "SCT": 223.7
@@ -13567,13 +13573,13 @@
             "SCT": 304.7
         },
         "irons_spellbooks:poisonward_ring": {
-            "SCT": 118.922
+            "SCT": 122.922
         },
         "irons_spellbooks:portal_frame": {
-            "SCT": 105.25
+            "SCT": 159.25
         },
         "irons_spellbooks:prepared_ice_spider_egg": {
-            "SCT": 131.375
+            "SCT": 1088.375
         },
         "irons_spellbooks:priest_boots": {
             "SCT": 321.844
@@ -13591,7 +13597,7 @@
             "SCT": 139.7
         },
         "irons_spellbooks:protection_upgrade_orb": {
-            "SCT": 847.8
+            "SCT": 1063.8
         },
         "irons_spellbooks:pumpkin_boots": {
             "SCT": 42.0
@@ -13606,10 +13612,10 @@
             "SCT": 42.0
         },
         "irons_spellbooks:pyrium_ingot": {
-            "SCT": 600.0
+            "SCT": 900.0
         },
         "irons_spellbooks:pyrium_staff": {
-            "SCT": 627.0
+            "SCT": 927.0
         },
         "irons_spellbooks:pyromancer_boots": {
             "SCT": 355.7
@@ -13654,19 +13660,19 @@
             "SCT": 28.286
         },
         "irons_spellbooks:silver_ring": {
-            "SCT": 3.222
+            "SCT": 7.222
         },
         "irons_spellbooks:speed_boots": {
             "SCT": 7803.0
         },
         "irons_spellbooks:spellbreaker": {
-            "SCT": 279.0
+            "SCT": 495.0
         },
         "irons_spellbooks:tarnished_helmet": {
             "SCT": 9.0
         },
         "irons_spellbooks:teleportation_amulet": {
-            "SCT": 61.222
+            "SCT": 65.222
         },
         "irons_spellbooks:timeless_slurry": {
             "SCT": 150.2
@@ -13675,10 +13681,10 @@
             "SCT": 690.0
         },
         "irons_spellbooks:twilight_gale": {
-            "SCT": 91.0
+            "SCT": 145.0
         },
         "irons_spellbooks:tyros_statue": {
-            "SCT": 601.0
+            "SCT": 901.0
         },
         "irons_spellbooks:unchained_book": {
             "SCT": 1460.0
@@ -13687,13 +13693,13 @@
             "SCT": 36.45
         },
         "irons_spellbooks:upgrade_orb": {
-            "SCT": 289.0
+            "SCT": 505.0
         },
         "irons_spellbooks:villager_spell_book": {
             "SCT": 1743.108
         },
         "irons_spellbooks:visibility_ring": {
-            "SCT": 19.502
+            "SCT": 23.502
         },
         "irons_spellbooks:wandering_magician_boots": {
             "SCT": 55.5
@@ -16902,6 +16908,9 @@
         "reliquified_artifacts:mimi_dust": {
             "SCT": 660.2
         },
+        "scrollshelf:scroll_shelf": {
+            "SCT": 178.086
+        },
         "sereneseasons:calendar": {
             "SCT": 136.6
         },
@@ -19258,7 +19267,10 @@
             "SCT": 22058.145
         },
         "stonkstimecore:stonks_temporal_chronoscope": {
-            "SCT": 35170.47
+            "SCT": 36034.47
+        },
+        "stonkstimecore:teru_teru_bozu": {
+            "SCT": 96.0
         },
         "stonkstimecore:time_gear": {
             "SCT": 21600.0
@@ -19785,6 +19797,882 @@
         "tiab:time_in_a_bottle": {
             "SCT": 29835.123
         },
+        "tide:abyss_angler": {
+            "SCT": 440.0
+        },
+        "tide:abyss_angler_bucket": {
+            "SCT": 441.0
+        },
+        "tide:abyss_bait": {
+            "SCT": 40.0
+        },
+        "tide:alpha_fish": {
+            "SCT": 3200.0
+        },
+        "tide:alpha_fish_bucket": {
+            "SCT": 3201.0
+        },
+        "tide:amber_rockfish": {
+            "SCT": 210.0
+        },
+        "tide:amber_rockfish_bucket": {
+            "SCT": 211.0
+        },
+        "tide:amethyst_bobber": {
+            "SCT": 26.186
+        },
+        "tide:anchovy": {
+            "SCT": 36.0
+        },
+        "tide:anchovy_bucket": {
+            "SCT": 37.0
+        },
+        "tide:angelfish": {
+            "SCT": 300.0
+        },
+        "tide:angelfish_bucket": {
+            "SCT": 301.0
+        },
+        "tide:anglerfish": {
+            "SCT": 300.0
+        },
+        "tide:anglerfish_bucket": {
+            "SCT": 301.0
+        },
+        "tide:angling_table": {
+            "SCT": 13.794
+        },
+        "tide:apple_bobber": {
+            "SCT": 24.9
+        },
+        "tide:aquathorn": {
+            "SCT": 1500.0
+        },
+        "tide:aquathorn_bucket": {
+            "SCT": 1501.0
+        },
+        "tide:arapaima": {
+            "SCT": 1000.0
+        },
+        "tide:arapaima_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:ash_perch": {
+            "SCT": 70.0
+        },
+        "tide:ash_perch_bucket": {
+            "SCT": 71.0
+        },
+        "tide:bait": {
+            "SCT": 2.475
+        },
+        "tide:bedrock_bug": {
+            "SCT": 120.0
+        },
+        "tide:bedrock_bug_bucket": {
+            "SCT": 121.0
+        },
+        "tide:bedrock_tetra": {
+            "SCT": 1400.0
+        },
+        "tide:bedrock_tetra_bucket": {
+            "SCT": 1401.0
+        },
+        "tide:black_bobber": {
+            "SCT": 18.9
+        },
+        "tide:black_crappie": {
+            "SCT": 60.0
+        },
+        "tide:black_crappie_bucket": {
+            "SCT": 61.0
+        },
+        "tide:blazing_fishing_rod": {
+            "SCT": 180.0
+        },
+        "tide:blazing_swordfish": {
+            "SCT": 1900.0
+        },
+        "tide:blazing_swordfish_bucket": {
+            "SCT": 1901.0
+        },
+        "tide:blossom_bass": {
+            "SCT": 1000.0
+        },
+        "tide:blossom_bass_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:blue_bobber": {
+            "SCT": 16.1
+        },
+        "tide:blue_neonfish": {
+            "SCT": 680.0
+        },
+        "tide:blue_neonfish_bucket": {
+            "SCT": 681.0
+        },
+        "tide:bluegill": {
+            "SCT": 54.0
+        },
+        "tide:bluegill_bucket": {
+            "SCT": 55.0
+        },
+        "tide:brook_trout": {
+            "SCT": 60.0
+        },
+        "tide:brook_trout_bucket": {
+            "SCT": 61.0
+        },
+        "tide:brown_bobber": {
+            "SCT": 16.1
+        },
+        "tide:bull_shark": {
+            "SCT": 1700.0
+        },
+        "tide:bull_shark_bucket": {
+            "SCT": 1701.0
+        },
+        "tide:carp": {
+            "SCT": 52.0
+        },
+        "tide:carp_bucket": {
+            "SCT": 53.0
+        },
+        "tide:catfish": {
+            "SCT": 320.0
+        },
+        "tide:catfish_bucket": {
+            "SCT": 321.0
+        },
+        "tide:cave_crawler": {
+            "SCT": 38.0
+        },
+        "tide:cave_crawler_bucket": {
+            "SCT": 39.0
+        },
+        "tide:cave_eel": {
+            "SCT": 38.0
+        },
+        "tide:cave_eel_bucket": {
+            "SCT": 39.0
+        },
+        "tide:chasm_eel": {
+            "SCT": 2000.0
+        },
+        "tide:chasm_eel_bucket": {
+            "SCT": 2001.0
+        },
+        "tide:chorus_bobber": {
+            "SCT": 17.4
+        },
+        "tide:chorus_cod": {
+            "SCT": 600.0
+        },
+        "tide:chorus_cod_bucket": {
+            "SCT": 601.0
+        },
+        "tide:climate_gauge": {
+            "SCT": 33.0
+        },
+        "tide:coelacanth": {
+            "SCT": 4800.0
+        },
+        "tide:coelacanth_bucket": {
+            "SCT": 4801.0
+        },
+        "tide:cooked_fish": {
+            "SCT": 26.0
+        },
+        "tide:cooked_fish_slice": {
+            "SCT": 13.0
+        },
+        "tide:copper_line": {
+            "SCT": 14.994
+        },
+        "tide:crimson_fangjaw": {
+            "SCT": 1200.0
+        },
+        "tide:crimson_fangjaw_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:crystal_fishing_rod": {
+            "SCT": 19.886
+        },
+        "tide:crystal_shrimp": {
+            "SCT": 480.0
+        },
+        "tide:crystal_shrimp_bucket": {
+            "SCT": 481.0
+        },
+        "tide:crystalline_carp": {
+            "SCT": 1000.0
+        },
+        "tide:crystalline_carp_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:cyan_bobber": {
+            "SCT": 16.1
+        },
+        "tide:darkness_eater": {
+            "SCT": 1800.0
+        },
+        "tide:darkness_eater_bucket": {
+            "SCT": 1801.0
+        },
+        "tide:deep_blue": {
+            "SCT": 640.0
+        },
+        "tide:deep_blue_bucket": {
+            "SCT": 641.0
+        },
+        "tide:deep_grouper": {
+            "SCT": 50.0
+        },
+        "tide:deep_grouper_bucket": {
+            "SCT": 51.0
+        },
+        "tide:depth_meter": {
+            "SCT": 84.4
+        },
+        "tide:devils_hole_pupfish": {
+            "SCT": 4200.0
+        },
+        "tide:devils_hole_pupfish_bucket": {
+            "SCT": 4201.0
+        },
+        "tide:diamond_bobber": {
+            "SCT": 120.9
+        },
+        "tide:diamond_fishing_rod": {
+            "SCT": 114.6
+        },
+        "tide:diamond_line": {
+            "SCT": 219.0
+        },
+        "tide:dragon_fish": {
+            "SCT": 5200.0
+        },
+        "tide:dragon_fish_bucket": {
+            "SCT": 5201.0
+        },
+        "tide:dragonfin_boots": {
+            "SCT": 8215.2
+        },
+        "tide:dripstone_darter": {
+            "SCT": 360.0
+        },
+        "tide:dripstone_darter_bucket": {
+            "SCT": 361.0
+        },
+        "tide:duck_bobber": {
+            "SCT": 33.9
+        },
+        "tide:dutchman_sock": {
+            "SCT": 1400.0
+        },
+        "tide:dutchman_sock_bucket": {
+            "SCT": 1401.0
+        },
+        "tide:echo_bobber": {
+            "SCT": 615.9
+        },
+        "tide:echo_fishing_rod": {
+            "SCT": 900.0
+        },
+        "tide:echo_snapper": {
+            "SCT": 1700.0
+        },
+        "tide:echo_snapper_bucket": {
+            "SCT": 1701.0
+        },
+        "tide:elytrout": {
+            "SCT": 1400.0
+        },
+        "tide:elytrout_bucket": {
+            "SCT": 1401.0
+        },
+        "tide:ember_koi": {
+            "SCT": 64.0
+        },
+        "tide:ember_koi_bucket": {
+            "SCT": 65.0
+        },
+        "tide:enchanted_golden_apple_bobber": {
+            "SCT": 4385.9
+        },
+        "tide:enchanted_pocket_watch": {
+            "SCT": 4957.0
+        },
+        "tide:ender_glider": {
+            "SCT": 700.0
+        },
+        "tide:ender_glider_bucket": {
+            "SCT": 701.0
+        },
+        "tide:enderfin": {
+            "SCT": 190.0
+        },
+        "tide:enderfin_bucket": {
+            "SCT": 191.0
+        },
+        "tide:endergazer": {
+            "SCT": 700.0
+        },
+        "tide:endergazer_bucket": {
+            "SCT": 701.0
+        },
+        "tide:feather_bobber": {
+            "SCT": 18.9
+        },
+        "tide:fiery_hook": {
+            "SCT": 99.0
+        },
+        "tide:fish_bone": {
+            "SCT": 1.0
+        },
+        "tide:fish_display": {
+            "SCT": 7.7
+        },
+        "tide:fish_finder": {
+            "SCT": 347.856
+        },
+        "tide:fish_satchel": {
+            "SCT": 66.0
+        },
+        "tide:fish_slice": {
+            "SCT": 13.0
+        },
+        "tide:fishing_hook": {
+            "SCT": 4.2
+        },
+        "tide:fishing_journal": {
+            "SCT": 30.6
+        },
+        "tide:fishing_line": {
+            "SCT": 9.0
+        },
+        "tide:fishy_note": {
+            "SCT": 180.0
+        },
+        "tide:flounder": {
+            "SCT": 50.0
+        },
+        "tide:flounder_bucket": {
+            "SCT": 51.0
+        },
+        "tide:frostbite_flounder": {
+            "SCT": 1200.0
+        },
+        "tide:frostbite_flounder_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:gilded_minnow": {
+            "SCT": 1500.0
+        },
+        "tide:gilded_minnow_bucket": {
+            "SCT": 1501.0
+        },
+        "tide:glowfish": {
+            "SCT": 380.0
+        },
+        "tide:glowfish_bucket": {
+            "SCT": 381.0
+        },
+        "tide:golden_apple_bobber": {
+            "SCT": 234.9
+        },
+        "tide:golden_bobber": {
+            "SCT": 42.15
+        },
+        "tide:golden_fishing_rod": {
+            "SCT": 35.85
+        },
+        "tide:golden_line": {
+            "SCT": 61.5
+        },
+        "tide:grassy_bobber": {
+            "SCT": 16.1
+        },
+        "tide:gray_bobber": {
+            "SCT": 16.1
+        },
+        "tide:great_white_shark": {
+            "SCT": 1700.0
+        },
+        "tide:great_white_shark_bucket": {
+            "SCT": 1701.0
+        },
+        "tide:green_bobber": {
+            "SCT": 16.1
+        },
+        "tide:grilled_tuna": {
+            "SCT": 30.0
+        },
+        "tide:guppy": {
+            "SCT": 320.0
+        },
+        "tide:guppy_bucket": {
+            "SCT": 321.0
+        },
+        "tide:heart_bobber": {
+            "SCT": 3175.9
+        },
+        "tide:honeycomb_fishing_rod": {
+            "SCT": 300.0
+        },
+        "tide:incandescent_bait": {
+            "SCT": 45.0
+        },
+        "tide:incandescent_larva": {
+            "SCT": 180.0
+        },
+        "tide:incandescent_larva_bucket": {
+            "SCT": 181.0
+        },
+        "tide:inferno_guppy": {
+            "SCT": 1200.0
+        },
+        "tide:inferno_guppy_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:iron_bobber": {
+            "SCT": 33.9
+        },
+        "tide:iron_fishing_rod": {
+            "SCT": 27.6
+        },
+        "tide:iron_line": {
+            "SCT": 45.0
+        },
+        "tide:iron_tetra": {
+            "SCT": 380.0
+        },
+        "tide:iron_tetra_bucket": {
+            "SCT": 381.0
+        },
+        "tide:jelly_torch": {
+            "SCT": 125.0
+        },
+        "tide:judgment_fish": {
+            "SCT": 640.0
+        },
+        "tide:judgment_fish_bucket": {
+            "SCT": 641.0
+        },
+        "tide:lapis_lanternfish": {
+            "SCT": 500.0
+        },
+        "tide:lapis_lanternfish_bucket": {
+            "SCT": 501.0
+        },
+        "tide:large_cooked_fish": {
+            "SCT": 860.0
+        },
+        "tide:largemouth_bass": {
+            "SCT": 40.0
+        },
+        "tide:largemouth_bass_bucket": {
+            "SCT": 41.0
+        },
+        "tide:lavaproof_hook": {
+            "SCT": 35.25
+        },
+        "tide:lichen_bobber": {
+            "SCT": 16.1
+        },
+        "tide:light_blue_bobber": {
+            "SCT": 16.1
+        },
+        "tide:light_gray_bobber": {
+            "SCT": 16.1
+        },
+        "tide:lime_bobber": {
+            "SCT": 16.1
+        },
+        "tide:lucky_bait": {
+            "SCT": 14.988
+        },
+        "tide:luminescent_jellyfish": {
+            "SCT": 1000.0
+        },
+        "tide:luminescent_jellyfish_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:lunar_calendar": {
+            "SCT": 19.48
+        },
+        "tide:mackerel": {
+            "SCT": 26.0
+        },
+        "tide:mackerel_bucket": {
+            "SCT": 27.0
+        },
+        "tide:magenta_bobber": {
+            "SCT": 16.1
+        },
+        "tide:magma_mackerel": {
+            "SCT": 68.0
+        },
+        "tide:magma_mackerel_bucket": {
+            "SCT": 69.0
+        },
+        "tide:magnetic_bait": {
+            "SCT": 12.55
+        },
+        "tide:mahi_mahi": {
+            "SCT": 1000.0
+        },
+        "tide:mahi_mahi_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:manta_ray": {
+            "SCT": 900.0
+        },
+        "tide:manta_ray_bucket": {
+            "SCT": 901.0
+        },
+        "tide:mantyvern": {
+            "SCT": 2000.0
+        },
+        "tide:mantyvern_bucket": {
+            "SCT": 2001.0
+        },
+        "tide:marstilus": {
+            "SCT": 1600.0
+        },
+        "tide:marstilus_bucket": {
+            "SCT": 1601.0
+        },
+        "tide:midas_fish": {
+            "SCT": 3600.0
+        },
+        "tide:midas_fish_bucket": {
+            "SCT": 3601.0
+        },
+        "tide:midas_fishing_rod": {
+            "SCT": 3638.85
+        },
+        "tide:mirage_catfish": {
+            "SCT": 1300.0
+        },
+        "tide:mirage_catfish_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:mooneye": {
+            "SCT": 1600.0
+        },
+        "tide:mooneye_bucket": {
+            "SCT": 1601.0
+        },
+        "tide:nautilus_bobber": {
+            "SCT": 375.9
+        },
+        "tide:nephrosilu": {
+            "SCT": 1300.0
+        },
+        "tide:nephrosilu_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:neptune_koi": {
+            "SCT": 1900.0
+        },
+        "tide:neptune_koi_bucket": {
+            "SCT": 1901.0
+        },
+        "tide:netherite_bobber": {
+            "SCT": 1720.9
+        },
+        "tide:netherite_fishing_rod": {
+            "SCT": 2554.8
+        },
+        "tide:obsidian_crate": {
+            "SCT": 1000.0
+        },
+        "tide:obsidian_fragment": {
+            "SCT": 1.0
+        },
+        "tide:obsidian_pike": {
+            "SCT": 490.0
+        },
+        "tide:obsidian_pike_bucket": {
+            "SCT": 491.0
+        },
+        "tide:ocean_perch": {
+            "SCT": 30.0
+        },
+        "tide:ocean_perch_bucket": {
+            "SCT": 31.0
+        },
+        "tide:orange_bobber": {
+            "SCT": 16.1
+        },
+        "tide:pale_clubfish": {
+            "SCT": 160.0
+        },
+        "tide:pale_clubfish_bucket": {
+            "SCT": 161.0
+        },
+        "tide:pearl_bobber": {
+            "SCT": 73.9
+        },
+        "tide:pentapus": {
+            "SCT": 1400.0
+        },
+        "tide:pentapus_bucket": {
+            "SCT": 1401.0
+        },
+        "tide:permafrost_hook": {
+            "SCT": 175.5
+        },
+        "tide:pike": {
+            "SCT": 60.0
+        },
+        "tide:pike_bucket": {
+            "SCT": 61.0
+        },
+        "tide:pink_bobber": {
+            "SCT": 16.1
+        },
+        "tide:pluto_snail": {
+            "SCT": 1600.0
+        },
+        "tide:pluto_snail_bucket": {
+            "SCT": 1601.0
+        },
+        "tide:pocket_watch": {
+            "SCT": 157.0
+        },
+        "tide:prismarine_fishing_rod": {
+            "SCT": 600.0
+        },
+        "tide:purple_bobber": {
+            "SCT": 16.1
+        },
+        "tide:purpur_crate": {
+            "SCT": 1500.0
+        },
+        "tide:rainbow_trout": {
+            "SCT": 42.0
+        },
+        "tide:rainbow_trout_bucket": {
+            "SCT": 43.0
+        },
+        "tide:red_40": {
+            "SCT": 1300.0
+        },
+        "tide:red_40_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:red_bobber": {
+            "SCT": 16.1
+        },
+        "tide:red_snapper": {
+            "SCT": 30.0
+        },
+        "tide:red_snapper_bucket": {
+            "SCT": 31.0
+        },
+        "tide:sailfish": {
+            "SCT": 860.0
+        },
+        "tide:sailfish_bucket": {
+            "SCT": 861.0
+        },
+        "tide:sand_tiger_shark": {
+            "SCT": 1200.0
+        },
+        "tide:sand_tiger_shark_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:saturn_cuttlefish": {
+            "SCT": 1700.0
+        },
+        "tide:saturn_cuttlefish_bucket": {
+            "SCT": 1701.0
+        },
+        "tide:shadow_shark": {
+            "SCT": 2000.0
+        },
+        "tide:shadow_shark_bucket": {
+            "SCT": 2001.0
+        },
+        "tide:shadow_snapper": {
+            "SCT": 48.0
+        },
+        "tide:shadow_snapper_bucket": {
+            "SCT": 49.0
+        },
+        "tide:shooting_starfish": {
+            "SCT": 4800.0
+        },
+        "tide:shooting_starfish_bucket": {
+            "SCT": 4801.0
+        },
+        "tide:sleepy_carp": {
+            "SCT": 110.0
+        },
+        "tide:sleepy_carp_bucket": {
+            "SCT": 111.0
+        },
+        "tide:slimy_salmon": {
+            "SCT": 1200.0
+        },
+        "tide:slimy_salmon_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:small_cooked_fish": {
+            "SCT": 36.0
+        },
+        "tide:smallmouth_bass": {
+            "SCT": 56.0
+        },
+        "tide:smallmouth_bass_bucket": {
+            "SCT": 57.0
+        },
+        "tide:snatcher_squid": {
+            "SCT": 1800.0
+        },
+        "tide:snatcher_squid_bucket": {
+            "SCT": 1801.0
+        },
+        "tide:snook": {
+            "SCT": 38.0
+        },
+        "tide:snook_bucket": {
+            "SCT": 39.0
+        },
+        "tide:soulscale": {
+            "SCT": 1200.0
+        },
+        "tide:soulscale_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:spore_stalker": {
+            "SCT": 1300.0
+        },
+        "tide:spore_stalker_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:starlight_bow": {
+            "SCT": 4809.6
+        },
+        "tide:stone_fishing_rod": {
+            "SCT": 6.6
+        },
+        "tide:sturgeon": {
+            "SCT": 1300.0
+        },
+        "tide:sturgeon_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:sun_emblem": {
+            "SCT": 2200.0
+        },
+        "tide:sun_emblem_bucket": {
+            "SCT": 2201.0
+        },
+        "tide:sunflower_fishing_rod": {
+            "SCT": 450.0
+        },
+        "tide:swordfish": {
+            "SCT": 1000.0
+        },
+        "tide:swordfish_bucket": {
+            "SCT": 1001.0
+        },
+        "tide:tuna": {
+            "SCT": 30.0
+        },
+        "tide:tuna_bucket": {
+            "SCT": 31.0
+        },
+        "tide:twilight_hook": {
+            "SCT": 189.0
+        },
+        "tide:uranias_pisces": {
+            "SCT": 1700.0
+        },
+        "tide:uranias_pisces_bucket": {
+            "SCT": 1701.0
+        },
+        "tide:vengeance": {
+            "SCT": 1200.0
+        },
+        "tide:vengeance_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:village_fishing_rod": {
+            "SCT": 600.0
+        },
+        "tide:violet_carp": {
+            "SCT": 640.0
+        },
+        "tide:violet_carp_bucket": {
+            "SCT": 641.0
+        },
+        "tide:void_hook": {
+            "SCT": 215.0
+        },
+        "tide:voidseeker": {
+            "SCT": 4000.0
+        },
+        "tide:voidseeker_bucket": {
+            "SCT": 4001.0
+        },
+        "tide:volcano_tuna": {
+            "SCT": 540.0
+        },
+        "tide:volcano_tuna_bucket": {
+            "SCT": 541.0
+        },
+        "tide:walleye": {
+            "SCT": 320.0
+        },
+        "tide:walleye_bucket": {
+            "SCT": 321.0
+        },
+        "tide:warped_guppy": {
+            "SCT": 1200.0
+        },
+        "tide:warped_guppy_bucket": {
+            "SCT": 1201.0
+        },
+        "tide:weather_radio": {
+            "SCT": 53.976
+        },
+        "tide:white_bobber": {
+            "SCT": 16.1
+        },
+        "tide:white_crappie": {
+            "SCT": 52.0
+        },
+        "tide:white_crappie_bucket": {
+            "SCT": 53.0
+        },
+        "tide:windbass": {
+            "SCT": 1600.0
+        },
+        "tide:windbass_bucket": {
+            "SCT": 1601.0
+        },
+        "tide:witherfin": {
+            "SCT": 1300.0
+        },
+        "tide:witherfin_bucket": {
+            "SCT": 1301.0
+        },
+        "tide:wooden_crate": {
+            "SCT": 3.6
+        },
+        "tide:yellow_bobber": {
+            "SCT": 16.1
+        },
+        "tide:yellow_perch": {
+            "SCT": 40.0
+        },
+        "tide:yellow_perch_bucket": {
+            "SCT": 41.0
+        },
         "travelerscompass:travelerscompass": {
             "SCT": 26651.988
         },
@@ -19796,6 +20684,9 @@
         },
         "vista:mirror": {
             "SCT": 601.6
+        },
+        "vista:projector": {
+            "SCT": 796.4
         },
         "vista:television": {
             "SCT": 200.616
