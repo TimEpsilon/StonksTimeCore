@@ -6,6 +6,7 @@ import com.github.timepsilon.block.entity.client.SlotMachineRenderer;
 import com.github.timepsilon.block.entity.server.SlotMachineEntity;
 import com.github.timepsilon.client.gui.overlay.MoneyGraphOverlay;
 import com.github.timepsilon.client.gui.overlay.TimerOverlay;
+import com.github.timepsilon.client.gui.screamer.DebtCollectorScreamer;
 import com.github.timepsilon.create.STCPartialModels;
 import com.github.timepsilon.entity.ModEntities;
 import com.github.timepsilon.entity.client.DebtCollectorRenderer;
@@ -60,6 +61,7 @@ public class ClientEventsManager {
     public static void onRegisterOverlay(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.TITLE, ResourceLocation.fromNamespaceAndPath(Core.MODID,"timer_overlay"), TimerOverlay.instance);
         event.registerAbove(VanillaGuiLayers.TAB_LIST, ResourceLocation.fromNamespaceAndPath(Core.MODID,"money_graph"), MoneyGraphOverlay.instance);
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(Core.MODID,"debt_collector_screamer"), DebtCollectorScreamer.INSTANCE);
     }
 
     @SubscribeEvent

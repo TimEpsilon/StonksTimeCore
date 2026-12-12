@@ -51,11 +51,19 @@ public class DebtCollectorEntity extends PathfinderMob {
     /** Every this many ticks, the collector must have walked at least {@link #STUCK_MIN_MOVE} blocks */
     private static final int STUCK_CHECK_TICKS = 100;
     private static final double STUCK_MIN_MOVE = 1.5;
+    /** Stuck this many times: walls no longer stop it, hiding in a box of blocks does not save the player */
+    private static final int STUCK_BEFORE_PHASING = 2;
+    /** Blocks per tick when walking through walls (about a zombie walking) */
+    private static final double PHASING_SPEED = 0.11;
 
     @Nullable
     private UUID targetId;
     private Vec3 lastCheckpoint = Vec3.ZERO;
     private int age = 0;
+    /** How many times it got stuck since it showed up for the first time; never reset by a relocation */
+    private int stuckCount = 0;
+    /** Walking through the walls, straight to its target */
+    private boolean phasing = false;
     /** Whether the RUN title was shown since this collector showed up */
     private boolean runShown = false;
     /** Ticks before the next distant cue, footstep and heartbeat */
@@ -101,6 +109,18 @@ public class DebtCollectorEntity extends PathfinderMob {
         this.runShown = false;
         this.nextCue = 60 + this.random.nextInt(100);
         this.getNavigation().stop();
+        setPhasing(false);
+    }
+
+    public boolean isPhasing() {
+        return phasing;
+    }
+
+    private void setPhasing(boolean phasing) {
+        this.phasing = phasing;
+        this.noPhysics = phasing;
+        this.setNoGravity(phasing);
+        if (phasing) this.getNavigation().stop();
     }
 
     @Override
@@ -130,22 +150,39 @@ public class DebtCollectorEntity extends PathfinderMob {
             DebtCollectorManager.relocate(target, this);
             return;
         }
-        if (age % STUCK_CHECK_TICKS == 0) {
+        if (!phasing && age % STUCK_CHECK_TICKS == 0) {
             boolean stuck = this.position().distanceTo(lastCheckpoint) < STUCK_MIN_MOVE;
             lastCheckpoint = this.position();
-            if (stuck) {
+            if (stuck && ++stuckCount >= STUCK_BEFORE_PHASING) {
+                // Walled in, out of reach, on a pillar...: it comes anyway, through the blocks
+                setPhasing(true);
+                playFrom(target, this.position().subtract(target.position()).normalize(), Math.min(distance, 6),
+                        sound(SoundEvents.SCULK_SHRIEKER_SHRIEK), 1.0f, 0.5f);
+            } else if (stuck) {
                 DebtCollectorManager.relocate(target, this);
                 return;
             }
         }
 
-        // Walks to the player, a bit faster once close
-        double speed = STCConfigServer.CONFIG.DEBT_COLLECTOR_SPEED.get();
-        if (this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) != speed) {
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
-        }
-        if (age % 10 == 1) {
-            this.getNavigation().moveTo(target, distance <= RUN_DISTANCE ? 1.3 : 1.0);
+        if (phasing) {
+            // Straight to the player, walls and air alike
+            Vec3 to = target.position().subtract(this.position());
+            double step = PHASING_SPEED * (distance <= RUN_DISTANCE ? 1.3 : 1.0);
+            Vec3 move = to.length() <= step ? to : to.normalize().scale(step);
+            this.setDeltaMovement(move);
+            this.setPos(this.getX() + move.x, this.getY() + move.y, this.getZ() + move.z);
+            this.setYRot((float) (Math.atan2(to.z, to.x) * 180 / Math.PI) - 90);
+            this.yBodyRot = this.getYRot();
+            this.yHeadRot = this.getYRot();
+        } else {
+            // Walks to the player, a bit faster once close
+            double speed = STCConfigServer.CONFIG.DEBT_COLLECTOR_SPEED.get();
+            if (this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) != speed) {
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+            }
+            if (age % 10 == 1) {
+                this.getNavigation().moveTo(target, distance <= RUN_DISTANCE ? 1.3 : 1.0);
+            }
         }
 
         haunt(target, distance);
@@ -217,6 +254,17 @@ public class DebtCollectorEntity extends PathfinderMob {
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
         return targetId != null && targetId.equals(player.getUUID());
+    }
+
+    // Walking through walls: blocks do not push it out
+    @Override
+    protected void moveTowardsClosestSpace(double x, double y, double z) {
+        if (!phasing) super.moveTowardsClosestSpace(x, y, z);
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (!phasing) super.travel(travelVector);
     }
 
     // Never saved: the manager spawns a new one when needed

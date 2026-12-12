@@ -4,11 +4,13 @@ import com.github.timepsilon.Core;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.entity.ModEntities;
 import com.github.timepsilon.entity.custom.DebtCollectorEntity;
+import com.github.timepsilon.packets.server.DebtCollectorScreamerPacket;
 import com.github.timepsilon.time.PlayerOutData;
 import com.github.timepsilon.utils.HealthUtils;
 import com.github.timepsilon.utils.TimeUtils;
 import dev.ithundxr.createnumismatics.Numismatics;
 import dev.ithundxr.createnumismatics.content.backend.BankAccount;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +25,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
@@ -83,6 +87,9 @@ public final class DebtCollectorManager {
     }
 
     private static final Map<UUID, Hunt> HUNTS = new HashMap<>();
+    /** Caught players, and the game time at which they die, once the screamer is over */
+    private static final Map<UUID, Long> PENDING_DEATHS = new HashMap<>();
+    private static final int SCREAMER_TICKS = 32;
     /** Game time at which the next bankrupt hunt of each bankrupt player starts */
     private static final Map<UUID, Long> NEXT_HUNT = new HashMap<>();
     /** The last day a night hunt was rolled */
@@ -90,10 +97,33 @@ public final class DebtCollectorManager {
 
     private DebtCollectorManager() {}
 
+    /** Kills the caught players once their screamer is over */
+    private static void killCaught(MinecraftServer server, long now) {
+        if (PENDING_DEATHS.isEmpty()) return;
+        Iterator<Map.Entry<UUID, Long>> it = PENDING_DEATHS.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<UUID, Long> entry = it.next();
+            if (now < entry.getValue()) continue;
+            it.remove();
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+            if (player == null || !player.isAlive()) continue; // gone or already dead: the penalty was taken anyway
+            DebtCollectorEntity.playFrom(player, Vec3.ZERO, 0, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WARDEN_SONIC_BOOM), 1.0f, 0.5f);
+            DamageSource source = new DamageSource(server.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DEBT_COLLECTOR_DAMAGE));
+            player.hurt(source, HealthUtils.LETHAL_DAMAGE);
+        }
+    }
+
+    /** Whether the player was caught and is about to die */
+    public static boolean isBeingCollected(UUID uuid) {
+        return PENDING_DEATHS.containsKey(uuid);
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         long now = server.overworld().getGameTime();
+        killCaught(server, now);
         if (now % 20 != 0) return;
 
         if (!STCConfigServer.CONFIG.DEBT_COLLECTOR_ENABLED.getAsBoolean()) {
@@ -117,7 +147,7 @@ public final class DebtCollectorManager {
             Long next = NEXT_HUNT.get(uuid);
             if (next == null) {
                 NEXT_HUNT.put(uuid, now + cooldown(random));
-            } else if (now >= next && !HUNTS.containsKey(uuid)) {
+            } else if (now >= next && !HUNTS.containsKey(uuid) && !PENDING_DEATHS.containsKey(uuid)) {
                 startHunt(player, HuntType.BANKRUPT, -1);
             }
         }
@@ -327,14 +357,14 @@ public final class DebtCollectorManager {
         }
         Core.LOGGER.info("The Debt Collector caught {} ({})", player.getGameProfile().getName(), hunt.type);
 
-        DebtCollectorEntity.playFrom(player, Vec3.ZERO, 0, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WARDEN_SONIC_BOOM), 1.0f, 0.5f);
+        // Its face, full screen: the player is frozen and dies once the screamer is over (the death screen would hide it)
+        CatnipServices.NETWORK.sendToClient(player, new DebtCollectorScreamerPacket());
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SCREAMER_TICKS + 20, 9, false, false, false));
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, SCREAMER_TICKS + 20, 0, false, false, false));
+        PENDING_DEATHS.put(player.getUUID(), server.overworld().getGameTime() + SCREAMER_TICKS);
         player.sendSystemMessage(Component.translatable("info.stonkstimecore.debt_collector.caught",
                         TimeUtils.secondsToTime(STCConfigServer.CONFIG.DEBT_COLLECTOR_PENALTY.getAsInt()))
                 .withStyle(ChatFormatting.DARK_RED));
-
-        DamageSource source = new DamageSource(server.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                .getHolderOrThrow(DEBT_COLLECTOR_DAMAGE));
-        player.hurt(source, HealthUtils.LETHAL_DAMAGE);
 
         // The next visit, if still bankrupt
         NEXT_HUNT.put(player.getUUID(), server.overworld().getGameTime() + cooldown(player.getRandom()));
@@ -362,6 +392,7 @@ public final class DebtCollectorManager {
     public static void onServerStopped(ServerStoppedEvent event) {
         HUNTS.clear();
         NEXT_HUNT.clear();
+        PENDING_DEATHS.clear();
         lastNightRolled = -1;
     }
 }

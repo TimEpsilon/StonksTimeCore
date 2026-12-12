@@ -362,4 +362,38 @@ public class BankruptcyGameTests {
                 })
                 .thenSucceed();
     }
+
+    /** Walled in with blocks: the collector gets stuck, then walks through the walls and catches the player anyway */
+    @GameTest(template = FLOOR, timeoutTicks = 4000, batch = "bunker")
+    public static void bunkerDoesNotSave(GameTestHelper helper) {
+        ServerPlayer player = mockPlayer(helper, UUID.randomUUID(), "qualif_bunker");
+        helper.onEachTick(() -> { if (player.isAlive()) player.doTick(); });
+        PlayerOutData out = PlayerOutData.getPlayerOutData(helper.getLevel().getServer());
+        long[] caughtAt = {-1};
+
+        // A glass box around the player, roof and floor included
+        net.minecraft.core.BlockPos feet = player.blockPosition();
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+            if (dx == 0 && dz == 0 && (dy == 0 || dy == 1)) continue;
+            helper.getLevel().setBlockAndUpdate(feet.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState());
+        }
+        PlayerOutHandler.setOut(player, true);
+
+        helper.startSequence()
+                .thenExecute(() -> DebtCollectorManager.startHunt(player, DebtCollectorManager.HuntType.BANKRUPT, -1))
+                .thenWaitUntil(() -> check(collectorsOf(helper, player).stream().anyMatch(DebtCollectorEntity::isPhasing),
+                        "the collector must end up walking through the walls"))
+                .thenWaitUntil(() -> {
+                    check(DebtCollectorManager.isBeingCollected(player.getUUID()) || !player.isAlive(), "not caught yet");
+                    if (caughtAt[0] < 0) caughtAt[0] = helper.getTick();
+                })
+                .thenExecute(() -> check(player.isAlive(), "the player must stay alive during the screamer"))
+                .thenWaitUntil(() -> check(!player.isAlive(), "the caught player must die after the screamer"))
+                .thenExecute(() -> {
+                    check(helper.getTick() - caughtAt[0] >= 25, "the death must wait for the screamer, waited " + (helper.getTick() - caughtAt[0]));
+                    check(out.isOut(player.getUUID()), "still bankrupt");
+                    logout(player);
+                })
+                .thenSucceed();
+    }
 }
