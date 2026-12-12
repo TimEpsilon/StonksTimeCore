@@ -22,7 +22,7 @@
     {
       "type": "patchouli:text",
       "title": "Le Collecteur",
-      "text": "Un homme en costume apparaît parfois à l'horizon et marche vers vous. Vous seul le voyez. Il ne meurt pas. S'il vous attrape, vous mourez et votre dette augmente de $(4)2 h$(). Quand vous lisez $(4)COURS$(), il est trop tard pour réfléchir.$(br2)Certaines nuits, il vient aussi pour ceux qui ne sont pas encore en faillite."
+      "text": "Un homme en costume apparaît parfois à l'horizon et marche vers vous. Vous seul le voyez. Il ne meurt pas, et les murs ne l'arrêtent pas. S'il vous attrape, vous mourez et votre dette augmente de $(4)2 h$(). Quand vous lisez $(4)COURS$(), il est trop tard pour réfléchir.$(br2)Certaines nuits, il vient aussi pour ceux qui ne sont pas encore en faillite."
     },
     {
       "type": "patchouli:text",

@@ -22,7 +22,7 @@
     {
       "type": "patchouli:text",
       "title": "The Collector",
-      "text": "A man in a suit sometimes shows up on the horizon and walks to you. Only you can see him. He cannot die. If he catches you, you die and your debt grows by $(4)2h$(). When you read $(4)RUN$(), it is too late to think.$(br2)Some nights, he also comes for those who are not bankrupt yet."
+      "text": "A man in a suit sometimes shows up on the horizon and walks to you. Only you can see him. He cannot die, and walls do not stop him. If he catches you, you die and your debt grows by $(4)2h$(). When you read $(4)RUN$(), it is too late to think.$(br2)Some nights, he also comes for those who are not bankrupt yet."
     },
     {
       "type": "patchouli:text",
