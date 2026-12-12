@@ -10,6 +10,8 @@ import com.github.timepsilon.packets.server.IsOutPacket;
 import com.github.timepsilon.packets.server.PlayersAreOutPacket;
 import com.github.timepsilon.sounds.ModSounds;
 import com.github.timepsilon.time.client.ClientOutState;
+import dev.ithundxr.createnumismatics.Numismatics;
+import dev.ithundxr.createnumismatics.content.backend.BankAccount;
 import dev.ithundxr.createnumismatics.registry.NumismaticsBlocks;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
@@ -59,10 +61,12 @@ public class PlayerOutHandler {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server != null) {
             PlayerOutData timer = PlayerOutData.getPlayerOutData(server);
+            boolean wasOut = timer.isOut(uuid);
             timer.setOut(uuid, out);
             String username = UsernameCache.getLastKnownUsername(uuid);
 
-            if (out) {
+            // Only a player who was not bankrupt yet goes bankrupt: setting it twice must not restart the debt
+            if (out && !wasOut) {
                 Core.LOGGER.info("{} is out of time", username);
 
                 for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -76,8 +80,17 @@ public class PlayerOutHandler {
                 server.overworld().playSound(null, 0,0,0, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 10000.0f, 0.6f);
                 server.overworld().playSound(null, 0,0,0, ModSounds.TIME_OUT.value(), SoundSource.PLAYERS, 10000.0f, 0.8f);
 
+                // Bankrupt means nothing left: money still on the account (an admin making a player bankrupt) is lost,
+                // instead of paying the debt back on the next tick and getting the player out right away
+                Numismatics.BANK.getOrCreateAccount(uuid, BankAccount.Type.PLAYER).setBalance(0);
+
                 // Add debt to player (works both online and offline)
                 DebtHandler.startDebt(server, uuid);
+
+                // An offline player has their items pawned when they come back
+                if (server.getPlayerList().getPlayer(uuid) == null) {
+                    DebtData.getPlayerDebtData(server).setPendingConfiscation(uuid, true);
+                }
             }
         } else {
             Core.LOGGER.error("Player status couldn't be set to out : server is null");
@@ -92,10 +105,11 @@ public class PlayerOutHandler {
      * @param player : an online server player
      */
     public static void setOut(ServerPlayer player, boolean out) {
+        boolean wasOut = PlayerOutData.getPlayerOutData(player.server).isOut(player.getUUID());
         setOut(player.getUUID(), out);
 
-        // Vault items
-        confiscate(player);
+        // Vault items, only when going bankrupt (not when getting out of it, nor when already bankrupt)
+        if (out && !wasOut) confiscate(player);
 
         // Updates the "semi-transparent" list to every player
         Set<UUID> playerOutSet = PlayersAreOutPacket.getOutPlayers(player.server);
@@ -157,6 +171,19 @@ public class PlayerOutHandler {
         // If out, set HP to low
         if (timer.isOut(player.getUUID())) {
             setLowHp(player);
+
+            DebtData debtData = DebtData.getPlayerDebtData(level);
+            // Bankrupt before the debt system: they get the debt they never had
+            if (!debtData.hasDebt(player.getUUID())) {
+                Core.LOGGER.info("{} was bankrupt before the debt system, starting their debt", player.getGameProfile().getName());
+                DebtHandler.startDebt(level, player.getUUID());
+                debtData.setPendingConfiscation(player.getUUID(), true);
+            }
+            // Made bankrupt while offline: their items are pawned now
+            if (debtData.isPendingConfiscation(player.getUUID())) {
+                debtData.setPendingConfiscation(player.getUUID(), false);
+                confiscate(player);
+            }
         }
 
         // Send the list of out players to a joining player

@@ -1,5 +1,6 @@
 package com.github.timepsilon.client.gui.overlay;
 
+import com.github.timepsilon.client.gui.ad.AdCountdown;
 import com.github.timepsilon.config.STCConfigServer;
 import com.github.timepsilon.mobeffect.ModMobEffects;
 import com.github.timepsilon.utils.TimeUtils;
@@ -81,6 +82,8 @@ public class TimerOverlay implements LayeredDraw.Layer {
         drawStatusRow(guiGraphics, minecraft, panelX, moneyRowY, MONEY_ICON, moneyText, moneyColor);
 
         int topRowY = showGrace ? graceRowY : timeRowY;
+        // "Ad in 10 s", right above the top row
+        AdCountdown.render(guiGraphics, font, width - EDGE_MARGIN, topRowY - ROW_SPACING);
         if (!timeInfo.isEmpty()) manageNotifications(guiGraphics, height, topRowY, panelWidth, font, minecraft);
     }
 

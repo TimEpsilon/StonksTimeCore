@@ -8,6 +8,7 @@ import com.github.timepsilon.client.gui.overlay.MoneyGraphOverlay;
 import com.github.timepsilon.client.gui.overlay.TimerOverlay;
 import com.github.timepsilon.create.STCPartialModels;
 import com.github.timepsilon.entity.ModEntities;
+import com.github.timepsilon.entity.client.DebtCollectorRenderer;
 import com.github.timepsilon.entity.client.PotionMagicProjectileRenderer;
 import com.github.timepsilon.entity.client.TimeGearRenderer;
 import com.github.timepsilon.entity.custom.TimeGearEntity;
@@ -50,6 +51,7 @@ public class ClientEventsManager {
 
         EntityRenderers.register(ModEntities.TIME_GEAR.get(), TimeGearRenderer::new);
         EntityRenderers.register(ModEntities.POTION_MAGIC_PROJECTILE.get(), PotionMagicProjectileRenderer::new);
+        EntityRenderers.register(ModEntities.DEBT_COLLECTOR.get(), DebtCollectorRenderer::new);
 
         BlockEntityRenderers.register(ModBlockEntities.SLOT_MACHINE_ENTITY.get(), SlotMachineRenderer::new);
     }

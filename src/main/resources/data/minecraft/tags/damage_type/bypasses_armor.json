@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": ["stonkstimecore:lifelink","stonkstimecore:hot_potato"]
+  "values": [
+    "stonkstimecore:lifelink",
+    "stonkstimecore:hot_potato",
+    "stonkstimecore:debt_collector",
+    "stonkstimecore:out_of_time"
+  ]
 }

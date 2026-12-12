@@ -30,6 +30,13 @@ public class STCConfigServer {
     public final ModConfigSpec.IntValue FREE_MONEY_GRACE;
     public final ModConfigSpec.IntValue DURATION_GRACE;
     public final ModConfigSpec.DoubleValue SELL_MALUS_GRACE;
+    public final ModConfigSpec.IntValue BANKRUPTCY_AD_INTERVAL;
+    public final ModConfigSpec.BooleanValue DEBT_COLLECTOR_ENABLED;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_COOLDOWN;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_PENALTY;
+    public final ModConfigSpec.DoubleValue DEBT_COLLECTOR_NIGHT_CHANCE;
+    public final ModConfigSpec.IntValue DEBT_COLLECTOR_NIGHT_DURATION;
+    public final ModConfigSpec.DoubleValue DEBT_COLLECTOR_SPEED;
 
     public final ModConfigSpec.DoubleValue DEATH_LOSS;
     public final ModConfigSpec.DoubleValue SRE_GAIN_AMOUNT;
@@ -160,6 +167,34 @@ public class STCConfigServer {
                 .comment("How much less should a SCT transaction give, where 1 means 100% of the money is lost and 0 means 0%.")
                 .translation("config.stonkstimecore.graceSellMalus")
                 .defineInRange("graceSellMalus", 0.2f, 0, 1);
+        BANKRUPTCY_AD_INTERVAL = builder
+                .comment("Seconds between two fake ads shown to a bankrupt player. The first one shows up 20s after going bankrupt. 0 turns the ads off.")
+                .translation("config.stonkstimecore.bankruptcyAdInterval")
+                .defineInRange("bankruptcyAdInterval", 180, 0, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_ENABLED = builder
+                .comment("Whether the Debt Collector hunts bankrupt players (and, some nights, players that are not bankrupt yet).")
+                .translation("config.stonkstimecore.debtCollectorEnabled")
+                .define("debtCollectorEnabled", true);
+        DEBT_COLLECTOR_COOLDOWN = builder
+                .comment("Average time, in seconds, before the Debt Collector comes for a bankrupt player, after going bankrupt or after its last catch. The actual delay is drawn between 50% and 150% of this value.")
+                .translation("config.stonkstimecore.debtCollectorCooldown")
+                .defineInRange("debtCollectorCooldown", 1200, 10, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_PENALTY = builder
+                .comment("Time, in seconds, added to the debt of a caught bankrupt player, or taken from the account of a caught player that is not bankrupt.")
+                .translation("config.stonkstimecore.debtCollectorPenalty")
+                .defineInRange("debtCollectorPenalty", 7200, 0, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_NIGHT_CHANCE = builder
+                .comment("Chance, each night, that the Debt Collector hunts a random player that is not bankrupt. 0 turns the night hunts off.")
+                .translation("config.stonkstimecore.debtCollectorNightChance")
+                .defineInRange("debtCollectorNightChance", 0.2, 0, 1);
+        DEBT_COLLECTOR_NIGHT_DURATION = builder
+                .comment("How long, in seconds, a night hunt lasts before the Debt Collector gives up.")
+                .translation("config.stonkstimecore.debtCollectorNightDuration")
+                .defineInRange("debtCollectorNightDuration", 600, 10, Integer.MAX_VALUE);
+        DEBT_COLLECTOR_SPEED = builder
+                .comment("Movement speed attribute of the Debt Collector. 0.1 is a walking player, 0.23 a zombie. Once within 10 blocks, it walks 30% faster.")
+                .translation("config.stonkstimecore.debtCollectorSpeed")
+                .defineInRange("debtCollectorSpeed", 0.2, 0.01, 1);
 
 
 

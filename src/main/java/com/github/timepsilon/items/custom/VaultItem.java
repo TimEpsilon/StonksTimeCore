@@ -62,7 +62,7 @@ public class VaultItem extends Item {
 
         UUID owner = owner(vault);
         if (owner != null && !owner.equals(serverPlayer.getUUID())) {
-            player.displayClientMessage(Component.translatable("item.stronkstimecore.vault.not_owner").withStyle(ChatFormatting.RED), true);
+            player.displayClientMessage(Component.translatable("item.stonkstimecore.vault.not_owner").withStyle(ChatFormatting.RED), true);
             level.playSound(null, player.blockPosition(), SoundEvents.CHEST_LOCKED, SoundSource.PLAYERS, 1, 1);
             return InteractionResultHolder.fail(vault);
         }

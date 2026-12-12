@@ -241,6 +241,9 @@ public class StonksTemporalChronoscopeEntity extends KineticBlockEntity implemen
         // Prevent golden ticket conversion
         if (itemStack.getItem() == ModItems.GOLDEN_TICKET.get()) return false;
 
+        // A vault is locked: its pawned items cannot be sold to pay the debt back
+        if (itemStack.getItem() == ModItems.VAULT.get()) return false;
+
         return true;
     }
 

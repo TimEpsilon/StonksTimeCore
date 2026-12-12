@@ -7,12 +7,27 @@
     {
       "type": "patchouli:text",
       "title": "Death",
-      "text": "Each death costs $(l)10%%$() of your money, which drops as coins around you. For a normal death, only $(l)25%%$() of your lost coins are dropped, but you can gain an additional $(l)+25%%$() with each level of looting."
+      "text": "Each death costs $(l)10%%$() of your money (1h at most), which drops as coins around you. For a normal death, only $(l)25%%$() of your lost coins are dropped, but you can gain an additional $(l)+25%%$() with each level of looting."
     },
     {
       "type": "patchouli:text",
       "title": "Bankrupt",
-      "text": "Dying with $(4)0s$() makes you $(4)bankrupt$():$(li)your timer stops and your max health drops;$(li)the Bank Terminal and the Chronoscope are locked;$(li)your screen turns black and white.$(br2)Only an admin can lift this status."
+      "text": "Dying with $(4)0s$() makes you $(4)bankrupt$():$(li)a $(l)debt$() starts, based on your play time and past bankruptcies;$(li)it grows with interest while you play;$(li)your whole inventory is pawned in a $(l)Vault$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In Debt",
+      "text": "The Bank Terminal is closed and coins on the ground can no longer be picked up. Only $(l)sales at the Chronoscope$() pay the debt back. No more elytra, random maluses that cannot be cured, and $(l)ads$() popping up on your screen."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Collector",
+      "text": "A man in a suit sometimes shows up on the horizon and walks to you. Only you can see him. He cannot die. If he catches you, you die and your debt grows by $(4)2h$(). When you read $(4)RUN$(), it is too late to think.$(br2)Some nights, he also comes for those who are not bankrupt yet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Getting Out",
+      "text": "Once the debt is paid back, you get $(l)30 min$() for free, the Vault unlocks (right click to get everything back) and the maluses are lifted. For $(l)4h$(), the bank does not trust you: your sales give $(4)20%%$() less."
     },
     {
       "type": "patchouli:text",

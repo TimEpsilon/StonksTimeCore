@@ -59,6 +59,20 @@ Le mod ne crée ni n'écrit aucun fichier de stats.
 
 Les données de gameplay (temps, monnaie Create Numismatics, état « out ») ne passent pas par cette base et ne sont pas affectées par ce réglage.
 
+## Banqueroute : pubs et Collecteur de Dettes
+
+Dans `serverconfig/stonkstimecore-server.toml`, avec les autres réglages de la dette (`debtInterest`, `graceDuration`…) :
+
+| Clé | Type | Défaut | Description |
+|-----|------|--------|-------------|
+| `bankruptcyAdInterval` | int | `180` | Secondes entre deux fausses pubs pour un joueur bankrupt. La première arrive 20 s après la faillite (ou la connexion). `0` coupe les pubs. |
+| `debtCollectorEnabled` | bool | `true` | Active le Collecteur de Dettes (chasses en banqueroute et chasses nocturnes). |
+| `debtCollectorCooldown` | int | `1200` | Délai moyen (s) avant que le Collecteur vienne pour un joueur bankrupt, après la faillite ou sa dernière capture (tiré entre 50 % et 150 %). |
+| `debtCollectorPenalty` | int | `7200` | Secondes ajoutées à la dette d'un joueur bankrupt attrapé, ou retirées du compte d'un joueur non bankrupt attrapé. |
+| `debtCollectorNightChance` | double | `0.2` | Chance, chaque nuit, qu'un joueur non bankrupt pris au hasard soit chassé. `0` coupe les chasses nocturnes. |
+| `debtCollectorNightDuration` | int | `600` | Durée (s) d'une chasse nocturne avant que le Collecteur abandonne. |
+| `debtCollectorSpeed` | double | `0.2` | Vitesse du Collecteur (0.1 = joueur qui marche, 0.23 = zombie). +30 % à moins de 10 blocs. |
+
 ## English summary
 
 | Key | Default | Purpose |
@@ -66,5 +80,12 @@ Les données de gameplay (temps, monnaie Create Numismatics, état « out ») ne
 | `enableSqlStats` | `true` | Master switch for all SQLite analytics writes (embedded DB, enabled by default) |
 | `bankSaveIntervalSeconds` | `1` | Wall-clock cron interval for bank balance snapshots |
 | `grafanaSnapshotIntervalSeconds` | `15` | Interval for exporting the non-WAL `stonkstime-export.db` copy Grafana reads (`0` disables) |
+| `bankruptcyAdInterval` | `180` | Seconds between two fake ads for a bankrupt player (`0` disables) |
+| `debtCollectorEnabled` | `true` | Turns the Debt Collector on or off |
+| `debtCollectorCooldown` | `1200` | Average seconds before the Debt Collector comes for a bankrupt player |
+| `debtCollectorPenalty` | `7200` | Seconds of debt added (or of time taken) when caught |
+| `debtCollectorNightChance` | `0.2` | Chance per night of hunting a player that is not bankrupt |
+| `debtCollectorNightDuration` | `600` | Seconds before a night hunt gives up |
+| `debtCollectorSpeed` | `0.2` | Movement speed of the Debt Collector |
 
 The analytics database is an embedded SQLite file (`<world>/stonkstimecore/stonkstime.db`) — no external database server is required, and it behaves identically in singleplayer and on a dedicated server.

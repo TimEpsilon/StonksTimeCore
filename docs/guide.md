@@ -43,14 +43,20 @@ Quand votre solde tombe à **0**, vous subissez des dégâts chaque seconde (« 
 
 ## 3. Mort et faillite (bankrupt)
 
-- **À chaque mort**, vous perdez **10 %** de votre argent (`deathLoss`), en gardant toujours au moins 10 secondes. L'argent perdu s'échappe sous forme de pièces autour de vous.
+- **À chaque mort**, vous perdez **10 %** de votre argent (`deathLoss`), **1 h** au plus (`deathCap`). L'argent perdu s'échappe sous forme de pièces autour de vous.
 - Si vous **mourez avec un solde à 0**, vous devenez **bankrupt** :
-  - tout le serveur est prévenu (message et cloche) ;
-  - votre minuteur s'arrête ;
-  - votre santé maximale est réduite ;
-  - vous ne pouvez plus utiliser le **Bank Terminal** ni le **Chronoscope** ;
+  - tout le serveur est prévenu (message et tonnerre) ;
+  - une **dette** démarre : elle dépend de votre temps de jeu (`timePlayedDebtFactor`, `timePlayedDebtTime`) et du nombre de faillites passées (`bankruptDebtCoefficient`) ;
+  - tant que vous êtes connecté, elle grossit de 1,5 s par seconde (`debtInterest`) ; le minuteur l'affiche en **négatif**, en rouge ;
+  - tout votre inventaire (armure, main secondaire, Curios compris) est **mis en gage dans un Vault**, verrouillé jusqu'au remboursement ;
+  - votre santé maximale est réduite, les élytres ne marchent plus et des malus aléatoires tombent régulièrement (`malusTime`) ; le lait ne les retire pas ;
+  - le **Bank Terminal** est fermé et les pièces au sol ne se ramassent plus : seules les **ventes au Chronoscope** remboursent la dette ;
+  - de **fausses pubs** s'ouvrent sur votre écran 20 s après la faillite, puis toutes les 3 min (`bankruptcyAdInterval`) ; pour les fermer, il faut passer un faux captcha ;
   - votre écran passe en **noir et blanc** (désactivable, voir [Options](#11-options-côté-joueur)) et les autres joueurs vous voient **translucide**.
-- Seul un administrateur peut lever le statut bankrupt (`/stc`).
+- Mourir en banqueroute n'ajoute pas de dette.
+- **Le Collecteur de Dettes** : environ toutes les 20 min (`debtCollectorCooldown`), un homme en costume apparaît à l'horizon d'un joueur bankrupt et marche lentement vers lui. Lui seul le voit et l'entend ; aucun mob ne le cible, il ne prend aucun dégât. S'il est bloqué ou trop loin, il réapparaît ailleurs à l'horizon. À 10 blocs, un grand **COURS** rouge s'affiche, avec lenteur et obscurité. S'il vous touche, vous mourez et **2 h** (`debtCollectorPenalty`) s'ajoutent à la dette.
+- **Certaines nuits** (20 % de chances, `debtCollectorNightChance`), il chasse pendant 10 min (`debtCollectorNightDuration`) un joueur qui n'est **pas** en faillite : s'il l'attrape, 2 h sont retirées de son compte, ce qui peut le mettre en faillite.
+- **Sortir de la dette** : une fois la dette remboursée, vous recevez 30 min offertes (`gracePeriodFreeMoney`), le Vault se déverrouille (clic droit pour tout récupérer) et les malus disparaissent. Pendant 4 h (`graceDuration`), vos ventes au Chronoscope rapportent 20 % de moins (`graceSellMalus`).
 
 ## 4. Le SCT : la valeur des objets
 
@@ -166,7 +172,10 @@ Fichier : `config/stonkstimecore-client.toml`.
 Toutes sous `/stc` (permission opérateur) :
 
 - **Temps** (`/stc timer get|set|add|running`) : lire, définir ou ajouter du temps à un joueur ; mettre en pause ou relancer tous les minuteurs.
-- **Bankrupt** (`/stc out get|set`) : lire ou changer le statut bankrupt d'un joueur.
+- **Bankrupt** (`/stc out get|set`) : lire ou changer le statut bankrupt d'un joueur. Un joueur mis en faillite hors ligne voit son inventaire mis en gage à sa prochaine connexion.
+- **Dette** (`/stc debt|grace|bankrupt <joueur> get|set|add`) : la dette (en secondes), la période de grâce et le nombre de faillites d'un joueur.
+- **Pubs** (`/stc ad <joueurs> [secondes]`) : affiche une fausse pub après un compte à rebours (10 s par défaut).
+- **Collecteur de Dettes** (`/stc collector <joueurs> get|hunt|dismiss`) : voir la chasse en cours et le délai avant la prochaine, lancer le Collecteur sur un joueur (jusqu'à la capture pour un joueur bankrupt, comme une nuit de chasse sinon), ou le rappeler.
 - **Événements** (`/stc events list|add|remove`) : lister, lancer ou arrêter un Stonks Random Event pour un joueur.
 - **Time Gear** (`/stc timegear <gear> <joueur>`) : change le propriétaire d'un Time Gear posé au sol.
 - **Outils de génération** (`/stc equiv generate`, `/stc loots generate|match`) : exportent les objets et les recettes pour recalculer la table SCT, et analysent les tables de butin.
